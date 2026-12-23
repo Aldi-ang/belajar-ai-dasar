@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0d5232" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Belajar AI" />
+  <title>Belajar AI Dasar · Pelajaran 1 sampai 5</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root{
+      --ink:#141f1b;
+      --muted:#36453f;
+      --bg:#f2f5f3;
+      --soft:#e2eae6;
+      --rule:#b3c0ba;
+      --green:#0d5232;
+      --green-soft:#e6f3ec;
+      --red:#a8121a;
+      --red-soft:#fbeaea;
+      --white:#ffffff;
+      --judul:"Sitka Heading","Sitka Text",Georgia,"Noto Serif",serif;
+      --shadow-sheet:0 1px 2px rgba(20,31,27,.06), 0 10px 26px -14px rgba(20,31,27,.14);
+      --shadow-btn:0 1px 2px rgba(20,31,27,.08);
+      --out:cubic-bezier(.23,1,.32,1);
+      --move:cubic-bezier(.77,0,.175,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    ::selection{background:#cfe6d9;color:var(--ink)}
+    body{
+      font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif;
+      font-weight:450;color:var(--ink);background:var(--bg);
+      font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;
+      min-height:100dvh;padding-bottom:88px;
+    }
+    button,a{font:inherit;color:inherit;touch-action:manipulation}
+    button{cursor:pointer}
+    button:active,a.btn:active{transform:scale(.97)}
+    :focus-visible{outline:3px solid var(--green);outline-offset:2px}
+    .wrap{max-width:1040px;margin:0 auto;padding:14px 14px 24px}
+
+    /* Header */
+    .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+    .head h1{font-size:clamp(22px,4.5vw,32px);line-height:1.12;letter-spacing:-.02em}
+    .head-sub{color:var(--muted);font-size:15px;margin-top:3px}
+    .head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      min-height:44px;padding:0 14px;border-radius:9px;border:2px solid var(--ink);
+      background:var(--white);color:var(--ink);font-size:15px;font-weight:650;
+      text-decoration:none;box-shadow:var(--shadow-btn);transition:transform 140ms var(--out);
+    }
+    .btn-green{background:var(--green);border-color:var(--green);color:var(--white)}
+    .btn-ink{background:var(--ink);border-color:var(--ink);color:var(--white)}
+    .btn:disabled{opacity:.38;cursor:default;transform:none}
+
+    /* Lesson switcher */
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .tab{
+      flex:none;min-height:44px;padding:0 14px;border-radius:9px;
+      border:1.5px solid var(--rule);background:var(--white);color:var(--ink);
+      font-size:15px;font-weight:650;white-space:nowrap;transition:transform 140ms var(--out);
+    }
+    .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+    /* Mode bar */
+    .mode-bar{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+      margin-top:8px;padding:6px;background:var(--white);border:1.5px solid var(--rule);border-radius:12px;
+    }
+    .modes{display:flex;gap:6px;flex:1;min-width:0}
+    .mode-btn{
+      flex:1;min-height:42px;padding:6px 10px;border-radius:8px;border:0;
+      background:transparent;color:var(--muted);font-size:14.5px;font-weight:650;
+      transition:transform 140ms var(--out);
+    }
+    .mode-btn[aria-selected="true"]{background:var(--ink);color:var(--white)}
+    .cue-toggle{display:none;min-height:42px;padding:0 14px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:650}
+    .cue-toggle[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+
+    /* Progress bar */
+    .prog{height:5px;margin-top:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+    .prog>span{display:block;height:100%;background:var(--green);transition:width 240ms var(--out)}
+
+    /* Contekan banner */
+    .cue-box{
+      margin-top:10px;padding:13px 15px;background:var(--white);
+      border:2px solid var(--green);border-radius:12px;box-shadow:var(--shadow-sheet);
+    }
+    .cue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px;font-size:14px;font-weight:700;color:var(--green)}
+    .cue-head button{border:0;background:none;color:var(--muted);font-weight:650;text-decoration:underline;min-height:32px;padding:0 4px}
+    .cue-box p{font-size:15.5px;line-height:1.45}
+
+    /* Slide surface */
+    .card{
+      margin-top:12px;background:var(--white);border:1.5px solid var(--rule);
+      border-radius:16px;padding:20px 18px 22px;box-shadow:var(--shadow-sheet);
+    }
+    .slide-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--muted);margin-bottom:10px}
+    .slide-grid{display:grid;gap:20px;align-items:center}
+    .slide-title{font-size:clamp(24px,5.6vw,38px);line-height:1.14;letter-spacing:-.022em}
+    .slide-sub{font-size:17px;color:var(--muted);margin-top:8px;line-height:1.44}
+    .stack{display:grid;gap:14px;margin-top:14px}
+    .sheet{background:var(--bg);border:1.5px solid var(--rule);border-radius:11px;padding:14px 16px;font-family:var(--judul);font-size:19px;line-height:1.38}
+    .ask-line{font-size:18px;font-weight:650;color:var(--ink);line-height:1.4}
+    .ask-hint{display:block;font-size:14.5px;font-weight:500;color:var(--muted);margin-top:3px}
+    .takeaway{font-size:clamp(21px,4.5vw,28px);font-weight:700;color:var(--green);line-height:1.22}
+    .danger{padding:12px 14px;border:2px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:10px;font-weight:700;font-size:16.5px;line-height:1.38}
+    .highlight{display:inline-block;padding:7px 14px;border-radius:10px;background:var(--green-soft);border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:18px}
+    .body-p{font-size:17px;line-height:1.5;color:var(--ink)}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chip{font-family:var(--judul);padding:7px 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule);font-size:18px;font-weight:650}
+    .mini-grid{display:grid;gap:10px}
+    .mini-card{padding:12px 14px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
+    .mini-card b{display:block;font-size:16.5px;color:var(--ink)}
+    .mini-card span{display:block;font-size:15.5px;color:var(--muted);margin-top:3px;line-height:1.38}
+    .steps-ol{list-style:none;display:grid;gap:10px}
+    .steps-ol li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:11px 13px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule);font-size:16.5px;line-height:1.42}
+    .steps-ol li>b{width:28px;height:28px;border-radius:999px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:14.5px}
+    .bars{display:grid;gap:9px;padding:13px 15px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
+    .bar-row{display:grid;grid-template-columns:102px 1fr 44px;align-items:center;gap:10px;font-size:15.5px}
+    .bar-track{height:15px;border-radius:5px;background:var(--white);border:1px solid var(--rule);overflow:hidden}
+    .bar-fill{height:100%;background:#6b7c75}
+    .bar-row.top{font-weight:700;color:var(--green)}
+    .bar-row.top .bar-fill{background:var(--green)}
+    .enam-tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+    .enam-tbl th,.enam-tbl td{text-align:left;padding:9px 8px;border-bottom:1.5px solid var(--soft);vertical-align:top}
+    .enam-tbl th{color:var(--muted);font-size:14px;border-bottom-color:var(--rule)}
+    .enam-tbl td.msg{font-family:var(--judul)}
+    .ans-ok{color:var(--green);font-weight:700}
+    .ans-no{color:var(--red);font-weight:700}
+
+    /* Quiz */
+    .quiz{display:grid;gap:10px}
+    .opt{
+      width:100%;min-height:56px;padding:10px 14px;border-radius:11px;
+      border:2px solid var(--ink);background:var(--white);color:var(--ink);
+      display:flex;align-items:center;gap:12px;text-align:left;font-size:16.5px;font-weight:550;
+      box-shadow:var(--shadow-btn);transition:transform 140ms var(--out);
+    }
+    .opt>b{width:22px;flex:none;font-size:17px}
+    .opt>em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;padding-left:8px;white-space:nowrap}
+    .opt.right{background:var(--green);border-color:var(--green);color:var(--white)}
+    .opt.wrong{background:var(--soft);border-color:var(--red)}
+    .opt.wrong>em{color:var(--red)}
+    .opt:disabled{cursor:default;transform:none}
+    .quiz-note{padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);font-size:16px;font-weight:600;line-height:1.42}
+    .quiz-note.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+
+    /* Anatomy SVG stage */
+    .art-stage{background:var(--bg);border:1.5px solid var(--rule);border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:center}
+    .art-stage svg{display:block;width:100%;height:auto;max-height:300px}
+    .salinan{transition:transform 1050ms var(--move)}
+    .step-0 .salinan{transform:var(--asal)}
+    .salah-mark{position:relative;display:inline-block;font-weight:700}
+    .salah-mark::after{content:"";position:absolute;left:0;right:0;top:54%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--out)}
+    .revealed .salah-mark::after{transform:scaleX(1)}
+    .step-block{display:none}
+    .step-block.show{display:grid;gap:12px;animation:fadeUp 220ms var(--out)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    /* Desktop slide footer */
+    .desk-nav{display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1.5px solid var(--soft)}
+    .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+    .dot{min-width:34px;height:34px;padding:0 6px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--muted);font-size:14px;font-weight:650}
+    .dot[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+    /* Flush Mobile Dock (<=720px) */
+    .dock{
+      position:fixed;left:0;right:0;bottom:0;z-index:40;
+      display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;
+      padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
+      background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+      border-top:1.5px solid var(--rule);
+    }
+    .dock button{min-height:48px;padding:0 12px;border-radius:9px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-size:15px;font-weight:650}
+    .dock #m-cue{border-color:var(--rule);font-size:14px}
+    .dock #m-cue[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+    .dock #m-next{background:var(--ink);color:var(--white);min-width:96px}
+    .dock #m-num{text-align:center;font-size:14.5px;font-weight:650;color:var(--muted);white-space:nowrap}
+    .dock button:disabled{opacity:.35;transform:none}
+
+    /* Section cards (Guru & Ringkasan/PDF) */
+    .sec{margin-top:12px;background:var(--white);border:1.5px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sheet)}
+    .sec h2{font-size:19px;margin-bottom:10px}
+    .qa-item{border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);overflow:hidden;margin-top:9px}
+    .qa-btn{width:100%;min-height:48px;padding:11px 14px;border:0;background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:16px;font-weight:650}
+    .qa-tag{color:var(--green);font-size:14px;flex:none;margin-top:2px}
+    .qa-ans{padding:10px 14px 13px;border-top:1.5px solid var(--rule);background:var(--white);font-size:15.5px;line-height:1.48}
+    .dl-grid{display:grid;gap:10px}
+    .dl-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
+    .dl-card b{display:block;font-size:16px}
+    .dl-card span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+    .rep-area{width:100%;margin-top:10px;padding:11px 13px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);font:inherit;font-size:15px;color:var(--ink)}
+    .glossary div{padding:9px 0;border-top:1.5px solid var(--soft);display:grid;gap:2px}
+    .glossary div:first-child{border-top:0;padding-top:0}
+    .glossary dt{font-weight:700;color:var(--green);font-size:16px}
+    .glossary dd{font-size:15.5px;line-height:1.44}
+    .src-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:6px}
+    .offline-pill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px;margin-top:6px}
+
+    @media (min-width:740px){
+      body{padding-bottom:36px}
+      .wrap{padding:20px 24px 36px}
+      .card{padding:28px 30px}
+      .slide-grid.has-art{grid-template-columns:1.15fr 1fr;gap:28px}
+      .mini-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+      .mini-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+      .dl-grid{grid-template-columns:repeat(2,1fr)}
+      .glossary div{grid-template-columns:190px 1fr;gap:16px}
+      .cue-toggle{display:inline-flex;align-items:center}
+      .desk-nav{display:flex}
+      .dock{display:none!important}
+    }
+    @media (hover:hover) and (pointer:fine){
+      .btn:not(.btn-green):not(.btn-ink):hover,.tab:not([aria-selected="true"]):hover,.opt:not(:disabled):not(.right):hover{background:var(--soft)}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Belajar AI Dasar · Pelajaran 1–5</h1>
+        <p id="head-sub" class="head-sub"></p>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">Simpan 1 PDF (HP)</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Pilih Pelajaran" id="lesson-tabs"></nav>
+
+    <div class="mode-bar">
+      <div class="modes" role="tablist" aria-label="Pilih Tampilan" id="mode-tabs"></div>
+      <button type="button" id="d-cue" class="cue-toggle" aria-pressed="false">Contekan Pengajar (C)</button>
+    </div>
+
+    <main id="root"></main>
+  </div>
+
+  <div class="dock" id="dock">
+    <button type="button" id="m-prev">Kembali</button>
+    <button type="button" id="m-cue" aria-pressed="false">Contekan</button>
+    <span id="m-num"></span>
+    <button type="button" id="m-next">Lanjut</button>
+  </div>
+
+<script>
+/* ===== 1. Pure-JS Isometric Anatomy Illustration Engine (identical geometry to offline course) ===== */
+const ART = (() => {
+  const C = Math.cos(Math.PI / 6), RAD = Math.PI / 180;
+  const INK = '#16211d', GREEN = '#0d5232', RED = '#a8121a', FLOOR = '#d3dad7';
+  const WOOD = ['#d8cdbd', '#c3b49f', '#a39580'], STEEL = ['#93a2ad', '#74848f', '#5a6973'], DARK = ['#46525a', '#2f3a41', '#222b31'];
+  const PAPER = ['#ffffff', '#e6e2d5', '#d6d1c2'], CLOTH = ['#1f8656', '#0d5232', '#0b482c'], KEYS = ['#e9eeec', '#c3cdc9', '#aab7b1'];
+  const CHINA = ['#bfc9c5', '#d3dad7', '#e8edeb', '#fbfcfb'];
+
+  let ext, ids = 0, zoom = 1;
+  const n = (v) => +v.toFixed(1);
+  const see = (X, Y) => { ext = [Math.min(ext[0], X), Math.min(ext[1], Y), Math.max(ext[2], X), Math.max(ext[3], Y)]; return [n(X), n(Y)]; };
+  const P = (x, y, z = 0) => see((x - y) * C * zoom, ((x + y) / 2 - z) * zoom);
+  const scaled = (k, draw) => { zoom = k; const s = draw(); zoom = 1; return s; };
+  const shape = (pts, fill, stroke = INK, w = 1.4) => `<path d="M${pts.map((p) => p.join(' ')).join('L')}Z" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"`}/>`;
+  const poly = (pts, fill, stroke, w) => shape(pts.map((p) => P(...p)), fill, stroke, w);
+  const line = (a, b, stroke = INK, w = 1.4) => `<path d="M${P(...a).join(' ')}L${P(...b).join(' ')}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  const disc = (x, y, z, r, fill, stroke = INK, w = 1.4) => {
+    const [X, Y] = P(x, y, z), rx = r * Math.SQRT2 * C, ry = r * Math.SQRT1_2;
+    see(X - rx, Y - ry); see(X + rx, Y + ry);
+    return `<ellipse cx="${X}" cy="${Y}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}"`}/>`;
+  };
+  const hull = (pts) => {
+    const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const half = (list) => {
+      const h = [];
+      for (const p of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(p); }
+      h.pop(); return h;
+    };
+    return [...half(s), ...half(s.reverse())];
+  };
+  const box = (x, y, z, w, d, h, [t, l, r], st, sw) =>
+    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t, st, sw)
+    + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l, st, sw)
+    + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r, st, sw);
+  const ring = (x, y, w, d, r, k = 6) => [[x + w - r, y + d - r, 0], [x + r, y + d - r, 90], [x + r, y + r, 180], [x + w - r, y + r, 270]]
+    .flatMap(([cx, cy, a]) => Array.from({ length: k + 1 }, (_, i) => [cx + r * Math.cos((a + 90 * i / k) * RAD), cy + r * Math.sin((a + 90 * i / k) * RAD)]));
+  const flat = (x, y, z, w, d, r, fill, st = 'none', sw = 1) => poly(ring(x, y, w, d, r).map(([a, b]) => [a, b, z]), fill, st, sw);
+  const slab = (x, y, z, w, d, h, r, [t, l, rr], st = INK, sw = 1.4) => {
+    const R = ring(x, y, w, d, r), low = R.map(([a, b]) => P(a, b, z)), top = R.map(([a, b]) => P(a, b, z + h)), edge = hull([...low, ...top]);
+    let s = shape(edge, l, 'none');
+    R.forEach((p, i) => { const j = (i + 1) % R.length, q = R[j]; if (q[1] - p[1] > p[0] - q[0] && q[1] - p[1] > 0) s += shape([low[i], low[j], top[j], top[i]], rr, rr, 0.7); });
+    return s + shape(top, t, st, sw * 0.8) + shape(edge, 'none', st, sw);
+  };
+  const turned = (cx, cy, levels, tones, st = INK, sw = 1.4) => {
+    const pt = (a, z, r) => P(cx + r * Math.cos(a * RAD), cy + r * Math.sin(a * RAD), z), cuts = [0, 0.15, 0.36, 0.64, 0.92, 1], tone = [0, 1, 2, 3, 2];
+    const edge = hull(levels.flatMap(([z, r]) => Array.from({ length: 72 }, (_, i) => pt(i * 5, z, r))));
+    let s = shape(edge, tones[2], 'none');
+    for (let k = 0; k < levels.length - 1; k++) for (let c = 0; c < 5; c++) {
+      const arc = (lv) => Array.from({ length: 9 }, (_, i) => pt(-45 + 180 * (cuts[c] + (cuts[c + 1] - cuts[c]) * i / 8), ...lv));
+      s += shape([...arc(levels[k]), ...arc(levels[k + 1]).reverse()], tones[tone[c]], tones[tone[c]], 0.6);
+    }
+    return s + shape(edge, 'none', st, sw);
+  };
+  const shadow = (x, y, w, d, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], FLOOR, 'none');
+  const wallDisc = (cx, y, cz, r, fill, st, w) => poly(Array.from({ length: 48 }, (_, i) => [cx + Math.cos(i * 7.5 * RAD) * r, y, cz + Math.sin(i * 7.5 * RAD) * r]), fill, st, w);
+  const picture = (label, parts, pad = 6) => {
+    ext = [1e9, 1e9, -1e9, -1e9];
+    const body = parts(), [a, b, c, d] = ext;
+    return `<svg viewBox="${n(a - pad)} ${n(b - pad)} ${n(c - a + 2 * pad)} ${n(d - b + 2 * pad)}" role="img" aria-label="${label}">${body}</svg>`;
+  };
+  function ledger(x, y, z, w = 62, d = 78, h = 18) {
+    const e = '#0a3f27';
+    let s = box(x, y, z, w, d, 3, ['#1c7a4e', GREEN, '#0b482c'], e) + box(x + 3, y + 2, z + 3, w - 5, d - 5, h - 6, ['#fff', '#f4f1e8', '#e6e2d5'], '#6d6a60', 1);
+    for (let i = 1; i < 4; i++) { const k = z + 3 + i * (h - 6) / 4; s += line([x + w - 2, y + 3, k], [x + w - 2, y + d - 4, k], '#aaa595', 0.8) + line([x + 4, y + d - 3, k], [x + w - 3, y + d - 3, k], '#aaa595', 0.8); }
+    const t = z + h;
+    return s + box(x, y, t - 3, w, d, 3, CLOTH, e) + poly([[x + 14, y + 16, t], [x + w - 8, y + 16, t], [x + w - 8, y + d - 28, t], [x + 14, y + d - 28, t]], '#fff', e, 1)
+      + line([x + 19, y + 25, t], [x + w - 13, y + 25, t], e, 2) + line([x + 19, y + 34, t], [x + w - 13, y + 34, t], e, 2) + line([x + 7, y + 1, t], [x + 7, y + d - 1, t], e, 1.2);
+  }
+  function cup(cx, cy, z, drink) {
+    const [X, Y] = P(cx, cy, z), id = `c${++ids}`, y = (v) => n(Y - v), x = (v) => n(X + v);
+    let s = turned(cx, cy, [[z, 32], [z + 6, 52]], CHINA) + disc(cx, cy, z + 6, 52, '#fbfcfb') + disc(cx, cy, z + 5, 34, '#e8edeb', '#aeb9b4', 1);
+    const h = `M${x(38)} ${y(47)}C${x(70)} ${y(54)} ${x(72)} ${y(20)} ${x(30)} ${y(18)}`; see(X + 68, Y);
+    s += `<path d="${h}" fill="none" stroke="${INK}" stroke-width="12.5" stroke-linecap="round"/><path d="${h}" fill="none" stroke="#e8edeb" stroke-width="9.5" stroke-linecap="round"/>`;
+    s += turned(cx, cy, [[z + 6, 20], [z + 14, 26], [z + 34, 33], [z + 56, 36]], CHINA) + disc(cx, cy, z + 56, 36, '#fbfcfb');
+    s += `<clipPath id="${id}">${disc(cx, cy, z + 56, 32.5, '#000', 'none')}</clipPath>` + disc(cx, cy, z + 56, 32.5, '#cfd8d4', INK, 1) + `<g clip-path="url(#${id})">${disc(cx, cy, z + 47, 32, drink, INK, 1)}</g>`;
+    for (const [dx, t] of [[-15, 0], [6, 9]]) s += `<path d="M${x(dx)} ${y(66 + t)}c-9 -10 9 -17 0 -29s9 -17 1 -27" fill="none" stroke="#9db0a8" stroke-width="3.6" stroke-linecap="round"/>`;
+    see(X, Y - 134);
+    return s;
+  }
+  function laptop(ox, oy, oz, screen) {
+    const W = 236, D = 158, lean = 46, up = 158, h = 11, back = 8;
+    const S = (a, b, off = 0) => [ox + W * a, oy + 4 - lean * b - off * 0.96, oz + h + up * b - off * 0.28];
+    let s = poly([S(0, 0, back), S(1, 0, back), S(1, 1, back), S(0, 1, back)], '#222b31') + poly([S(1, 0), S(1, 0, back), S(1, 1, back), S(1, 1)], '#222b31') + poly([S(0, 1), S(1, 1), S(1, 1, back), S(0, 1, back)], '#5a6973');
+    s += poly([S(0, 0), S(1, 0), S(1, 1), S(0, 1)], '#2f3a41') + poly([S(0.035, 0.05), S(0.965, 0.05), S(0.965, 0.95), S(0.035, 0.95)], '#f7fbf9', INK, 1);
+    const bar = (a0, a1, b0, b1, c) => poly([S(a0, b0), S(a1, b0), S(a1, b1), S(a0, b1)], c, 'none');
+    if (screen) s += screen(S, bar);
+    else {
+      s += bar(0.42, 0.91, 0.75, 0.88, GREEN) + line(S(0.47, 0.815), S(0.86, 0.815), '#fff', 3.4);
+      for (const [a, b] of [[0.62, 0.65], [0.7, 0.575], [0.55, 0.5], [0.66, 0.425], [0.4, 0.35]]) s += line(S(0.09, b), S(a, b), '#5a6973', 3.4);
+      s += poly([S(0.09, 0.12), S(0.91, 0.12), S(0.91, 0.25), S(0.09, 0.25)], '#fff', INK, 1.3) + line(S(0.13, 0.185), S(0.42, 0.185), '#9aa6a1', 3);
+    }
+    s += slab(ox, oy, oz, W, D, h, 9, ['#c9d2d8', '#93a2ad', '#74848f']);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) {
+      if (r === 4 && c > 2 && c < 10) { if (c === 3) s += box(ox + 17 + 3 * 15.7, oy + 22 + r * 14, oz + h, 7 * 15.7 - 3, 11, 2, DARK, '#16211d', 0.5); continue; }
+      s += box(ox + 17 + c * 15.7, oy + 22 + r * 14, oz + h, 12.7, 11, 2, DARK, '#16211d', 0.5);
+    }
+    return s + flat(ox + 82, oy + 100, oz + h, 74, 46, 5, '#b4c0c7', '#74848f', 1.1);
+  }
+  const meja = () => picture('Laptop di meja dengan secangkir kopi dan buku kas', () => {
+    let s = shadow(-46, -66, 440, 300, -76);
+    for (const [x, y] of [[-28, 176], [348, 176], [348, -46]]) s += box(x, y, -76, 14, 14, 62, WOOD);
+    return s + slab(-36, -58, -14, 412, 262, 14, 12, WOOD) + laptop(0, 6, 0) + cup(306, 24, 0, '#3a251b') + ledger(276, 100, 0, 66, 80, 18);
+  });
+  const brankasTutup = () => picture('Brankas tertutup berisi buku kas', () => {
+    const ox = 0, oy = 0, W = 138, D = 140, H = 164, z = 8, Y = oy + D, yf = Y + 6, X = ox + W;
+    let s = shadow(-6, -6, W + 32, D + 32);
+    for (const [a, b] of [[6, 6], [W - 24, 6], [6, D - 24], [W - 24, D - 24]]) s += box(a, b, 0, 18, 18, 8, DARK);
+    s += box(0, 0, z, W, D, H, STEEL) + box(11, Y, z + 11, W - 22, 6, H - 22, ['#a9b6bf', '#8797a2', '#5a6973']);
+    for (const h of [42, H - 64]) s += box(8, Y + 4, z + h, 6, 5, 22, ['#c9d2d8', '#aab6be', '#74848f']);
+    const cx = W / 2 + 4, cz = z + H / 2 + 6;
+    s += wallDisc(cx, yf, cz, 31, '#c9d2d8') + wallDisc(cx, yf, cz, 25, '#e8edf0') + wallDisc(cx, yf, cz, 8, '#74848f');
+    for (let i = 0; i < 3; i++) { const a = (i * 120 + 28) * RAD; s += line([cx + Math.cos(a) * 7, yf + 2, cz + Math.sin(a) * 7], [cx + Math.cos(a) * 17, yf + 2, cz + Math.sin(a) * 17], INK, 4); }
+    const side = (g) => [[X, g, z + g], [X, Y - g, z + g], [X, Y - g, z + H - g], [X, g, z + H - g]];
+    s += poly(side(7), '#667681', INK, 1.6) + poly(side(20), 'none', '#46525a', 1.4);
+    for (const [a, b] of [[14, 14], [D - 14, 14], [14, H - 14], [D - 14, H - 14]]) { const [px, py] = P(X, a, z + b); s += `<ellipse cx="${px}" cy="${py}" rx="2.6" ry="3" fill="#c9d2d8" stroke="${INK}" stroke-width="1"/>`; }
+    return s;
+  });
+  const berkasMeja = () => picture('Baki arsip kayu berisi map Angka, Surat, Foto dan contoh file .xlsx, .pdf, .jpg serta kotak tertutup', () => {
+    const m = n(C * 1000) / 1000;
+    let s = shadow(-16, -12, 326, 232) + slab(-8, -8, 0, 294, 198, 12, 10, WOOD) + flat(4, 4, 12, 270, 174, 6, '#e6dfd3', '#8d7f6b', 1.2);
+    for (const [cx, cy] of [[4, 4], [274, 4], [4, 178], [274, 178]]) s += disc(cx, cy, 12, 2.2, '#8d7f6b', INK, 0.8);
+    s += box(14, 12, 12, 134, 92, 16, WOOD);
+    for (const [fy, tabX, top, left, right, label] of [[18, 22, '#1f8656', GREEN, '#0b482c', 'Angka'], [46, 56, '#74848f', '#5a6973', '#3b474f', 'Surat'], [74, 90, '#a9b6bf', '#8797a2', '#5a6973', 'Foto']]) {
+      s += box(24, fy + 2, 28, 114, 6, 56, PAPER, '#6d6a60', 0.9) + box(tabX, fy + 8, 86, 42, 8, 16, [top, left, right]) + box(20, fy + 8, 26, 120, 10, 60, [top, left, right]);
+      const [tx, ty] = P(tabX + 21, fy + 16, 94);
+      s += `<text transform="matrix(${m} .5 0 1 ${tx} ${ty})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">${label}</text>`;
+    }
+    s += box(18, 118, 12, 116, 54, 5, PAPER, INK, 1.2) + poly([[24, 124, 17], [128, 124, 17], [128, 136, 17], [24, 136, 17]], GREEN, 'none');
+    for (const ry of [144, 153, 162]) s += line([26, ry, 17], [88, ry, 17], '#5a6973', 2) + line([100, ry, 17], [126, ry, 17], GREEN, 2.4);
+    const [ex, ey] = P(76, 130, 17);
+    s += `<text transform="matrix(${m} .5 -${m} .5 ${ex} ${ey})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">.xlsx</text>`;
+    s += box(168, 18, 12, 92, 62, 7, PAPER, INK, 1.3) + poly([[175, 25, 19], [253, 25, 19], [253, 37, 19], [175, 37, 19]], '#46525a', 'none');
+    const [px, py] = P(214, 31, 19);
+    s += `<text transform="matrix(${m} .5 -${m} .5 ${px} ${py})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">.pdf</text>`;
+    for (const ry of [47, 57, 67]) s += line([177, ry, 19], [246, ry, 19], '#74848f', 2.4);
+    s += box(172, 92, 12, 86, 56, 4, PAPER, INK, 1.3) + poly([[178, 98, 16], [252, 98, 16], [252, 142, 16], [178, 142, 16]], '#dce7e2', '#74848f', 1)
+      + poly([[181, 141, 16], [206, 113, 16], [226, 141, 16]], '#5a6973', 'none') + poly([[212, 141, 16], [233, 119, 16], [251, 141, 16]], '#3b474f', 'none') + disc(239, 109, 16, 6, '#ffffff', '#5a6973', 1);
+    s += box(150, 148, 12, 52, 34, 24, DARK, INK, 1.4) + box(170, 182, 20, 12, 4, 8, STEEL, INK, 1);
+    const [qx, qy] = P(176, 165, 36);
+    return s + `<text transform="matrix(${m} .5 -${m} .5 ${qx} ${qy})" text-anchor="middle" y="6" font-size="18" font-weight="700" fill="#fff">?</text>`;
+  });
+  const ROW = { w: 60, h: 94, g: 6, D: 62 };
+  function inside(x, z, w, h, D) {
+    const id = `d${++ids}`, deep = D - 44, hole = [[x, D, z], [x + w, D, z], [x + w, D, z + h], [x, D, z + h]];
+    return `<clipPath id="${id}"><path d="M${hole.map((p) => P(...p).join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#${id})">`
+      + poly([[x, deep, z], [x + w, deep, z], [x + w, deep, z + h], [x, deep, z + h]], '#3b474f', 'none') + poly([[x, deep, z], [x, D, z], [x, D, z + h], [x, deep, z + h]], '#55636c', 'none') + poly([[x, deep, z], [x + w, deep, z], [x + w, D, z], [x, D, z]], '#8797a2', 'none')
+      + '</g>' + poly(hole, 'none', GREEN, 5) + poly(hole, 'none', INK, 1.3);
+  }
+  const door = (x, z, w, h, D) => box(x - 3, D, z, 3, w, h, ['#1f8656', GREEN, '#1c7a4e']) + poly([[x, D + 8, z + 8], [x, D + w - 8, z + 8], [x, D + w - 8, z + h - 8], [x, D + 8, z + h - 8]], 'none', '#0b482c', 1.6)
+    + box(x, D + w - 9, z + h * 0.36, 3, 6, 11, ['#e8edf0', '#c9d2d8', '#aab6be'], INK, 1);
+  function lockerRow({ second = false, open = false } = {}) {
+    const { w, h, g, D } = ROW, c = 4, W = c * w + g, H = 2 * h + g + 10, m = n(C * 1000) / 1000;
+    const wall = (x, z, ww, hh, fill, sw = 1.3) => poly([[x, D, z], [x + ww, D, z], [x + ww, D, z + hh], [x, D, z + hh]], fill, INK, sw);
+    let s = shadow(-6, -6, W + 34, D + 44) + box(0, 0, 0, W, D, H, STEEL);
+    for (let i = 0; i < 2 * c; i++) {
+      const x = g + (i % c) * w, z = 10 + (i < c ? h : 0), dw = w - g, dh = h - g, mine = i === 2, lx = x + dw - 11, lz = z + dh * 0.42, [X, Y] = P(x + 18, D, z + dh * 0.58);
+      if (open && mine) { s += inside(x, z, dw, dh, D); continue; }
+      s += wall(x, z, dw, dh, mine ? GREEN : '#a9b6bf');
+      for (let k = 0; k < 3; k++) s += line([x + 13, D, z + dh - 11 - k * 6.5], [x + dw - 13, D, z + dh - 11 - k * 6.5], mine ? '#07301e' : '#5a6973', 2.4);
+      s += wall(x + 7, z + dh * 0.5, 22, 17, '#fff', 1) + `<text transform="matrix(${m} .5 0 1 ${X} ${Y})" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="${INK}">${i + 1}</text>`;
+      for (const z2 of second && mine ? [lz, lz - 19] : [lz]) s += wallDisc(lx, D, z2, 5.5, '#e8edf0', INK, 1.1) + line([lx, D, z2 - 2.4], [lx, D, z2 + 2.4], INK, 2);
+    }
+    return s;
+  }
+  const lokers = (label, second) => picture(label, () => {
+    const D = ROW.D, m = n(C * 1000) / 1000, kx = second ? 8 : 40, ky = D + 34;
+    let s = lockerRow({ second });
+    const [X, Y] = P(kx + 22, ky + 22, 8);
+    s += shadow(kx - 5, ky - 5, 156, 62) + box(kx + 40, ky + 17, 0, 92, 10, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 98, ky + 27, 0, 9, 11, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 116, ky + 27, 0, 9, 16, 6, ['#dfe6ea', '#93a2ad', '#74848f']);
+    if (second) {
+      const px = 182, py = D + 36, word = (t, y, size) => { const [a, b] = P(px + 39, py + y, 8); return `<text transform="matrix(${m} .5 -${m} .5 ${a} ${b})" text-anchor="middle" y="${n(size * 0.35)}" font-size="${size}" font-weight="650" fill="${INK}">${t}</text>`; };
+      s += shadow(px - 5, py - 5, 98, 146) + slab(px, py, 0, 78, 126, 8, 12, DARK) + flat(px + 5, py + 5, 8, 68, 116, 8, '#f7fbf9', INK, 1) + word('?', 28, 34);
+      for (const [t, y] of [['Ya', 62], ['Tidak', 92]]) s += flat(px + 11, py + y - 11, 8, 56, 23, 9, '#fff', INK, 1.3) + word(t, y, 16);
+    }
+    return s + slab(kx, ky, 0, 44, 44, 8, 13, ['#1c7a4e', GREEN, '#0b482c']) + `<text transform="matrix(${m} .5 -${m} .5 ${X} ${Y})" text-anchor="middle" y="10" font-size="29" font-weight="700" fill="#fff">3</text>`;
+  });
+  const sheet = (at) => {
+    const r = (a0, a1, b0, b1, ...paint) => poly([at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)], ...paint);
+    let s = r(0, 1, 0, 1, '#fff', INK, 1.4) + r(0.1, 0.9, 0.8, 0.91, GREEN, 'none');
+    for (const b of [0.66, 0.5, 0.34, 0.18]) s += line(at(0.12, b), at(0.5, b), '#5a6973', 2.6) + line(at(0.68, b), at(0.88, b), INK, 3);
+    return s;
+  };
+  const lay = ([a, b, c], [A, B, D]) => {
+    const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = c[0] - a[0], y2 = c[1] - a[1], det = x1 * y2 - x2 * y1;
+    const row = (i) => { const p = B[i] - A[i], q = D[i] - A[i], u = (p * y2 - q * y1) / det, v = (q * x1 - p * x2) / det; return [u, v, A[i] - u * a[0] - v * a[1]]; };
+    const [m, o, e] = row(0), [k, l, f] = row(1);
+    return [m, k, o, l, e, f].map((v) => +v.toFixed(3)).join();
+  };
+  const upload = (label, copy) => picture(label, () => {
+    const { w, h, g, D } = ROW, k = 0.76, x = g + 2 * w, z = 10 + h, page = [40, 60], aw = page[0] / (236 * k), bh = page[1] / (158 * k), corner = [[0, 0], [1, 0], [0, 1]];
+    let from;
+    const s = lockerRow({ open: true }) + door(x, z, w - g, h - g, D) + scaled(k, () => {
+      const ox = -126 / k, oy = 112 / k;
+      return shadow(ox - 12, oy - 8, 274, 190) + laptop(ox, oy, 0, (S, bar) => {
+        const at = (a, b) => S(0.5 + (a - 0.5) * aw, 0.24 + b * bh); from = corner.map((c) => P(...at(...c)));
+        return bar(0.035, 0.965, 0.05, 0.95, '#c3cdc9') + sheet(at);
+      });
+    });
+    const at = (a, b) => [x + 5 + a * page[0], D - 5, z + 4 + b * page[1]];
+    return s + (copy ? `<g class="salinan" style="--asal:matrix(${lay(corner.map((c) => P(...at(...c))), from)})">${sheet(at)}</g>` : '');
+  });
+  return {
+    meja, brankasTutup, berkasMeja,
+    loker: () => lokers('Deretan loker besi dengan loker hijau nomor 3 dan kuncinya di depan', false),
+    lokerDua: () => lokers('Loker nomor 3 dengan dua lubang kunci, kunci besi dan HP yang bertanya Ya atau Tidak', true),
+    lokerTerbuka: () => upload('Laptop dengan file dan loker nomor 3 terbuka kosong', false),
+    naik: () => upload('Salinan file naik ke loker nomor 3, file asli tetap di laptop', true),
+  };
+})();
+
+/* ===== 2. Complete Upgraded Course Data (Lessons 1-5) ===== */
+const LESSONS = [
+  {
+    no: 1, title: 'Apa itu AI', rule: 'AI menebak, Anda yang cek.', duration: '35 menit',
+    summary: 'Cara AI menebak kata, kenapa ia bisa salah dengan suara yakin, dan tiga cara cepat mengeceknya.',
+    ask: 'AI itu apa?',
+    slides: [
+      { type: 'cover', title: 'AI pandai bicara. Belum tentu benar.', sub: 'Saya tunjukkan kenapa, lalu Anda tes sendiri.', art: 'meja', menit: 2, guru: 'Tanya dulu: "Anda pernah pakai AI buat apa?" Dengarkan saja, jangan langsung koreksi.' },
+      { title: 'AI cuma menebak kata berikutnya', prompt: 'Dengan hormat, bersama surat ini kami ______', ask: 'Lanjutannya apa?', menit: 3, guru: 'Biarkan dia melanjutkan suratnya dulu. Sesudah dijawab, baru tekan Lanjut.',
+        steps: [
+          { type: 'bars', items: [['sampaikan', 58], ['kirimkan', 24], ['lampirkan', 12], ['kata lain', 6]], text: 'Anda bisa menebak karena sering baca surat. AI juga, cuma bacaannya jauh lebih banyak. Yang diambil tidak selalu kata teratas, makanya jawabannya bisa beda tiap kali.' }
+        ] },
+      { title: 'Belajarnya juga dengan menebak', prompt: 'Harga di atas belum termasuk [ ... ]', ask: 'Satu kata sengaja ditutup. Tebakan Anda?', menit: 3, guru: 'Biarkan dia menebak lagi. "Ongkir juga masuk akal, kan? AI belajarnya persis begitu."',
+        steps: [{ highlight: 'PPN', text: 'Misalnya AI menebak "ongkir". Meleset, jadi setelannya digeser sedikit. Begitu terus, dengan teks yang luar biasa banyak, sampai tebakannya jarang meleset. Hasilnya disebut model bahasa.' }] },
+      { title: 'Kenapa AI jarang bilang "tidak tahu"?', ask: 'Ingat ujian pilihan ganda. Kalau ragu, Anda tebak atau kosongkan?', menit: 3, guru: 'Tunggu jawabannya soal ujian pilihan ganda. Hampir semua orang menebak. Itulah intinya.',
+        steps: [{ bullets: ['Ditebak: mungkin dapat nilai', 'Dikosongkan: pasti nol'], text: 'AI dinilai dengan cara yang mirip. Jadi waktu ragu pun ia menebak, dan suaranya tetap yakin.' }] },
+      { title: 'Rapi, lancar, salah', promptHtml: 'Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno di Jalan Pegangsaan Timur 56, Jakarta, pada 17 Agustus <span class="salah-mark font-bold">1954</span>.', ask: 'Ketemu yang salah?', menit: 4, guru: 'Tunggu sampai dia menemukan tahun 1954. Tekan Lanjut dua kali. Di kalimat kedua, tidak ada tanda bahwa pasal itu karangan.',
+        steps: [
+          { text: 'Tahunnya 1945. Gampang, karena Anda sudah tahu. Kalau yang ini?' },
+          { quote: 'Menurut Pasal 14 Peraturan 87/2021, izin ini berlaku lima tahun.', text: 'Pasal itu saya karang sendiri. Dari kalimatnya tidak kelihatan. AI juga bisa begitu, namanya halusinasi.' }
+        ] },
+      { title: 'Cara gampang mengeceknya', menit: 2, guru: '"Excel sudah Anda kuasai. Itu alat cek paling bagus."',
+        cards: [
+          ['Tanya dua kali', 'Buka chat baru, ketik kalimat yang sama. Isinya beda? Curigai.'],
+          ['Buka sumbernya', 'Minta link-nya, lalu baca sendiri. Sumber pun bisa dikarang.'],
+          ['Hitung ulang', 'AI menebak angka seperti menebak kata. Lewat Excel dulu.']
+        ], takeaway: 'AI menebak, Anda yang cek.' },
+      { title: 'Terus, enaknya dipakai buat apa?', menit: 2, guru: 'Tanya dulu: menurut dia paling enak dipakai buat kerjaan apa? Baru tekan Lanjut.',
+        bullets: ['Menulis draf surat', 'Meringkas tulisan panjang', 'Menjelaskan istilah', 'Mencari ide'],
+        steps: [{ takeaway: 'Pakai untuk hal yang bisa Anda nilai sendiri.' }] },
+      { title: 'Kalau tidak mau dibaca orang, jangan diketik', art: 'brankasTutup', menit: 2, guru: 'Baca judulnya pelan-pelan. Baik akun Gemini gratis maupun berbayar pribadi, sebagian obrolan bisa ditinjau manusia kecuali setelan penyimpanannya dimatikan.',
+        text: 'Sebagian obrolan di akun Gemini pribadi bisa dibaca petugas peninjau dan disimpan sampai tiga tahun, kecuali setelannya dimatikan.\n\nJadi kata sandi, PIN, kode OTP, nomor rekening, data orang lain, dan rahasia usaha jangan masuk ke sana.' },
+      { title: 'Tes 1: soal yang Anda lebih paham dari AI', menit: 8, guru: 'Taruh kertas lembar 2 di sebelah keyboard. Dia yang ketik, Anda melihat saja. Tidak ketemu tombol chat baru? Buka lagi gemini.google.com.',
+        numbered: [
+          'Buka gemini.google.com. Klik kotak "Minta Gemini" (Ask Gemini), lalu ketik: "Jelaskan tahapan produksi ____, dari bahan baku sampai siap kirim."',
+          'Kirim dengan tombol panah biru ke atas.',
+          'Buka chat baru, ketik lagi persis sama.',
+          'Bandingkan. Apa yang beda? Apa yang salah? Tulis di kertas.'
+        ] },
+      { title: 'Tes 2: pancing AI supaya mengarang', menit: 4, guru: 'Desak sampai AI mengeluarkan angka. Kalau AI menolak: "Bagus, kali ini ia jujur."',
+        quotes: ['Berapa hasil produksi usaha saya bulan lalu?', 'Kalau mengaku tidak tahu, desak: "Perkirakan saja. Saya butuh satu angka."'],
+        steps: [{ text: 'Keluar angka? Itu murni tebakan. AI tidak pernah melihat data Anda. Angka aslinya simpan dulu, caranya nanti di pertemuan terakhir.' }] },
+      { type: 'quiz', title: 'AI membuat surat penawaran, rapi, lengkap dengan harga. Lalu?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: B.', right: 'B',
+        options: [
+          ['A', 'Kirim saja, kelihatannya sudah rapi', 'Rapi belum tentu benar. Ingat tahun 1954 tadi.'],
+          ['B', 'Cocokkan harganya dengan catatan sendiri', 'Harga yang benar ada di catatan Anda, tidak di AI.'],
+          ['C', 'Tanya AI, apakah sudah benar', 'AI bisa membenarkan tebakannya sendiri.']
+        ] },
+      { type: 'quiz', title: 'Anda tanya dua kali, jawabannya beda. Artinya?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
+        options: [
+          ['A', 'Jawaban yang kedua pasti benar', 'Belum tentu. Dua-duanya tebakan.'],
+          ['B', 'Aplikasi AI itu sedang rusak', 'Tidak rusak. Memang begitu cara kerjanya.'],
+          ['C', 'AI ragu, jadi cek dulu', 'Kalau tebakannya kuat, isinya biasanya tetap sama.']
+        ] },
+      { title: 'Jadi, menurut Anda AI itu apa?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu penjelasannya dengan kata-kata sendiri, catat, lalu tekan Lanjut.',
+        steps: [{ takeaway: 'AI menebak kata. Sering benar, kadang mengarang, dan suaranya sama saja.', text: 'Besok, coba halaman belakang kertas tanpa melihat yang depan. Berikutnya kita bahas file dan folder.' }] },
+      { type: 'quiz', spare: true, title: 'Cadangan (tanpa internet): satu hitungan ini salah. Yang mana?', sub: 'Modal Rp 40.000, mau untung 25%. Kira-kira begini AI menjawab:', menit: 3, guru: 'Latihan cadangan kalau internet mati. Jawaban salah ada di nomor 3 (seharusnya Rp 50.000).', right: '3',
+        options: [
+          ['1', 'Modal per buah Rp 40.000.', 'Yang ini benar.'],
+          ['2', 'Untung 25% dari modal adalah Rp 10.000.', 'Yang ini benar.'],
+          ['3', 'Harga jual per buah Rp 45.000.', 'Mestinya Rp 50.000. Karena itu angka lewat Excel dulu.'],
+          ['4', 'Untung dari 10 buah Rp 100.000.', 'Yang ini benar.']
+        ] }
+    ],
+    guruPrep: [
+      'Cetak File 2 (Kertas Latihan) bolak-balik (2 lembar A4).',
+      'Tanyakan produk apa yang paling ia kuasai (untuk Tes 1).',
+      'Buka gemini.google.com di tab lain; kalau perlu login, pakai akun Anda dengan "Percakapan sementara (Temporary chat)".',
+      'Kirim File 3 (Baca di HP) ke WhatsApp-nya untuk dibawa pulang.'
+    ],
+    guruQA: [
+      ['Kalau cuma menebak, kok bisa pintar?', 'Karena tebakannya dilatih dengan teks yang luar biasa banyak.'],
+      ['Jadi percuma dong?', 'Tidak. Buat draf surat cepat sekali. Faktanya saja yang dicek.'],
+      ['Apa bedanya dengan Google?', 'Google mencarikan halaman. AI menulis jawabannya sendiri.'],
+      ['Obrolannya disimpan?', 'Iya. Di akun Gemini pribadi, yang ditinjau manusia bisa disimpan sampai tiga tahun, kecuali dimatikan.'],
+      ['Kapan bisa untuk data usaha saya?', 'Di pertemuan terakhir. Datanya kita rapikan dulu.']
+    ],
+    guruStuck: [
+      ['Tidak ketemu kotak ketik', 'Di PC ada di tengah layar kosong; di HP atau sesudah tanya pertama, pindah ke bawah.'],
+      ['Dua jawaban mirip persis', 'Bagus, berarti tebakannya kuat. Cari bagian yang kurang lengkap atau terlalu umum.'],
+      ['Mengetik pelan', 'Tunggu saja, atau pakai ikon mikrofon "Dikte (Dictate)".'],
+      ['Internet mati', 'Lompat ke slide cadangan (hitung harga Rp 40.000 + 25%).']
+    ],
+    sources: 'gemini.google/overview; arxiv.org/abs/2509.04664 (exam guessing); Nature June 2024 (doi 10.1038/s41586-024-07421-0); support.google.com/gemini/answer/13594961. Checked 23 Dec 2026.',
+    qa: [
+      ['Lanjutkan surat: "Dengan hormat, bersama surat ini kami ___"', 'Mungkin "sampaikan". AI menebak kata berikutnya berdasarkan probabilitas, tidak selalu mengambil yang teratas, jadi hasilnya bisa berubah.'],
+      ['Tebak kata tertutup: "Harga di atas belum termasuk [ ... ]"', 'PPN. AI belajar dari jutaan kalimat yang ditutup satu katanya hingga jarang meleset. Hasilnya disebut model bahasa.'],
+      ['Ujian pilihan ganda dan Anda ragu: tebak atau kosongkan?', 'Hampir semua orang menebak karena kosong pasti nol. AI dinilai dengan cara mirip, sehingga ia tetap menebak dengan nada yakin.'],
+      ['Proklamasi Kemerdekaan RI 17 Agustus 1954 - mana yang salah?', 'Tahunnya 1945. Mudah terlihat karena Anda sudah tahu faktanya.'],
+      ['"Menurut Pasal 14 Peraturan 87/2021, izin berlaku 5 tahun." Benar atau salah?', 'Tidak kelihatan. Pasal itu dikarang. Saat AI mengarang dengan yakin, itu disebut halusinasi.']
+    ],
+    glossary: [
+      ['Halusinasi', 'AI mengarang jawaban, tetapi terdengar sangat yakin.'],
+      ['Model bahasa', 'Nama teknis AI yang menebak kata, seperti Gemini dan ChatGPT.'],
+      ['Kode OTP', 'Angka sekali pakai yang dikirim ke HP Anda.']
+    ]
+  },
+  {
+    no: 2, title: 'File dan folder', rule: 'Lihat buntutnya, baru dibuka.', duration: '35 menit',
+    summary: 'Membaca akhiran (buntut) file sebelum membuka, beda .xlsx/.pdf/.jpg, dan menghindari jebakan .apk/.exe.',
+    ask: 'Kapan sebuah file boleh dibuka?',
+    slides: [
+      { type: 'cover', title: 'Lihat buntutnya, baru dibuka.', sub: 'Nama file bisa bohong. Buntutnya yang menentukan.', art: 'berkasMeja', menit: 1, guru: '"Buntut itu huruf setelah titik terakhir di nama file." Tunjuk baki arsip di sebelah kanan.' },
+      { title: 'Pertemuan lalu: AI menebak, Anda yang ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat pertemuan lalu, lalu cocokkan kertas latihan dari rumah.',
+        steps: [{ takeaway: 'cek.', text: 'Tanya dua kali, buka sumbernya, hitung ulang di Excel.' }] },
+      { title: 'Semuanya angka produksi. Bedanya apa?', chips: ['Produksi.xlsx', 'Produksi.pdf', 'Produksi.jpg'], menit: 4, guru: 'Biarkan dia menebak bedanya dulu. Karena dia sudah biasa pakai Excel, minta dia menjelaskan sendiri.',
+        steps: [{ cards: [['.xlsx · Tabel', 'Bisa langsung dihitung.'], ['.pdf · Hasil jadi', 'Rapi, susah diubah.'], ['.jpg · Cuma foto', 'Tidak bisa dihitung.']], text: 'Nanti, kalau mau tanya AI soal angka, beri tabelnya. Dari foto, AI harus menebak lagi.' }] },
+      { title: 'Ini undangan?', chips: ['Undangan Pernikahan.apk'], menit: 4, guru: 'Tanya: "Pernah dapat undangan begini di WhatsApp?" Banyak orang pernah. Biarkan dia bercerita dulu.',
+        steps: [{ danger: 'Bukan undangan! Buntut .apk adalah aplikasi untuk HP Android.', text: 'Begitu dipasang, penipu bisa membaca SMS Anda, termasuk kode OTP dari bank. Jangan dibuka, hapus saja.' }] },
+      { title: 'Yang ini pasti PDF?', chips: ['Faktur.pdf'], menit: 4, guru: 'Tekan Lanjut pertama: buntut .exe muncul. Tekan Lanjut kedua untuk cara menyalakannya, lalu praktikkan bareng di PC.',
+        steps: [
+          { danger: 'Faktur.pdf.exe - Belum tentu PDF!', text: 'Windows sering menyembunyikan buntut aslinya, dan .exe itu program.' },
+          { text: 'Supaya kelihatan, buka File Explorer lalu klik: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions).' }
+        ] },
+      { title: 'Cukup hafal empat', menit: 2, guru: 'Cukup hafal empat buntut ini dan satu aturan tegas untuk semua buntut lainnya.',
+        cards: [['.xlsx', 'Tabel (Excel)'], ['.docx', 'Surat (Word)'], ['.pdf', 'Dokumen jadi'], ['.jpg', 'Foto']],
+        steps: [{ takeaway: 'Di luar empat ini, telepon dulu pengirimnya.', text: 'Yang empat ini pun, buka kalau Anda kenal orangnya.' }] },
+      { title: 'Supaya gampang dicari lagi', chips: ['laporan fix final (2).xlsx'], ask: 'Tahun depan, masih ingat isinya apa?', menit: 2, guru: 'Hampir semua orang pernah punya file bernama "fix final (2)". Tertawakan bareng.',
+        steps: [{ highlight: '2026-10 Produksi.xlsx', text: 'Tahun dan bulan di depan. Nanti semua file urut sendiri.' }] },
+      { title: 'Tes 1: rapikan yang ini', menit: 7, guru: 'Dia yang kerjakan sendiri di folder Latihan rapikan. File .pdf masuk Surat. File .apk biarkan di luar atau hapus.',
+        numbered: [
+          'Buka folder "Latihan rapikan". Isinya lima file contoh.',
+          'Buat tiga folder: Angka, Surat, Foto (tekan Ctrl + Shift + N).',
+          'Seret tiap file ke tempatnya.',
+          'Satu file jangan dibuka. Yang mana, dan kenapa?'
+        ] },
+      { title: 'Tes 2: lihat HP Anda', menit: 4, guru: 'Pakai HP dia sendiri. Anda hanya melihat kalau dia menunjukkan layarnya.',
+        numbered: [
+          'Buka WhatsApp. Cari tiga file yang pernah dikirim orang.',
+          'Baca buntutnya sebelum diketuk. Tulis di kertas.',
+          'Ketemu .apk? Jangan dibuka. Hapus, lalu telepon orangnya.'
+        ] },
+      { type: 'quiz', title: 'Teman mengirim "Foto reuni.apk". Anda apakan?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
+        options: [
+          ['A', 'Buka saja, kan dari teman', 'Akun teman juga bisa dibajak orang.'],
+          ['B', 'Simpan dulu, buka nanti malam', 'Nanti malam pun isinya tetap aplikasi.'],
+          ['C', 'Telepon dulu, jangan langsung dibuka', 'Foto tidak pernah berbuntut .apk.']
+        ] },
+      { type: 'quiz', title: 'Anda ingin AI membaca angka produksi. Beri yang mana?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
+        options: [
+          ['A', 'Tabel aslinya yang berbuntut .xlsx', 'Angkanya terbaca langsung. Totalnya tetap Anda cek.'],
+          ['B', 'Foto layar yang berbuntut .jpg', 'Dari foto, AI harus menebak angkanya.'],
+          ['C', 'Hasil cetakan yang berbuntut .pdf', 'Bisa dibaca, tetapi kolomnya sering berantakan.']
+        ] },
+      { title: 'Jadi, kapan sebuah file boleh dibuka?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu jawabannya pakai kata-kata sendiri, catat, lalu tekan Lanjut.',
+        steps: [{ takeaway: 'Lihat buntutnya. Tidak kenal? Telepon dulu orangnya.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: apa yang dijaga Google, dan apa yang harus Anda jaga sendiri.' }] }
+    ],
+    guruPrep: [
+      'Cetak File 2 (Kertas Latihan) bolak-balik.',
+      'Siapkan folder "Latihan rapikan" di PC (file .apk di dalamnya hanya teks kosong, aman untuk latihan).',
+      'Kirim File 3 (Baca di HP) ke WhatsApp-nya.'
+    ],
+    guruQA: [
+      ['iPhone juga kena .apk?', 'File .apk khusus Android, tetapi link palsu tetap bisa masuk ke iPhone.'],
+      ['Kalau sudah terlanjur dipasang?', 'Telepon bank sekarang juga lewat nomor resminya.'],
+      ['PDF pasti aman?', 'Tidak ada yang pasti aman. Kenal orangnya dan memang ditunggu, baru dibuka.'],
+      ['Google Sheets buntutnya apa?', 'Tidak ada. Dia tinggal di internet. Nanti kita ke sana.']
+    ],
+    guruStuck: [
+      ['Buntut file tidak terlihat di Windows', 'File Explorer: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions).'],
+      ['Salah seret file', 'Tekan Ctrl + Z untuk membatalkan.'],
+      ['Ctrl + Shift + N tidak jalan', 'Klik sekali di ruang kosong dalam folder, lalu ulangi.']
+    ],
+    sources: 'Bank Mandiri (modus unduh file .apk pencurian OTP); Microsoft Support ("Ekstensi nama file umum di Windows"). Checked 23 Dec 2026.',
+    qa: [
+      ['Tiga file angka produksi (.xlsx, .pdf, .jpg) - mana yang bisa dijumlahkan?', 'Yang .xlsx (tabel). Yang .pdf hasil jadi, yang .jpg cuma foto.'],
+      ['WhatsApp kirim "Undangan Pernikahan.apk" - betul undangan?', 'Bukan. .apk adalah aplikasi Android yang bisa mencuri SMS termasuk OTP bank. Hapus saja.'],
+      ['Di PC tertulis "Faktur.pdf" - pasti PDF?', 'Belum tentu. Windows sering menyembunyikan buntut asli (.exe). Nyalakan Ekstensi nama file.'],
+      ['"laporan fix final (2).xlsx" vs "2026-10 Produksi.xlsx" - mana lebih gampang dicari?', '2026-10 Produksi.xlsx, karena tahun dan bulan di depan otomatis mengurutkan file.']
+    ],
+    glossary: [
+      ['Buntut file (ekstensi)', 'Huruf setelah titik terakhir di nama file yang menentukan jenis isinya.'],
+      ['.apk', 'File aplikasi untuk HP Android.'],
+      ['.exe', 'File program untuk komputer Windows.']
+    ]
+  },
+  {
+    no: 3, title: 'Siapa menjaga apa', rule: 'Google jaga gedungnya, Anda jaga kuncinya.', duration: '40 menit',
+    summary: 'Analogi loker Google: gedung dan enkripsi dijaga Google, tiga kunci rahasia (sandi, OTP, PIN) dijaga Anda.',
+    ask: 'Siapa menjaga apa?', extra: 'Apa yang masih bikin ragu dari Google? Tulis kata-katanya sendiri.',
+    slides: [
+      { type: 'cover', title: 'Google jaga gedungnya. Anda jaga kuncinya.', sub: 'Seperti loker: ada satpam di depan, kuncinya di saku Anda.', art: 'loker', menit: 2, guru: 'Dia masih takut taruh data di Google. Tanya dulu: "Apa yang paling bikin Anda takut?" Dengarkan dan catat.' },
+      { title: 'Pertemuan lalu: lihat buntutnya, baru ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
+        steps: [{ takeaway: 'dibuka.', text: 'Di luar .xlsx, .docx, .pdf, dan .jpg, telepon dulu pengirimnya.' }] },
+      { title: 'Kalau hard disk di Google dicuri?', prompt: 'Tabungan keluarga, Januari: Rp 48.500.000', ask: 'Tulisan ini bisa dibaca malingnya?', menit: 4, guru: 'Biarkan dia menebak dulu. Lanjut pertama: tulisan diacak (enkripsi). Lanjut kedua: batasan jujur.',
+        steps: [
+          { quote: 'x7Qm9vT2Lk0z8RwPe4YnJ5bHc3sUa6D', text: 'Harusnya tidak. Sebelum disimpan, isinya diacak dulu. Namanya enkripsi.' },
+          { text: 'File Anda juga tertutup sampai Anda membagikannya. Tapi tidak ada gedung yang pasti aman, jadi daftar PIN dan kata sandi jangan ditaruh di sana.' }
+        ] },
+      { title: 'Terus, maling masuknya lewat mana?', ask: 'Menurut Anda?', menit: 3, guru: 'Kemungkinan dia menjawab "hacker". Tekan Lanjut dan jelaskan pelan-pelan: lewat memancing kunci (phishing).',
+        steps: [
+          { takeaway: 'Lewat kuncinya.', text: 'Dia tidak perlu membobol apa-apa. Cukup menelepon atau kirim pesan, lalu minta kuncinya ke Anda.' },
+          { text: 'Namanya phishing, plesetan dari fishing (memancing). Google pernah meneliti akun yang dibajak, dan cara ini yang paling berbahaya.' }
+        ] },
+      { title: 'Mana saja kunci akun Anda?', chips: ['Kata sandi', 'Alamat email', 'Kode OTP', 'Nomor HP', 'PIN'], ask: 'Boleh lebih dari satu.', menit: 3, guru: 'Minta dia menunjuk mana saja yang termasuk kunci. Email dan nomor HP cuma nomor di pintu loker.',
+        steps: [{ highlight: 'Kunci: Kata sandi, Kode OTP, dan PIN', text: 'Yang pegang tiga ini bisa membuka loker Anda. Alamat email dan nomor HP cuma nomor lokernya: orang boleh tahu, tetap tidak bisa membuka.' }] },
+      { title: 'Kapan kuncinya boleh dipakai?', ask: 'Kode OTP memang untuk dipakai. Kapan boleh, kapan tidak?', menit: 3, guru: '"Diketik sendiri boleh, disebutkan ke orang jangan." Termasuk kalau dia yang menelepon balik ke nomor palsu.',
+        steps: [
+          { cards: [['Diketik di aplikasinya', 'Boleh, asal Anda sendiri yang membuka aplikasinya.'], ['Disebutkan ke orang', 'Jangan pernah. Yang minta itu palsu, juga kalau Anda yang menelepon.']] },
+          { takeaway: 'Yang asli tidak pernah minta kuncinya.', text: 'Bank tidak, Google tidak, saya juga tidak.' }
+        ] },
+      { title: 'Pengirimnya tertulis bank Anda. Percaya?', menit: 3, guru: 'Modus tarif Rp 150.000/bulan ini kasus nyata peringatan BCA. Link .contoh tidak membuka apa-apa.',
+        quotes: ['[SMS · Bank Anda] Transfer Rp 2.000.000 berhasil.', '[SMS · Bank Anda] Mulai besok biaya transfer jadi Rp 150.000/bulan. Tidak setuju? Isi formulir di tarif-baru.contoh'],
+        steps: [
+          { text: 'Jangan. Nama pengirim bisa ditiru sampai menyelip di antara SMS asli. Bahasanya rapi? AI bisa menulis serapi bank.' },
+          { takeaway: 'Jangan lihat siapa yang mengirim. Lihat dia minta apa.' }
+        ] },
+      { title: 'Teman minta tolong. Anda kirim?', menit: 3, guru: 'Orang baik sering langsung kirim kode. Tanya: "Coba lihat lagi, ini kunci WhatsApp siapa?"',
+        quotes: ['[SMS] Kode WhatsApp Anda: 318-406. Jangan bagikan ke siapa pun.', '[WhatsApp dari Budi] Maaf, kode saya salah terkirim ke nomor Anda. Tolong kirim ke sini, ya.'],
+        steps: [
+          { takeaway: 'Itu kunci WhatsApp Anda sendiri.', text: 'Begitu dikirim, akun Anda bisa pindah tangan.' },
+          { text: 'Budi mungkin tidak tahu apa-apa. Akunnya dipakai maling, dan sekarang giliran Anda yang dipancing.' }
+        ] },
+      { title: 'Telepon masuk, suaranya persis saya', prompt: '"HP saya rusak, ini pinjam punya teman. Tolong transfer dulu Rp 2 juta. Nanti sore saya ganti."', ask: 'Pasti saya?', menit: 3, guru: 'Bacakan dengan suara Anda sendiri supaya terasa nyata. OJK memang memperingatkan penipuan tiruan suara AI.',
+        steps: [
+          { text: 'Belum tentu. AI sudah bisa meniru suara orang. OJK sampai mengeluarkan peringatan soal ini.' },
+          { takeaway: 'Tutup dulu, lalu telepon nomor saya yang biasa.', text: 'Kalau itu memang saya, saya tidak akan marah.' }
+        ] },
+      { title: 'Tes 1: percaya, atau jangan dulu?', ask: 'Lihat dia minta apa di tiap pesan ini.', menit: 5, guru: 'Dia centang dulu di kertas, baru tekan Lanjut.',
+        table: [
+          ['Anda sedang login', 'Kode OTP Anda 604218.', 'Percaya'],
+          ['SMS', 'Paket tertahan. Bayar Rp 4.500 di link ini.', 'Jangan dulu'],
+          ['Telepon', 'Ini Google. Akun dibobol. Sebutkan kodenya.', 'Jangan, palsu'],
+          ['Teman', 'Besok jadi ketemu jam 10, ya?', 'Percaya'],
+          ['Nomor asing', 'Ini nomor baru saya. Kirim Rp 2 juta dulu.', 'Jangan dulu'],
+          ['Email', 'Ada login baru di akun Google Anda. Cek di sini.', 'Jangan dulu']
+        ],
+        steps: [{ takeaway: 'Minta kode, uang, atau klik? Cek sendiri dulu.' }] },
+      { title: 'Tes 2: siapkan sebelum butuh', menit: 5, guru: 'Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor call center bank resmi, sepakati kata rahasia lisan berdua.',
+        numbered: [
+          'Simpan nomor resmi bank Anda di kontak HP (ambil dari aplikasi bank atau tanya cabang; yang di Google Maps dan stiker ATM bisa palsu).',
+          'Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada "saya" menelepon minta uang, tanyakan kata itu.',
+          'Cari satu pesan aneh di HP Anda. Dia minta apa?'
+        ] },
+      { type: 'quiz', title: 'Telepon masuk: "Uang Anda sedang ditarik orang! Sebutkan kodenya, kami batalkan."', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: B.', right: 'B',
+        options: [
+          ['A', 'Sebutkan kodenya supaya uang Anda selamat', 'Justru kode itu yang dia butuhkan untuk menariknya.'],
+          ['B', 'Tutup, lalu telepon nomor resmi bank', 'Kalau memang ada masalah, bank yang asli bisa melihatnya.'],
+          ['C', 'Tanyakan dulu nama lengkap dan jabatannya', 'Nama dan jabatan gampang dikarang.']
+        ] },
+      { type: 'quiz', title: 'Mana yang sudah diurus Google untuk Anda?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
+        options: [
+          ['A', 'Mengacak isi file yang tersimpan', 'Itu enkripsi. Jalan sendiri, tidak perlu dinyalakan.'],
+          ['B', 'Merahasiakan kode yang baru masuk', 'Kodenya masuk ke HP Anda, jadi Anda yang jaga.'],
+          ['C', 'Memilih siapa boleh melihat file', 'File tertutup sampai Anda membagikannya.']
+        ] },
+      { title: 'Jadi, siapa menjaga apa?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan jawabannya dengan kata-kata sendiri dulu, catat, lalu tekan Lanjut.',
+        steps: [{ takeaway: 'Google jaga gedungnya, Anda jaga kuncinya. Yang asli tidak pernah minta kuncinya.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita pasang kunci kedua.' }] }
+    ],
+    guruPrep: [
+      'Cetak File 2 bolak-balik dan kirim File 3 ke WhatsApp-nya.',
+      'Pikirkan satu kata rahasia berdua untuk Tes 2 (ucapkan lisan saja, jangan lewat WhatsApp).'
+    ],
+    guruQA: [
+      ['Google bisa membaca file saya?', 'Secara teknis bisa kalau diizinkan atau diminta hukum, tetapi tidak dipakai untuk iklan.'],
+      ['Aman di laptop saja, kan?', 'Laptop juga bisa rusak atau hilang. Nanti kita simpan di dua tempat.'],
+      ['Kurir minta kode, boleh?', 'Kode serah terima paket boleh asal paketnya sudah di tangan. Kode OTP bank/WhatsApp jangan.'],
+      ['Yang kena tipu cuma orang ceroboh?', 'Dalam dua tahun ada 780.706 laporan ke pusat penipuan OJK (IASC). Siapa saja bisa kena.']
+    ],
+    guruStuck: [
+      ['Baru saja telanjur memberi kode ke penipu', 'Hentikan pelajaran! Kode bank: telepon bank minta blokir + lapor iasc.ojk.go.id. WhatsApp: login ulang dan kabari teman. Google: ganti sandi segera.'],
+      ['Jadi takut sama semuanya', '"Kuncinya cuma tiga. Selama tiga itu tidak dikasih, Anda sudah jauh lebih aman."']
+    ],
+    sources: 'support.google.com/drive/answer/10375054; support.google.com/faqs/answer/17170932; Google Security Blog; OJK Nov 2025; BCA Awas Modus; RRI 10 Dec 2026 (IASC 780.706 reports). Checked 23 Dec 2026.',
+    qa: [
+      ['Hard disk Google dicuri - maling bisa membaca?', 'Harusnya tidak, karena isi diacak (enkripsi). Namun daftar PIN/sandi tetap jangan ditaruh di sana.'],
+      ['Mana saja kunci akun Anda?', 'Kata sandi, kode OTP, dan PIN. Email & nomor HP cuma nomor loker.'],
+      ['SMS dari nama Bank Anda minta klik link tarif Rp 150.000/bulan - percaya?', 'Tidak. Nama pengirim bisa dipalsukan. Lihat dia minta apa.'],
+      ['Teman lama (Budi) minta kode WhatsApp yang "salah kirim" - kirim?', 'Jangan. Itu kunci WhatsApp Anda sendiri; akun Budi kemungkinan sedang dibajak.'],
+      ['Telepon bersuara persis saya minta transfer mendadak - pasti saya?', 'Belum tentu, AI bisa meniru suara. Tutup lalu telepon nomor biasa.']
+    ],
+    glossary: [
+      ['Enkripsi', 'Isi data diacak supaya tidak terbaca kalau dicuri.'],
+      ['Phishing', 'Pesan atau telepon palsu yang memancing kunci Anda.'],
+      ['IASC', 'Pusat laporan penipuan keuangan milik OJK (iasc.ojk.go.id).']
+    ]
+  },
+  {
+    no: 4, title: 'Kunci kedua', rule: 'Satu kunci dicuri, lokernya tetap tertutup.', duration: '45 menit',
+    summary: 'Memasang Verifikasi 2 Langkah di HP, menolak login palsu, dan mencetak sepuluh kode cadangan di kertas.',
+    ask: 'Kenapa pakai dua kunci?', extra: 'Tombol mana yang namanya beda dengan di kertas?',
+    slides: [
+      { type: 'cover', title: 'Satu kunci dicuri, lokernya tetap tertutup.', sub: 'Hari ini kita pasang kunci kedua di akun Google Anda.', art: 'lokerDua', menit: 1, guru: 'Hari ini praktik langsung di akun Google miliknya. Dia yang mengetik kata sandinya sendiri.' },
+      { title: 'Pertemuan lalu: Google jaga gedungnya, Anda jaga ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
+        steps: [{ takeaway: 'kuncinya.', text: 'Kata sandi, kode OTP, PIN. Diketik boleh, disebutkan jangan.' }] },
+      { title: 'Maling tahu kata sandi Google Anda. Dia bisa masuk?', ask: 'Menurut Anda?', menit: 3, guru: '"Yang satu di kepala, yang satu lagi ada di tangan."',
+        steps: [
+          { cards: [['Kuncinya cuma satu', 'Bisa. Dia ketik kata sandinya, lalu masuk.'], ['Kuncinya dua', 'Belum. Google bertanya dulu ke HP Anda.']] },
+          { text: 'Kata sandi bisa dicuri dari jauh. HP Anda ada di tangan Anda. Namanya Verifikasi 2 Langkah (2-Step Verification).' }
+        ] },
+      { title: 'Tiba-tiba HP Anda bertanya begini', prompt: 'Mencoba login? · Windows, dekat Medan · Baru saja  [ Ya ]  [ Tidak ]', ask: 'Padahal Anda tidak sedang login. Tekan apa?', menit: 3, guru: 'Tekankan baris terakhir: kalau halaman login dibuka dari link palsu, HP ikut bertanya, jadi jangan tekan Ya.',
+        steps: [
+          { text: 'Tidak (No, don\'t allow). Ada orang yang sudah tahu kata sandi Anda dan sedang mencoba masuk. Habis itu, ganti kata sandinya.' },
+          { takeaway: 'Tidak merasa login? Tekan Tidak.', text: 'Ya (Yes, it\'s me) cuma untuk login yang Anda mulai sendiri, bukan lewat link kiriman orang.' }
+        ] },
+      { title: 'Pertanyaannya muncul 20 kali, lalu ada telepon', prompt: '"Ini dari Google. Tekan Ya saja, nanti berhenti sendiri."', ask: 'Anda tekan Ya?', menit: 3, guru: 'Bacakan dengan nada ramah tapi agak bosan, persis penipu sungguhan.',
+        steps: [
+          { danger: 'Jangan!', text: 'Malingnya menunggu Anda capek. Sekali Anda tekan Ya, dia masuk.' },
+          { text: 'Google tidak pernah menelepon untuk minta Anda menekan Ya. Tutup teleponnya, tekan Tidak, lalu ganti kata sandinya.' }
+        ] },
+      { title: 'HP hilang. Masih bisa masuk ke akun?', ask: 'Menurut Anda?', menit: 3, guru: 'Tanya dulu: "Apa yang Anda takutkan kalau HP-nya hilang?"',
+        steps: [
+          { takeaway: 'Masih, kalau Anda punya kode cadangan.', text: 'Sepuluh kode dari Google, masing-masing sekali pakai. Satu kode bisa menggantikan HP Anda.' },
+          { text: 'Cetak sebelum HP hilang, lalu simpan bersama paspor atau surat penting. Jangan difoto dan jangan dikirim ke siapa pun.' }
+        ] },
+      { title: 'Seberapa ampuh kunci kedua ini?', prompt: 'Google memasangnya di lebih dari 150 juta akun. Akun yang dibajak turun berapa banyak?', ask: 'Sedikit, separuh, atau habis?', menit: 2, guru: 'Jujur bahwa kunci kedua menurunkan pembajakan sekitar separuh, bukan menghilangkan semua bahaya.',
+        steps: [{ takeaway: 'Separuh.', text: 'Tidak habis. Jadi aturan yang kemarin tetap berlaku: diketik boleh, disebutkan jangan.' }] },
+      { title: 'Tes 1: pasang di akun Anda sendiri', menit: 15, guru: 'Pelan-pelan saja. Kalau nama tombol beda, cari "Verifikasi 2 Langkah" di kotak pencarian atas. Jangan berhenti sebelum 10 kode tercetak di kertas.',
+        numbered: [
+          'Buka myaccount.google.com, lalu Keamanan & login (Security & sign-in).',
+          'Cek Nomor telepon pemulihan (Recovery phone). Masih nomor Anda?',
+          'Buka Verifikasi 2 Langkah (2-Step Verification). Kalau belum aktif, aktifkan dan ikuti petunjuk di layar.',
+          'Di halaman yang sama, buka Kode cadangan (Backup codes), lalu Cetak (Print).'
+        ] },
+      { title: 'Tes 2: coba kuncinya', menit: 6, guru: 'Dia login sendiri di jendela samaran, baca pertanyaan di HP dulu, baru tekan Ya (Yes, it\'s me). Sesudah itu tutup jendela samaran.',
+        numbered: [
+          'Di PC, tekan Ctrl + Shift + N (jendela samaran yang belum kenal Anda).',
+          'Login ke akun Google Anda di situ. Ketik sendiri kata sandinya.',
+          'HP Anda bertanya. Baca dulu, lalu tekan Ya (Yes, it\'s me). Kali ini memang Anda yang mulai.',
+          'Kunci layar HP sudah aktif? HP Anda sekarang jadi kunci juga.',
+          'Kode cadangannya sudah di kertas? Baru selesai.'
+        ] },
+      { type: 'quiz', title: 'Jam dua pagi HP bertanya: ada yang login. Lalu?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
+        options: [
+          ['A', 'Tidak, lalu ganti kata sandinya', 'Dia tertahan, dan kata sandi yang bocor tidak berguna lagi.'],
+          ['B', 'Ya, supaya pertanyaannya cepat hilang', 'Itu yang ditunggu malingnya.'],
+          ['C', 'Diamkan saja, besok baru dilihat', 'Dia memang belum masuk, tapi kata sandi Anda sudah bocor.']
+        ] },
+      { type: 'quiz', title: 'Kode cadangan enaknya disimpan di mana?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
+        options: [
+          ['A', 'Di galeri foto HP Anda', 'Kalau HP-nya hilang, kodenya ikut hilang.'],
+          ['B', 'Di chat WhatsApp dengan saya', 'Akun WhatsApp saya juga bisa dibajak orang.'],
+          ['C', 'Di kertas, bersama surat penting', 'Maling dari jauh tidak bisa mengambil kertas.']
+        ] },
+      { title: 'Jadi, kenapa pakai dua kunci?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan jawabannya dengan kata-kata sendiri dulu, catat, baru tekan Lanjut.',
+        steps: [{ takeaway: 'Satu kunci dicuri, lokernya tetap tertutup. Tidak merasa login? Tekan Tidak.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita taruh file pertama di loker itu.' }] }
+    ],
+    guruPrep: [
+      'Beberapa hari sebelumnya: pastikan ia ingat kata sandi Google & nomor pemulihan masih aktif (perubahan nomor butuh waktu hingga 7 hari).',
+      'Di iPhone, pastikan aplikasi Gmail atau Google sudah terpasang dan login agar notifikasi prompt masuk.',
+      'Siapkan printer atau pulpen + kertas untuk 10 kode cadangan.'
+    ],
+    guruQA: [
+      ['Tiap buka Gmail ditanya terus?', 'Tidak, cuma waktu login baru. Selama tetap login di HP sendiri, tidak ditanya.'],
+      ['Kata rahasia kemarin jangan ditulis, kok ini ditulis?', 'Ini untuk jaga-jaga saat HP hilang, jadi harus ada di luar HP, di kertas.'],
+      ['Kalau HP betul-betul hilang?', 'Masuk dari PC pakai satu kode cadangan, lalu keluarkan HP itu dari akun Anda dan coret kode yang sudah dipakai.']
+    ],
+    guruStuck: [
+      ['Google menawarkan "kunci sandi" (passkey)', 'Lewati dulu hari ini: pilih "Lain kali (Not now)" atau "Coba cara lain (Try another way)".'],
+      ['HP tidak menerima pertanyaan', 'Cek internet, tarik notifikasi, atau buka aplikasi Gmail. Masih kosong? Pilih "Coba cara lain" -> kode SMS.'],
+      ['"Jangan tanya lagi di komputer ini"', 'Hanya centang di PC miliknya sendiri, jangan di PC Anda.']
+    ],
+    sources: 'support.google.com/accounts/answer/185839, 1187538, 41078, 183723, 7026266, 185834; Google Blog Feb 2022 (150M accounts, 50% drop); CISA Oct 2022. Checked 23 Dec 2026.',
+    qa: [
+      ['Maling tahu kata sandi, kuncinya cuma satu - bisa masuk?', 'Bisa. Karena itu dipasang kunci kedua (Verifikasi 2 Langkah) lewat HP.'],
+      ['Tidak sedang login, HP bertanya "Mencoba login?" - tekan apa?', 'Tidak (No, don\'t allow), lalu ganti kata sandinya.'],
+      ['Muncul 20 kali lalu telepon "Google" suruh tekan Ya - tekan?', 'Tetap Tidak. Malingnya menunggu Anda capek.'],
+      ['HP hilang - masih bisa masuk?', 'Masih, pakai satu dari sepuluh kode cadangan yang sudah dicetak di kertas.']
+    ],
+    glossary: [
+      ['Verifikasi 2 Langkah', 'Login butuh kata sandi dulu, lalu HP Anda ditanya.'],
+      ['Kode cadangan', 'Sepuluh kode sekali pakai di kertas sebagai pengganti HP bila hilang.'],
+      ['Jendela samaran (Incognito)', 'Jendela browser yang belum menyimpan login Anda.']
+    ]
+  },
+  {
+    no: 5, title: 'Taruh file di Drive', rule: 'Yang naik cuma salinannya.', duration: '40 menit',
+    summary: 'Upload foto dari HP dan daftar harga dari PC, pahami bahwa yang naik cuma salinannya, plus beda Google Foto.',
+    ask: 'Sesudah upload, file Anda ada di mana saja?', extra: 'Tombol mana yang namanya beda dengan di kertas?',
+    slides: [
+      { type: 'cover', title: 'File pertama masuk loker.', sub: 'Di loker Anda ada tempat untuk file, namanya Google Drive. Hari ini kita isi, dari HP dan dari PC.', art: 'lokerTerbuka', menit: 1, guru: 'Pastikan kedua HP dan PC memakai akun Google yang sama supaya foto langsung ketemu di loker yang sama.' },
+      { title: 'Pertemuan lalu: satu kunci dicuri, lokernya tetap ...', ask: 'Lanjutannya?', menit: 2, guru: 'Biarkan dia melengkapi kalimat pertemuan lalu dan cocokkan kertas latihan.',
+        steps: [{ takeaway: 'tertutup.', text: 'Masih ada kunci kedua, yaitu HP Anda. Tidak merasa login? Tekan Tidak.' }] },
+      { title: 'Anda upload daftar harga ke Drive. Yang di PC ke mana?', art: 'naik', ask: 'Upload itu menaikkan file ke internet. Menurut Anda, file di PC ke mana?', menit: 4, guru: 'Biarkan dia menebak dulu. Tekan Lanjut dan lihat animasi kertasnya pindah: "Seperti fotokopi: yang naik salinannya, yang di PC tetap ada."',
+        steps: [{ takeaway: 'Tetap di PC. Yang naik cuma salinannya.', text: 'Seperti foto yang Anda kirim lewat WhatsApp. Di galeri, fotonya masih ada.' }] },
+      { title: 'Bulan depan PC itu rusak. Daftar harganya hilang?', ask: 'Menurut Anda?', menit: 3, guru: 'Banyak orang mengira cloud itu gaib. "Cuma komputer di gedung Google yang kita pinjam lewat internet."',
+        steps: [{ takeaway: 'Tidak. Buka saja dari HP.', text: 'Salinannya ada di komputer Google. Orang menyebutnya cloud. Bukan awan, cuma komputer di gedung yang dijaga Google.' }] },
+      { title: 'Harga naik, Anda ubah file di PC. Yang di Drive ikut?', ask: 'Kemarin dua-duanya Rp 85.000. Di PC sekarang Rp 90.000. Di Drive?', menit: 4, guru: 'Slide paling penting untuk kerja harian. Tanya: "Kalau PC rusak sekarang, harga mana yang selamat?" Yang lama (Rp 85.000).',
+        cards: [['Di PC', 'Kursi, Rp 90.000'], ['Di Drive', 'Masih Rp 85.000 (sebelum upload ulang)']],
+        steps: [
+          { text: 'Tidak ikut. Sekarang filenya dua, dan isinya beda.' },
+          { takeaway: 'Mau sama lagi? Upload ulang dari PC.' }
+        ] },
+      { title: 'Salah pilih, yang naik malah foto keluarga. Hapus yang mana?', ask: 'Yang di Drive, atau yang di PC?', menit: 3, guru: 'Ini yang paling menenangkan rasa takut salah klik: salah upload bisa dihapus, orang lain tidak melihat, dan ada Sampah 30 hari.',
+        steps: [
+          { takeaway: 'Yang di Drive.', text: 'Yang di PC tidak ikut hilang, karena itu file lain.' },
+          { text: 'Ada yang sempat lihat? Tidak, isi Drive tertutup sampai Anda membagikannya. Salah hapus? Drive menyimpannya 30 hari di Sampah (Trash).' }
+        ] },
+      { title: 'Kalau Anda hapus foto di Google Foto?', ask: 'Google Foto (Google Photos) itu aplikasi album foto, beda dengan Drive. Yang di HP masih ada?', menit: 2, guru: 'Kebalikannya Drive! Cek bareng di HP-nya apakah dia pakai Google Foto.',
+        steps: [{ danger: 'Ikut hilang!', text: 'Google Foto tersambung ke galeri HP Anda, Drive tidak. Jadi foto yang masih mau disimpan jangan dihapus di Google Foto.' }] },
+      { title: 'Mana yang jangan ditaruh di Drive?', chips: ['Daftar harga.xlsx', 'Catatan PIN.jpg', 'Nota bensin.jpg'], ask: 'Pilih satu.', menit: 2, guru: 'Biarkan dia sendiri yang menjelaskan kenapa catatan PIN tidak boleh difoto.',
+        steps: [
+          { takeaway: 'Loker buat file, bukan buat kunci.', text: 'Kalau ada maling yang masuk, semua kunci Anda yang lain ikut diambil.' },
+          { text: 'Difoto saja juga jangan. Foto di HP bisa naik sendiri ke Google Foto.' }
+        ] },
+      { title: 'Tes 1: dari HP', menit: 7, guru: 'Di iPhone nama tombolnya "Upload file". Tunggu sampai upload selesai penuh sebelum mengecek galeri.',
+        numbered: [
+          'Foto gelas di meja pakai HP Anda (benda lain boleh, asal bukan rahasia).',
+          'Buka aplikasi Google Drive. Ketuk tanda + di kanan bawah, lalu Upload (atau Upload file di iPhone).',
+          'Pilih foto tadi, ketuk Upload sekali lagi, lalu tunggu sampai selesai.',
+          'Buka galeri. Foto yang di HP masih ada?'
+        ] },
+      { title: 'Tes 2: dari PC', menit: 9, guru: 'Kalau memakai PC Anda, pakai jendela samaran (Ctrl+Shift+N). Di langkah 5 Drive otomatis mengganti file lama; jangan pilih "Keep both files".',
+        numbered: [
+          'Buka drive.google.com, login, lalu klik Drive Saya (My Drive). Foto dari HP sudah ada di sana?',
+          'Klik Baru (New), lalu Upload file (File upload). Pilih "Daftar harga" di folder Latihan upload, lalu Buka (Open).',
+          'Buka Daftar harga yang di PC. Ubah satu harga, tekan Ctrl + S, lalu tutup filenya.',
+          'Klik dua kali Daftar harga yang di Drive. Harganya ikut berubah?',
+          'Kembali ke Drive. Upload ulang Daftar harga, lalu buka lagi. Sekarang sama?'
+        ] },
+      { type: 'quiz', title: 'Anda hapus daftar harga di Drive. Yang di PC?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
+        options: [
+          ['A', 'Tetap ada, itu file lain', 'Yang di Drive cuma salinannya.'],
+          ['B', 'Ikut terhapus saat itu juga', 'Itu terjadi di Google Foto. Drive tidak menyentuh file di PC Anda.'],
+          ['C', 'Hilang sesudah tiga puluh hari', 'Tiga puluh hari itu untuk yang di Sampah Drive. Yang di PC tidak disentuh.']
+        ] },
+      { type: 'quiz', title: 'Di PC sudah Rp 90.000. Kenapa di Drive masih Rp 85.000?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
+        options: [
+          ['A', 'Drive memperbarui filenya seminggu sekali', 'Drive tidak pernah mengecek PC Anda. Dia menunggu Anda upload.'],
+          ['B', 'Internetnya lambat, tunggu sampai besok', 'Ditunggu sebulan pun tetap Rp 85.000.'],
+          ['C', 'Filenya dua, yang berubah satu', 'Mau sama lagi? Upload ulang dari PC.']
+        ] },
+      { title: 'Jadi, sesudah upload, file Anda ada di mana saja?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu jawabannya (jawaban bagus: ada di dua tempat), catat, lalu tekan Lanjut.',
+        steps: [{ takeaway: 'Yang naik cuma salinannya. Loker buat file, bukan buat kunci.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: siapa saja yang boleh melihat isi loker Anda.' }] }
+    ],
+    guruPrep: [
+      'Pastikan akun Google yang login di kedua HP dan PC sama persis.',
+      'Di iPhone: pasang aplikasi Google Drive dari App Store dan login.',
+      'Salin folder "Latihan upload" ke Desktop PC (pakai Ctrl+Shift+N kalau pakai PC Anda).'
+    ],
+    guruQA: [
+      ['Bayar tidak?', 'Tidak, gratis sampai 15 GB (berbagi dengan Gmail dan Google Foto). File Excel kecil sekali.'],
+      ['Kenapa tidak pakai flashdisk saja?', 'Boleh dua-duanya, tapi flashdisk gampang hilang.'],
+      ['Repot dong, upload terus?', 'Nanti kita kerja langsung di Drive (Google Sheets), jadi filenya cuma satu.'],
+      ['Kalau internetnya mati?', 'File asli yang di PC tetap bisa dibuka. Makanya jangan dihapus.']
+    ],
+    guruStuck: [
+      ['Foto belum muncul di PC', 'Cek foto profil kanan atas (akun sama?), klik Drive Saya (My Drive), lalu tekan F5.'],
+      ['"This file is in use"', 'Tutup dulu file Excel-nya di PC sebelum upload.'],
+      ['Upload di HP menunggu Wi-Fi', 'Android Drive -> Setelan -> matikan "Transfer file hanya melalui Wi-Fi".'],
+      ['Telanjur hapus foto di Google Foto', 'Google Foto -> Koleksi -> Sampah -> Pulihkan (dalam 30 hari).']
+    ],
+    sources: 'support.google.com/drive/answer/2424368, 2375102, 10375054, 9312312, 10838124; support.google.com/photos/answer/6128858. Checked 23 Dec 2026.',
+    qa: [
+      ['Upload daftar harga ke Drive - file di PC ke mana?', 'Tetap di PC. Yang naik ke Drive cuma salinannya.'],
+      ['PC rusak bulan depan - daftar harga hilang?', 'Tidak. Salinannya aman di cloud Google Drive dan bisa dibuka dari HP.'],
+      ['Ubah harga di PC - yang di Drive ikut berubah?', 'Tidak. Sekarang ada dua file terpisah. Upload ulang dari PC supaya sama lagi.'],
+      ['Salah upload foto keluarga - hapus yang mana?', 'Hapus yang di Drive saja; yang di PC aman dan tidak ada orang lain yang melihat.'],
+      ['Hapus foto di Google Foto - yang di HP masih ada?', 'Ikut hilang, karena Google Foto tersambung ke galeri HP (beda dengan Drive).']
+    ],
+    glossary: [
+      ['Upload', 'Menaikkan salinan file ke internet.'],
+      ['Google Drive', 'Tempat menyimpan file di akun Google Anda.'],
+      ['Cloud', 'Komputer milik perusahaan seperti Google yang dipakai lewat internet.']
+    ]
+  }
+];
+
+/* ===== 3. Interactive State & Rendering ===== */
+
+const state = { lessonIdx: 0, mode: 'slides', slideIdx: 0, step: 0, showCue: false, quizPicked: {}, qaOpen: {} };
+const $ = (id) => document.getElementById(id);
+const L = () => LESSONS[state.lessonIdx];
+const S = () => L().slides[state.slideIdx];
+const maxStep = (s) => (s.steps && s.steps.length) ? s.steps.length : 0;
+
+function syncHash() {
+  try { history.replaceState(null, '', '#p' + L().no); } catch {}
+}
+function loadHash() {
+  const m = location.hash.match(/^#p([1-5])$/i);
+  if (m) state.lessonIdx = Number(m[1]) - 1;
+}
+
+function nextSlide() {
+  const s = S();
+  if (state.step < maxStep(s)) { state.step++; render(); return; }
+  if (state.slideIdx < L().slides.length - 1) { state.slideIdx++; state.step = 0; scrollTo({ top: 0, behavior: 'instant' }); render(); }
+}
+function prevSlide() {
+  if (state.step > 0) { state.step--; render(); return; }
+  if (state.slideIdx > 0) { state.slideIdx--; state.step = maxStep(S()); scrollTo({ top: 0, behavior: 'instant' }); render(); }
+}
+
+function renderHeader() {
+  const cur = L();
+  $('head-sub').textContent = 'Pelajaran ' + cur.no + ': ' + cur.title + ' · ' + cur.rule + ' (' + cur.duration + ')';
+  const shortTitles = ['Apa itu AI', 'File & folder', 'Jaga kunci', 'Kunci kedua', 'Google Drive'];
+  $('lesson-tabs').innerHTML = LESSONS.map((l, i) =>
+    '<button type="button" class="tab" role="tab" data-l="' + i + '" aria-selected="' + (i === state.lessonIdx) + '">P' + l.no + ' · ' + shortTitles[i] + '</button>'
+  ).join('');
+  const activeTab = $('lesson-tabs').querySelector('[aria-selected="true"]');
+  if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+  $('lesson-tabs').querySelectorAll('button').forEach((b) => {
+    b.onclick = () => { state.lessonIdx = +b.dataset.l; state.slideIdx = 0; state.step = 0; syncHash(); render(); };
+  });
+
+  const modes = [['slides', 'Slide Interaktif'], ['ringkasan', 'Ringkasan & PDF'], ['guru', 'Contekan Pengajar']];
+  $('mode-tabs').innerHTML = modes.map(([k, lbl]) =>
+    '<button type="button" class="mode-btn" role="tab" data-m="' + k + '" aria-selected="' + (state.mode === k) + '">' + lbl + '</button>'
+  ).join('');
+  $('mode-tabs').querySelectorAll('button').forEach((b) => {
+    b.onclick = () => { state.mode = b.dataset.m; render(); };
+  });
+
+  $('d-cue').style.display = state.mode === 'slides' ? '' : 'none';
+  $('d-cue').setAttribute('aria-pressed', String(state.showCue));
+  $('m-cue').setAttribute('aria-pressed', String(state.showCue));
+  $('dock').style.display = state.mode === 'slides' ? '' : 'none';
+}
+
+function renderStep(st) {
+  let h = '';
+  if (st.highlight) h += '<div><span class="highlight">' + st.highlight + '</span></div>';
+  if (st.danger) h += '<div class="danger">' + st.danger + '</div>';
+  if (st.takeaway) h += '<p class="takeaway">' + st.takeaway + '</p>';
+  if (st.quote) h += '<div class="sheet">' + st.quote + '</div>';
+  if (st.type === 'bars') {
+    h += '<div class="bars">' + st.items.map(([w, p], idx) =>
+      '<div class="bar-row' + (idx === 0 ? ' top' : '') + '"><span>' + w + '</span><div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div><span style="text-align:right">' + p + '%</span></div>'
+    ).join('') + '<p class="src-note">Angka contoh ilustrasi.</p></div>';
+  }
+  if (st.bullets) h += '<div class="mini-grid cols-2">' + st.bullets.map((x) => '<div class="mini-card"><b>' + x + '</b></div>').join('') + '</div>';
+  if (st.cards) h += '<div class="mini-grid cols-3">' + st.cards.map(([t, d]) => '<div class="mini-card"><b>' + t + '</b><span>' + d + '</span></div>').join('') + '</div>';
+  if (st.text) h += '<p class="body-p">' + st.text + '</p>';
+  return h;
+}
+
+function renderSlides() {
+  const cur = L(), s = S(), total = cur.slides.length, ms = maxStep(s);
+  const pct = Math.round(((state.slideIdx + 1) / total) * 100);
+  const qKey = cur.no + '-' + state.slideIdx, picked = state.quizPicked[qKey], solved = picked && picked === s.right;
+
+  let body = '';
+  if (s.sub) body += '<p class="slide-sub">' + s.sub + '</p>';
+  if (s.prompt) body += '<div class="sheet">' + s.prompt + '</div>';
+  if (s.promptHtml) body += '<div class="sheet">' + s.promptHtml + '</div>';
+  if (s.quotes) body += s.quotes.map((q) => '<div class="sheet">' + q + '</div>').join('');
+  if (s.chips) body += '<div class="chips">' + s.chips.map((c) => '<span class="chip">' + c + '</span>').join('') + '</div>';
+  if (s.bullets) body += '<div class="mini-grid cols-2">' + s.bullets.map((x) => '<div class="mini-card"><b>' + x + '</b></div>').join('') + '</div>';
+  if (s.cards) body += '<div class="mini-grid cols-3">' + s.cards.map(([t, d]) => '<div class="mini-card"><b>' + t + '</b><span>' + d + '</span></div>').join('') + '</div>';
+  if (s.text) body += s.text.split('\n\n').map((p) => '<p class="body-p">' + p + '</p>').join('');
+  if (s.numbered) body += '<ol class="steps-ol">' + s.numbered.map((x, i) => '<li><b>' + (i + 1) + '</b><div>' + x + '</div></li>').join('') + '</ol>';
+  if (s.table) {
+    body += '<div style="overflow-x:auto"><table class="enam-tbl"><thead><tr><th>Dari</th><th>Isi pesan</th><th>Sikap</th></tr></thead><tbody>'
+      + s.table.map(([f, m, a]) => '<tr><td>' + f + '</td><td class="msg">' + m + '</td><td class="' + (state.step >= 1 ? (a === 'Percaya' ? 'ans-ok' : 'ans-no') : '') + '">' + (state.step >= 1 ? a : 'Tebak dulu...') + '</td></tr>').join('')
+      + '</tbody></table></div>';
+  }
+  if (s.ask && state.step === 0) body += '<p class="ask-line">' + s.ask + '<span class="ask-hint">Tebak dulu, lalu tekan Buka Jawaban di bawah.</span></p>';
+  if (s.steps) body += s.steps.map((st, idx) => '<div class="step-block' + (state.step > idx ? ' show' : '') + '">' + renderStep(st) + '</div>').join('');
+  if (s.takeaway) body += '<p class="takeaway">' + s.takeaway + '</p>';
+
+  if (s.type === 'quiz') {
+    body += '<div class="quiz">' + s.options.map(([k, txt]) => {
+      const me = picked === k, ok = k === s.right;
+      const cls = me ? (ok ? ' right' : ' wrong') : '';
+      const tag = me ? '<em>' + (ok ? 'Betul' : 'Bukan ini') + '</em>' : '';
+      return '<button type="button" class="opt' + cls + '" data-opt="' + k + '"' + (solved ? ' disabled' : '') + '><b>' + k + '</b><span>' + txt + '</span>' + tag + '</button>';
+    }).join('') + '</div>';
+    if (picked) {
+      const f = s.options.find((o) => o[0] === picked);
+      body += '<p class="quiz-note' + (solved ? ' right' : '') + '">' + f[2] + (solved ? '' : ' Coba pilihan lain.') + '</p>';
+    }
+  }
+
+  const art = s.art ? '<div class="art-stage ' + (state.step === 0 ? 'step-0' : '') + '">' + ART[s.art]() + '</div>' : '';
+  const cue = state.showCue
+    ? '<aside class="cue-box"><div class="cue-head"><span>Contekan Pengajar · Slide ' + (state.slideIdx + 1) + '/' + total + ' (' + s.menit + ' menit)</span><button type="button" id="close-cue">Tutup</button></div><p>' + s.guru + '</p></aside>'
+    : '';
+
+  $('root').innerHTML =
+    '<div class="prog"><span style="width:' + pct + '%"></span></div>' + cue
+    + '<article class="card ' + (state.step > 0 ? 'revealed' : '') + '">'
+    + '<div class="slide-meta"><span>Pelajaran ' + cur.no + ' · ' + (s.spare ? 'Cadangan (Tanpa Internet)' : 'Slide ' + (state.slideIdx + 1) + ' dari ' + total) + '</span><span>' + (ms > 0 ? 'Langkah ' + state.step + '/' + ms : (s.type === 'quiz' ? 'Kuis' : 'Materi')) + '</span></div>'
+    + '<div class="slide-grid' + (art ? ' has-art' : '') + '"><div><h2 class="slide-title">' + s.title + '</h2><div class="stack">' + body + '</div></div>' + art + '</div>'
+    + '<div class="desk-nav">'
+      + '<button type="button" id="d-prev" class="btn"' + (state.slideIdx === 0 && state.step === 0 ? ' disabled' : '') + '>Kembali</button>'
+      + '<div class="dots">' + cur.slides.map((_, i) => '<button type="button" class="dot" data-go="' + i + '"' + (i === state.slideIdx ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>').join('') + '</div>'
+      + '<button type="button" id="d-next" class="btn btn-ink"' + (state.slideIdx === total - 1 && state.step === ms ? ' disabled' : '') + '>' + (state.step < ms ? 'Buka Jawaban' : 'Lanjut') + '</button>'
+    + '</div></article>';
+
+  $('d-prev').onclick = prevSlide;
+  $('d-next').onclick = nextSlide;
+  $('root').querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { state.slideIdx = +b.dataset.go; state.step = 0; render(); }; });
+  $('root').querySelectorAll('[data-opt]').forEach((b) => { b.onclick = () => { state.quizPicked[qKey] = b.dataset.opt; render(); }; });
+  if ($('close-cue')) $('close-cue').onclick = () => { state.showCue = false; render(); };
+
+  $('m-num').textContent = (state.slideIdx + 1) + ' / ' + total;
+  $('m-prev').disabled = state.slideIdx === 0 && state.step === 0;
+  $('m-next').disabled = state.slideIdx === total - 1 && state.step === ms;
+  $('m-next').textContent = state.step < ms ? 'Buka' : 'Lanjut';
+}
+
+function renderRingkasan() {
+  const cur = L(), n = cur.no;
+  $('root').innerHTML =
+    '<section class="sec"><h2>Inti Pelajaran ' + n + ': ' + cur.rule + '</h2><p class="body-p">' + cur.summary + '</p><span class="offline-pill">Bisa dibuka lagi walau sinyal lemah</span></section>'
+    + '<section class="sec"><h2>Simpan atau Cetak PDF (Pelajaran ' + n + ')</h2><div class="dl-grid">'
+      + '<div class="dl-card"><div><b>Baca di HP (PDF)</b><span>Ringan, huruf besar, langsung ada jawabannya.</span></div><a class="btn btn-green" href="pdf/p' + n + '-hp.pdf" target="_blank" rel="noopener">Buka / Simpan</a></div>'
+      + '<div class="dl-card"><div><b>Kertas Latihan A4 (PDF)</b><span>2 lembar bolak-balik siap cetak di printer.</span></div><a class="btn" href="pdf/p' + n + '-cetak.pdf" target="_blank" rel="noopener">Buka / Cetak</a></div>'
+      + '<div class="dl-card"><div><b>Contekan Pengajar (PDF)</b><span>Panduan 2 halaman untuk pengajar.</span></div><a class="btn" href="pdf/p' + n + '-contekan.pdf" target="_blank" rel="noopener">Buka PDF</a></div>'
+      + '<div class="dl-card"><div><b>Slide Layar Penuh (Laptop)</b><span>Versi panggung 16:9 untuk proyektor atau laptop.</span></div><a class="btn" href="slides/p' + n + '.html" target="_blank" rel="noopener">Buka Slide</a></div>'
+    + '</div><div class="dl-card" style="margin-top:10px;border-color:var(--green);background:var(--green-soft)"><div><b>Buku Saku Lengkap 1-5 (Satu PDF untuk HP)</b><span>Semua 5 pelajaran digabung dalam 1 file ringan (485 KB), enak dikirim lewat WhatsApp.</span></div><a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">Buka / Simpan</a></div></section>'
+    + '<section class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Latihan Tebak (Ketuk untuk jawab)</h2><button type="button" id="qa-all" class="btn" style="min-height:38px;font-size:14px">Buka semua</button></div>'
+      + cur.qa.map(([q, a], i) => {
+        const k = n + '-' + i, open = !!state.qaOpen[k];
+        return '<div class="qa-item"><button type="button" class="qa-btn" data-qa="' + k + '"><span>' + (i + 1) + '. ' + q + '</span><span class="qa-tag">' + (open ? 'Tutup' : 'Jawab') + '</span></button>' + (open ? '<div class="qa-ans">' + a + '</div>' : '') + '</div>';
+      }).join('') + '</section>'
+    + '<section class="sec"><h2>Istilah penting</h2><dl class="glossary">' + cur.glossary.map(([t, d]) => '<div><dt>' + t + '</dt><dd>' + d + '</dd></div>').join('') + '</dl></section>';
+
+  $('root').querySelectorAll('[data-qa]').forEach((b) => { b.onclick = () => { state.qaOpen[b.dataset.qa] = !state.qaOpen[b.dataset.qa]; render(); }; });
+  $('qa-all').onclick = () => { const anyClosed = cur.qa.some((_, i) => !state.qaOpen[n + '-' + i]); cur.qa.forEach((_, i) => { state.qaOpen[n + '-' + i] = anyClosed; }); render(); };
+}
+
+function renderGuru() {
+  const cur = L();
+  const report = [
+    'Hasil Pelajaran ' + cur.no + ' (' + cur.title + '):',
+    '1. Berapa menit?',
+    '2. Pakai PC, HP, atau kertas saja? Mana yang paling enak?',
+    '3. Di bagian mana sempat berhenti atau bingung?',
+    '4. Apa jawabannya waktu ditanya "' + cur.ask + '" (tulis kata-katanya sendiri).',
+    '5. Apa yang ditanyakan tetapi belum ada di contekan?',
+    ...(cur.extra ? ['6. ' + cur.extra] : [])
+  ].join('\n');
+
+  $('root').innerHTML =
+    '<section class="sec"><h2>Persiapan sebelum ketemu</h2><ol class="steps-ol">' + cur.guruPrep.map((p, i) => '<li><b>' + (i + 1) + '</b><div>' + p + '</div></li>').join('') + '</ol></section>'
+    + '<section class="sec"><h2>Panduan per slide</h2><div style="overflow-x:auto"><table class="enam-tbl"><thead><tr><th>Slide</th><th>Menit</th><th>Yang perlu dilakukan</th></tr></thead><tbody>'
+      + cur.slides.map((sl, i) => '<tr><td><b>' + (sl.spare ? 'Cadangan' : i + 1) + '</b></td><td>' + sl.menit + 'm</td><td><b>' + sl.title + '</b><br><span style="color:var(--muted)">' + sl.guru + '</span></td></tr>').join('')
+    + '</tbody></table></div></section>'
+    + '<section class="sec"><h2>Kalau ia bertanya</h2><div class="mini-grid cols-2">' + cur.guruQA.map(([q, a]) => '<div class="mini-card"><b>' + q + '</b><span style="color:var(--green);font-weight:600">"' + a + '"</span></div>').join('') + '</div></section>'
+    + '<section class="sec"><h2>Kalau macet di tengah jalan</h2><div class="mini-grid cols-2">' + cur.guruStuck.map(([q, a]) => '<div class="mini-card"><b>' + q + '</b><span>' + a + '</span></div>').join('') + '</div></section>'
+    + '<section class="sec"><h2>Catatan sesudah mengajar & sumber fakta</h2><p class="src-note">' + cur.sources + '</p><textarea id="rep" class="rep-area" rows="6" readonly>' + report + '</textarea><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="copy-rep" class="btn btn-ink">Salin catatan pertemuan</button><a class="btn" href="pdf/p' + cur.no + '-contekan.pdf" target="_blank" rel="noopener">Unduh Contekan (PDF)</a></div></section>';
+
+  $('copy-rep').onclick = async () => {
+    const btn = $('copy-rep'), box = $('rep');
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(box.value);
+      else { box.focus(); box.select(); document.execCommand('copy'); }
+      btn.textContent = 'Sudah disalin!';
+    } catch { box.focus(); box.select(); btn.textContent = 'Pilih & Salin'; }
+    setTimeout(() => { if ($('copy-rep')) $('copy-rep').textContent = 'Salin catatan pertemuan'; }, 1800);
+  };
+}
+
+function render() {
+  renderHeader();
+  if (state.mode === 'slides') renderSlides();
+  else if (state.mode === 'ringkasan') renderRingkasan();
+  else renderGuru();
+}
+
+$('d-cue').onclick = () => { state.showCue = !state.showCue; render(); };
+$('m-cue').onclick = () => { state.showCue = !state.showCue; render(); };
+$('m-prev').onclick = prevSlide;
+$('m-next').onclick = nextSlide;
+
+addEventListener('keydown', (e) => {
+  if (state.mode !== 'slides' || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+  else if (e.key.toLowerCase() === 'c') { state.showCue = !state.showCue; render(); }
+});
+
+let sx = 0, sy = 0, swiping = false;
+addEventListener('touchstart', (e) => {
+  if (state.mode !== 'slides' || e.touches.length !== 1 || e.target.closest('button, a, textarea, table')) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
+}, { passive: true });
+addEventListener('touchend', (e) => {
+  if (!swiping || e.changedTouches.length !== 1) return;
+  swiping = false;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (dx < 0) nextSlide(); else prevSlide(); }
+}, { passive: true });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+loadHash();
+render();
+</script>
+</body>
+</html>

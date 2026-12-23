@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google jaga gedungnya, Anda jaga kuncinya</title><style>/* Antigravity Version - Style C "Real Objects" elevated with Impeccable craft + Emil Kowalski motion
+   + true PC (1280x720) & Phone (<768px fluid + flush bottom dock) responsive slides + A4 double-sided paper.
+   Palette: archival warm paper (#f2f5f3), crisp sheet (#fff), forest emerald (#0f5a38), crimson (#a8121a). ZERO amber. */
+:root{
+  --ink:#141f1b;
+  --muted:#36453f;
+  --bg:#f2f5f3;
+  --soft:#e2eae6;
+  --rule:#b3c0ba;
+  --green:#0d5232;
+  --green-soft:#e6f3ec;
+  --red:#a8121a;
+  --red-soft:#fbeaea;
+  --white:#ffffff;
+  --shadow-sheet:0 1px 2px rgba(20,31,27,.06), 0 10px 26px -14px rgba(20,31,27,.14);
+  --shadow-btn:0 1px 2px rgba(20,31,27,.08);
+  --judul:"Sitka Heading","Sitka Text",Georgia,"Noto Serif",serif;
+  --out:cubic-bezier(.23,1,.32,1);
+  --move:cubic-bezier(.77,0,.175,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+::selection{background:#cfe6d9;color:var(--ink)}
+body{
+  font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,Roboto,"Noto Sans",sans-serif;
+  font-weight:450;
+  color:var(--ink);
+  font-variant-numeric:lining-nums tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+svg{display:block;width:100%;height:auto}
+h1,h2,h3{font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+p,li,dd,td{text-wrap:pretty}
+ol,ul{list-style:none}
+b,strong{font-weight:650}
+em,i{font-style:normal}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.kotak-ai{display:inline-block;background:var(--white);border:1.5px solid var(--ink);border-radius:999px;padding:0 .8em .1em;margin:.24em 0 .1em;line-height:1.36;white-space:nowrap}
+.kirim{display:inline-block;flex:none}
+.tekan{color:var(--green);font-weight:650}
+:focus-visible{outline:3.5px solid var(--green);outline-offset:3px}
+
+/* ---------- Top hairline progress bar (GPU scaleX only) ---------- */
+.progres{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(20,31,27,.08);z-index:20;overflow:hidden}
+.progres span{display:block;height:100%;width:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(.08);transition:transform 260ms var(--out)}
+
+/* ---------- PC slides (1280x720 scaled) ---------- */
+.pc{background:var(--bg);overflow:hidden;height:100vh}
+.panggung{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:54px 72px 0}
+.slide[hidden]{display:none}
+.pc h1{font-size:56px;line-height:1.1;max-width:1136px}
+.pc h2{font-size:32px;line-height:1.2}
+.pc p,.pc li{font-size:32px;line-height:1.38}
+.pc .kecil{font-size:26px;line-height:1.36;color:var(--muted)}
+.teks p+p{margin-top:20px}
+.kolom{display:grid;grid-template-columns:var(--k,1fr 1fr);gap:0 60px;margin-top:34px;align-items:start}
+[data-langkah]{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 240ms var(--out),transform 240ms var(--out),visibility 0s 240ms}
+[data-langkah].tampil{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.awal{transition:opacity 200ms var(--out)}
+.slide:not([data-step="0"]) .awal{opacity:0;visibility:hidden}
+.lembar{background:var(--white);border:1.5px solid var(--rule);border-radius:10px;box-shadow:var(--shadow-sheet)}
+
+.bar{position:absolute;left:72px;right:72px;bottom:22px;height:58px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.bar>:first-child{justify-self:start;display:flex;align-items:center;gap:14px}
+.bar .kanan{display:flex;gap:16px;justify-content:flex-end;align-items:center}
+.bar button{
+  height:54px;padding:0 24px;border-radius:8px;border:2px solid var(--ink);
+  background:var(--white);font-size:26px;font-weight:600;box-shadow:var(--shadow-btn);
+  transition:transform 150ms var(--out),background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+}
+.bar button:active,.opsi button:active,.drawer-head button:active{transform:scale(.97)}
+.bar #lanjut{background:var(--ink);color:var(--white);min-width:156px}
+.bar #nomor{font-size:26px;font-weight:600;color:var(--muted)}
+.bar #penuh,.bar #btn-guru{border-color:var(--rule);background:transparent;box-shadow:none;padding:0 16px;font-size:26px;font-weight:600;color:var(--ink)}
+.bar #btn-guru[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.bar button[hidden]{display:none}
+.bar .hilang{visibility:hidden}
+@media (hover:hover) and (pointer:fine){
+  .bar button:hover{background:var(--soft)}
+  .bar #lanjut:hover{background:#243830;border-color:#243830}
+}
+
+/* ---------- Teacher Contekan drawer (hidden by default, 1-tap toggle for Aldi) ---------- */
+.drawer-guru{
+  position:fixed;right:18px;bottom:86px;width:min(420px,calc(100vw - 36px));max-height:58vh;
+  background:var(--white);border:2px solid var(--ink);border-radius:12px;
+  box-shadow:0 18px 44px -12px rgba(20,31,27,.28);z-index:50;display:flex;flex-direction:column;overflow:hidden;
+}
+.drawer-guru[hidden]{display:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--soft);border-bottom:1.5px solid var(--rule);font-size:16px}
+.drawer-head button{border:1.5px solid var(--ink);background:var(--white);border-radius:6px;padding:6px 14px;font-size:15px;font-weight:600;min-height:38px}
+.drawer-body{padding:14px 16px 16px;overflow-y:auto;font-size:16.5px;line-height:1.48}
+.pc .drawer-guru p{font-size:16.5px!important;line-height:1.48!important}
+.pc .drawer-guru .guru-meta{font-size:14px!important;font-weight:650;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.guru-meta{font-size:14px;font-weight:650;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.chip-menit{background:var(--green-soft);color:var(--green);padding:2px 9px;border-radius:999px;font-size:13px}
+.guru-cue{color:var(--ink)}
+.guru-cue em{color:var(--green);font-weight:650}
+
+/* ---------- Slide components ---------- */
+.sampul{display:grid;grid-template-columns:1fr 500px;gap:0 44px;align-items:center;padding-bottom:104px}
+.sampul[hidden]{display:none}
+.sampul h1{font-size:66px;line-height:1.08;letter-spacing:-.025em}
+.sampul p{font-size:34px;margin-top:28px;color:var(--muted)}
+.sampul .kecil{font-size:26px;margin-top:30px;padding-top:16px;border-top:1.5px solid var(--rule)}
+
+.surat{font-family:var(--judul);font-size:38px!important;line-height:1.3!important;padding:20px 32px 24px;margin-top:24px}
+.surat i{display:inline-block;width:240px;border-bottom:3px solid var(--ink);margin-left:12px}
+.peluang>div{display:grid;grid-template-columns:172px 1fr 74px;align-items:center;gap:18px;height:52px;font-size:30px}
+.tanya-dulu{font-size:38px!important;margin-top:30px}
+.tutupan{position:relative;display:inline-block;min-width:150px}
+.tutupan i{position:absolute;left:0;top:8px;width:150px;height:42px;margin:0;border:0;background:var(--ink);border-radius:4px}
+.ljk{display:flex;align-items:center;gap:14px;margin-top:24px}
+.ljk span{width:56px;height:56px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:650;background:var(--white);flex:none}
+.ljk .isi{background:var(--ink);color:var(--white)}
+.ljk p{margin-left:22px;font-size:36px}
+.cara{display:grid;gap:22px;margin-top:34px}
+.cara b{display:block;font-size:38px;line-height:1.18;letter-spacing:-.014em}
+.pakai li{font-size:38px!important;line-height:1.68!important}
+.peluang span{height:24px;width:calc(var(--p)*1.7%);background:#7f9088;border-radius:4px}
+.peluang div:first-child{font-weight:650}
+.peluang div:first-child span{background:var(--green)}
+.peluang em{text-align:right}
+
+.objek svg{height:238px;width:auto;margin-left:-6px}
+.objek h2{margin:22px 0 8px}
+.tutup{transition:transform 800ms var(--move),opacity 420ms ease 380ms}
+.slide[data-step="1"]:not(.tetap-tutup) .tutup{transform:translate(86px,-50px);opacity:0}
+
+.jawaban{font-family:var(--judul);font-size:34px!important;line-height:1.34!important;padding:18px 30px 22px;margin-top:26px}
+.salah{position:relative;background:linear-gradient(var(--red),var(--red)) 0 56%/0 4px no-repeat;transition:background-size 320ms var(--out)}
+.slide:not([data-step="0"]) .salah{background-size:100% 4px}
+.inti{font-weight:650;color:var(--green);letter-spacing:-.015em}
+.pc .inti{font-size:44px;line-height:1.16;margin-top:34px}
+
+.langkah{display:grid;gap:18px}
+.langkah>li{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
+.langkah>li>b:first-child{font-weight:700;color:var(--green)}
+.pc .langkah .kirim{width:40px;height:40px;margin:0 4px;vertical-align:-10px}
+.tanya{font-family:var(--judul);padding:13px 24px 17px;margin-top:12px;font-size:32px;line-height:1.32}
+.tanya i{display:inline-block;width:4.2em;border-bottom:2px solid var(--ink)}
+
+.kuis h1{font-size:48px;line-height:1.14}
+.opsi{display:grid;gap:14px;margin-top:34px;width:1020px;max-width:100%}
+.opsi button{
+  display:flex;align-items:center;gap:22px;min-height:80px;width:100%;text-align:left;
+  padding:8px 26px 10px;background:var(--white);border:2px solid var(--ink);border-radius:10px;
+  font-size:30px;box-shadow:var(--shadow-btn);
+  transition:transform 150ms var(--out),background-color 150ms ease,border-color 150ms ease;
+}
+.opsi button>b{width:28px;flex:none}
+.opsi button>em{margin-left:auto;font-weight:650;font-size:26px;white-space:nowrap;padding-left:12px}
+.opsi .benar{background:var(--green);border-color:var(--green);color:var(--white)}
+.opsi .belum{background:var(--soft)}
+.opsi button[aria-disabled=true]{cursor:default}
+@media (hover:hover) and (pointer:fine){.opsi button:not([aria-disabled=true]):hover{background:var(--soft)}}
+.hasil{margin-top:24px;width:1020px;max-width:100%;min-height:80px}
+.rapat{gap:9px;margin-top:20px}
+.rapat button{min-height:64px}
+.rapat+.hasil{margin-top:16px}
+
+/* ---------- Lesson 2, 3, 4, 5 shared widgets ---------- */
+.berkas{display:flex;flex-wrap:wrap;gap:12px}
+.berkas span{font-family:var(--judul);background:var(--white);border:1.5px solid var(--rule);border-radius:10px;padding:.3em .72em .44em;font-size:1.08em;line-height:1.25;box-shadow:var(--shadow-btn)}
+.berkas b{color:var(--green);font-weight:650}
+.berkas .awas,.slide:not([data-step="0"]) .nanti{color:var(--red)}
+.slide[data-step="0"] .exe{display:none}
+.a4 .berkas,.hp .berkas{margin-top:12px}
+.a4 .berkas b,.hp .berkas b,.a4 .berkas .awas,.hp .berkas .awas{color:var(--ink)}
+.a4 .berkas span,.hp .berkas span{box-shadow:none}
+.pc .berkas{font-size:38px}
+.pc .besar{font-size:50px;margin-top:34px}
+.pc .tegak{flex-direction:column;align-items:flex-start;gap:20px;font-size:44px}
+.tiga-file{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px}
+.tiga-file p+p{margin-top:20px}
+.empat div{display:grid;align-items:baseline}
+.pc .empat{display:grid;grid-template-columns:1fr 1fr;gap:16px 60px;margin-top:38px;font-size:42px}
+.pc .empat div{grid-template-columns:168px 1fr}
+.a4 .empat div,.hp .empat div{grid-template-columns:120px 1fr;padding:7px 0 9px;border-top:1.5px solid var(--rule)}
+.empat dt{font-family:var(--judul);font-weight:650;color:var(--green)}
+
+.tumpuk{display:grid}
+.tumpuk>*{grid-area:1/1}
+.pesan{display:block;font-family:var(--judul);background:var(--white);border:1.5px solid var(--rule);border-radius:4px 18px 18px;padding:.45em .85em .58em;box-shadow:var(--shadow-btn)}
+.pesan small{display:block;font:650 .86em/1.4 "Segoe UI Variable Display","Segoe UI",-apple-system,Roboto,sans-serif;color:var(--muted)}
+.pc .kunci{font-size:34px}
+.pc .pesan{font-size:31px;line-height:1.3}
+.pc .pesan+.pesan{margin-top:18px}
+.loker{width:432px;justify-self:center}
+.slide:not([data-step="0"]) .kunci .ya{background:var(--green);border-color:var(--green);color:var(--white)}
+.datang{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.datang>div{border-top:2px solid var(--ink);padding-top:16px}
+.datang h2{font-size:36px}
+.datang p{margin-top:10px}
+.pc .enam{border-collapse:collapse;margin-top:24px;width:1136px;max-width:100%}
+.pc .enam td{font-size:28px;line-height:1.3;border-top:1.5px solid var(--rule);padding:9px 8px 11px 0;vertical-align:baseline}
+.pc .enam td:first-child{width:248px;font-size:26px;color:var(--muted)}
+.pc .enam td:nth-child(2){font-family:var(--judul)}
+.pc .enam td:last-child{width:190px;font-weight:650}
+
+.dialog{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:.7em 1em .9em;box-shadow:var(--shadow-sheet)}
+.dialog b,.dialog span{display:block}
+.pc .dialog{font-size:32px;line-height:1.4}
+.pc .dialog b{font-size:38px;line-height:1.3}
+.pc .dialog p{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;text-align:center}
+.pc .dialog i{border:2px solid var(--ink);border-radius:999px;padding:6px 0 9px;font-weight:600}
+
+.salinan{transition:transform 1100ms var(--move)}
+.slide[data-step="0"] .salinan{transform:var(--asal)}
+
+/* ---------- TRUE PHONE RESPONSIVE MODE (<768px): fluid vertical deck + flush bottom dock ---------- */
+body.pc.hp-mode{overflow-y:auto;height:auto;min-height:100dvh;padding-bottom:84px}
+body.pc.hp-mode .panggung{position:relative;width:100%;height:auto;min-height:calc(100dvh - 84px);transform:none!important}
+body.pc.hp-mode .progres{position:fixed;top:0;left:0;right:0;height:3.5px}
+body.pc.hp-mode .slide{position:relative;inset:auto;padding:24px 18px 28px}
+body.pc.hp-mode .sampul{display:flex;flex-direction:column;gap:22px;padding-bottom:28px}
+body.pc.hp-mode .sampul h1{font-size:32px;line-height:1.12}
+body.pc.hp-mode .sampul p{font-size:20px;margin-top:12px}
+body.pc.hp-mode h1{font-size:28px!important;line-height:1.18!important}
+body.pc.hp-mode h2{font-size:21px!important;line-height:1.25!important}
+body.pc.hp-mode p,body.pc.hp-mode li{font-size:19px!important;line-height:1.46!important}
+body.pc.hp-mode .kecil{font-size:16px!important}
+body.pc.hp-mode .inti{font-size:25px!important;line-height:1.22!important;margin-top:20px!important}
+body.pc.hp-mode .tanya-dulu{font-size:22px!important;margin-top:18px!important}
+body.pc.hp-mode .surat,body.pc.hp-mode .jawaban,body.pc.hp-mode .tanya{font-size:21px!important;padding:14px 16px!important;margin-top:16px!important}
+body.pc.hp-mode .surat i{width:110px}
+body.pc.hp-mode .kolom,body.pc.hp-mode .datang,body.pc.hp-mode .tiga-file,body.pc.hp-mode .empat{
+  display:grid!important;grid-template-columns:1fr!important;gap:18px!important;margin-top:18px!important;
+}
+body.pc.hp-mode [data-langkah]{margin-top:14px!important}
+body.pc.hp-mode .slide:not([data-step="0"]) .awal{display:none}
+body.pc.hp-mode .loker{width:100%;max-width:300px;margin:0 auto}
+body.pc.hp-mode .peluang>div{grid-template-columns:112px 1fr 48px;font-size:18px;height:38px;gap:10px}
+body.pc.hp-mode .ljk{flex-wrap:wrap;gap:8px;margin-top:14px}
+body.pc.hp-mode .ljk span{width:40px;height:40px;font-size:18px}
+body.pc.hp-mode .ljk p{margin-left:0;width:100%;font-size:19px!important}
+body.pc.hp-mode .cara b{font-size:22px!important}
+body.pc.hp-mode .pakai li{font-size:21px!important;line-height:1.5!important}
+body.pc.hp-mode .berkas,body.pc.hp-mode .besar,body.pc.hp-mode .tegak,body.pc.hp-mode .kunci{font-size:21px!important;margin-top:16px!important}
+body.pc.hp-mode .langkah>li{grid-template-columns:28px 1fr;gap:4px}
+body.pc.hp-mode .langkah .kirim{width:28px;height:28px;vertical-align:-7px}
+body.pc.hp-mode .enam{display:block;width:100%;margin-top:16px}
+body.pc.hp-mode .enam tbody{display:grid;gap:10px}
+body.pc.hp-mode .enam tr{display:grid;gap:4px;background:var(--white);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px}
+body.pc.hp-mode .enam td{border:0;padding:0;width:auto!important;font-size:17px!important}
+body.pc.hp-mode .dialog{font-size:19px!important;padding:14px 16px!important}
+body.pc.hp-mode .dialog b{font-size:22px!important}
+body.pc.hp-mode .opsi{margin-top:18px;gap:10px}
+body.pc.hp-mode .opsi button{min-height:56px;padding:10px 14px;font-size:18px!important;gap:12px}
+body.pc.hp-mode .opsi button>em{font-size:15px}
+body.pc.hp-mode .hasil{min-height:48px;margin-top:14px}
+body.pc.hp-mode .bar{
+  position:fixed;left:0;right:0;bottom:0;height:auto;
+  grid-template-columns:auto 1fr auto;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-top:1.5px solid var(--rule);z-index:40;gap:8px;
+}
+body.pc.hp-mode .bar>:first-child{gap:8px}
+body.pc.hp-mode .bar #kembali.hilang{display:none}
+body.pc.hp-mode .bar button{height:48px;min-height:48px;padding:0 14px;font-size:16px;border-radius:9px}
+body.pc.hp-mode .bar #lanjut{min-width:96px}
+body.pc.hp-mode .bar #nomor{font-size:15px;white-space:nowrap;text-align:center}
+body.pc.hp-mode .bar #btn-guru{padding:0 12px;font-size:15px}
+body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-height:60vh}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- A4 paper: nothing under 14 pt (18.7 px) ---------- */
+.a4 section{width:210mm;height:297mm;padding:30px 56px 0;position:relative;overflow:hidden;break-after:page;background:#fff}
+.a4 section:last-child{break-after:auto}
+.a4 .lembar,.hp .lembar,.a4 .pesan,.hp .pesan,.a4 .dialog,.hp .dialog{box-shadow:none}
+.a4 h1{font-size:38px;line-height:1.1;font-weight:600}
+.a4 h2{font-size:26px;line-height:1.2}
+.a4 p,.a4 li,.a4 dd,.a4 dt,.a4 td{font-size:21.5px;line-height:1.34}
+.a4 h1+p{margin-top:10px}
+.a4 p+p{margin-top:7px}
+.a4 .bagian{margin-top:18px}
+.a4 .bagian>p{margin-top:6px}
+.a4 .tanya{font-size:23px;line-height:1.3;padding:9px 18px 13px;margin-top:9px;border:1.5px solid var(--ink)}
+.a4 table{width:100%;border-collapse:collapse;margin-top:11px}
+.a4 td{border:1.5px solid var(--rule);padding:7px 12px 9px;height:52px;vertical-align:top}
+.a4 td:first-child{width:172px;font-weight:650;white-space:nowrap}
+.a4 .tulis{border-bottom:1.5px solid var(--ink);height:38px}
+.a4 .jawab{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;margin-top:4px}
+.a4 .cek li,.a4 .soal li{display:flex;gap:14px;align-items:flex-start;margin-top:9px}
+.a4 .petak{flex:none;width:25px;height:25px;border:2px solid var(--ink);border-radius:4px;margin-top:2px}
+.a4 .tinggi td{height:66px}
+.a4 .lebar td:first-child{width:330px}
+.a4 .bagian>p+p,.a4 .bagian>table+p{margin-top:12px}
+.a4 .jangan{border:2px solid var(--red);border-radius:8px;padding:11px 18px 14px;margin-top:22px}
+.tebak{margin-top:10px}
+.tebak>li{display:grid;grid-template-columns:38px 1fr;border-top:1.5px solid var(--rule);padding:12px 0 14px}
+.tebak>li>b{font-size:25px;line-height:1.15}
+.a4 section:first-child .tebak>li{padding:17px 0 20px}
+.a4 section:first-child .tebak:has(>:nth-child(6))>li{padding:6px 0 8px}
+.a4 .inti{font-size:38px;line-height:1.15;margin-top:8px}
+.isian{display:inline-block;width:7em;border-bottom:2px solid var(--ink)}
+.tanya u{display:inline-block;width:5em;height:1.15em;border:2px solid var(--ink);border-radius:5px;vertical-align:-.25em;margin-left:.2em}
+.pilihan{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:8px}
+.pilihan span{display:flex;align-items:center;gap:12px}
+.pilihan .petak,.hp .petak{flex:none;width:25px;height:25px;border:2px solid var(--ink);border-radius:4px;margin-top:2px;background:#fff}
+.a4 .soal{margin-top:22px}
+.a4 .soal>p{font-weight:650}
+.a4 .soal li{margin-top:7px}
+.a4 dl{margin-top:9px}
+.a4 dl div{display:grid;grid-template-columns:158px 1fr;gap:16px;border-top:1.5px solid var(--rule);padding:7px 0 9px}
+.a4 dt{font-weight:650}
+.a4 .pesan,.hp .pesan{margin-top:6px;line-height:1.26;padding:.3em .72em .42em}
+.a4 .pesan{font-size:22px}
+.hp .pesan{font-size:21px}
+.hp .pesan small{font-size:19px}
+.a4 .enam{margin-top:8px}
+.a4 .enam>div{display:grid;grid-template-columns:1fr 96px 142px;align-items:center;justify-items:center;border-top:1.5px solid var(--rule);padding:6px 0 8px;font-size:22px;line-height:1.3}
+.a4 .enam>div:first-child{border-top:0;padding:0 0 5px;font-size:19px}
+.a4 .enam>div>:first-child{justify-self:start}
+.enam .pesan{border:0;border-radius:0;background:none;padding:0;margin:0!important}
+.hp .enam{margin-top:12px}
+.hp .enam li{display:grid;grid-template-columns:28px 1fr;border-top:1.5px solid var(--rule);padding:7px 0 10px;line-height:1.34}
+.hp .enam li>b{font-weight:650}
+.a4 .dialog,.hp .dialog{font-size:21px;line-height:1.4;margin-top:10px;padding:.5em .9em .65em}
+.a4 .panjang div{grid-template-columns:216px 1fr}
+.a4 .akhir{display:grid;grid-template-columns:1fr 262px;gap:0 26px;align-items:center;margin-top:4px}
+.a4 .akhir .inti{margin:0 0 12px}
+.a4 .kepala{display:grid;grid-template-columns:1fr 260px;gap:0 22px;align-items:center;margin-top:-12px}
+.a4 .topik,.hp .topik{font-size:19px;font-weight:650;color:var(--green);margin-bottom:4px}
+.a4 .tentang,.hp .tentang{color:var(--muted)}
+
+/* ---------- Phone PDF (420x594) ---------- */
+.hp{background:#fff;width:420px}
+.hp section{width:420px;height:594px;padding:28px 24px 0;overflow:hidden;break-after:page;background:#fff}
+.hp section:last-of-type{break-after:auto}
+.hp ol{list-style:none}
+.hp p,.hp li,.hp dt,.hp dd{font-size:20px;line-height:1.4}
+.hp h1{font-size:35px;line-height:1.14}
+.hp h1+p,.hp h2+p{margin-top:10px}
+.hp h2{font-size:26px;line-height:1.16;margin-top:26px}
+.hp .blok>:first-child{margin-top:0!important}
+.hp .blok>.cek:first-child>li:first-child{border-top:0;padding-top:0}
+.hp .blok+.blok{margin-top:24px;padding-top:20px;border-top:2px solid var(--ink)}
+.hp .kepala svg{width:auto;max-width:100%;height:180px;margin:18px auto 0}
+.hp .tentang+p{margin-top:10px}
+.hp .bagian>h2{margin-top:0}
+.tanya-hp>b{display:block;font-size:28px;line-height:1.1;margin-bottom:6px;color:var(--green)}
+.jawab-hp{background:var(--bg);border-radius:8px;padding:12px 16px 15px;margin-top:16px}
+.jawab-hp h3{font-size:19px;line-height:1.3;margin-bottom:4px;color:var(--muted)}
+.jawab-hp>p:first-of-type>b:first-child{display:block;font-size:26px;line-height:1.18;letter-spacing:-.014em;color:var(--green);margin-bottom:6px}
+.hp .inti{font-size:31px;line-height:1.14}
+.hp .empat{font-size:20px;margin-top:10px}
+.hp .nama{margin-top:12px}
+.hp .nama li{font-family:var(--judul);font-size:22px;border-top:1.5px solid var(--rule);padding:6px 0 9px}
+.hp .cek{margin-top:10px}
+.hp .cek li{display:flex;gap:14px;border-top:1.5px solid var(--rule);padding:7px 0 9px}
+.hp .langkah{margin-top:16px;gap:15px}
+.hp .langkah>li{grid-template-columns:30px 1fr}
+.hp .langkah>li>b:first-child{font-size:21px;line-height:1.3}
+.hp .kotak-ai{line-height:1.7}
+.hp .kirim{width:40px;height:40px;margin:0 2px;vertical-align:-12px}
+.hp .tanya{font-size:21px;line-height:1.34;padding:11px 16px 14px}
+.hp .jangan{border:2px solid var(--red);border-radius:8px;padding:11px 15px 14px;margin-top:18px}
+.hp .jangan p+p{margin-top:10px}
+.hp .soal{margin-top:18px}
+.hp .soal>p{font-weight:650}
+.hp .soal .cek{margin-top:4px}
+.hp .soal .cek li{border:0;padding:4px 0}
+.hp .tulis{border-bottom:1.5px solid var(--ink);height:36px}
+.hp dl:not(.empat){margin-top:8px}
+.hp dl:not(.empat) div{border-top:1.5px solid var(--rule);padding:7px 0 9px}
+.hp dl:not(.empat) dt{font-weight:650}
+
+/* ---------- Print slides (Ctrl + P) ---------- */
+@media print{
+  .pc,.pc *{transition:none!important}
+  .pc{overflow:visible;height:auto;background:#fff}
+  .panggung{position:static;height:auto;transform:none!important}
+  .slide,.slide[hidden]{display:block;position:relative;inset:auto;width:1280px;height:720px;overflow:hidden;break-after:page}
+  .slide:last-of-type{break-after:auto}
+  .sampul,.sampul[hidden]{display:grid}
+  .pc [data-langkah]{opacity:1;visibility:visible;transform:none}
+  .pc .awal{opacity:0!important;visibility:hidden!important}
+  .pc .bar,.progres,.drawer-guru{display:none!important}
+  .pc .opsi .benar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* ---------- Teacher Contekan PDF (A4 portrait, 2 clean pages) ---------- */
+.guru section{width:210mm;height:297mm;padding:11mm 14mm 0;overflow:hidden;break-after:page;background:#fff}
+.guru section:last-child{break-after:auto}
+.guru{font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:10.9pt;line-height:1.35}
+.guru h1{font-size:20.5pt;line-height:1.12}
+.guru h2{font-size:12.6pt;margin:3.6mm 0 1.2mm;color:var(--ink)}
+.guru table{width:100%;border-collapse:collapse}
+.guru td,.guru th{text-align:left;vertical-align:top;padding:.95mm 3mm 1.05mm 0;border-bottom:.3mm solid var(--rule)}
+.guru th{border-bottom:.5mm solid var(--ink)}
+.guru i{font-weight:650;color:var(--green)}
+.guru li{padding-left:6.5mm;position:relative;margin-bottom:.9mm}
+.guru li:before{content:"";position:absolute;left:0;top:.9mm;width:3.2mm;height:3.2mm;border:.35mm solid var(--ink);border-radius:.6mm}
+.guru .no li:before{content:attr(data-n);border:0;top:0;font-weight:700;color:var(--green)}
+.guru p+p{margin-top:1.3mm}
+.guru .top{border-block:.5mm solid var(--ink);padding:2.2mm 0 2.5mm;margin-top:3mm}
+</style></head>
+<body class="pc"><main class="panggung">
+
+<section class="slide sampul" data-menit="2" data-guru="Dia masih takut taruh data di Google. Tanya dulu: &lt;em&gt;&quot;Apa yang paling bikin Anda takut?&quot;&lt;/em&gt; Dengarkan dan catat kata-katanya.">
+  <div><h1>Google jaga<br>gedungnya.<br>Anda jaga<br>kuncinya.</h1><p>Seperti loker: ada satpam di depan, kuncinya di saku Anda.</p></div>
+  <div class="loker"><svg viewBox="-107.2 -209 354.7 401" role="img" aria-label="Deretan loker besi. Loker nomor 3 berwarna hijau, kuncinya tergeletak di depan"><path d="M0 -6L242.5 134L150.7 187L-91.8 47Z" fill="#d3dad7"/><path d="M0 -204L213 -81L159.3 -50L-53.7 -173Z" fill="#93a2ad" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M-53.7 31L159.3 154L159.3 -50L-53.7 -173Z" fill="#74848f" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M213 123L159.3 154L159.3 -50L213 -81Z" fill="#5a6973" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M-48.5 -70L-1.7 -43L-1.7 -131L-48.5 -158Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M-37.2 -140.5L-13 -126.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-37.2 -134L-13 -120" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-37.2 -127.5L-13 -113.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-42.4 -110.5L-23.4 -99.5L-23.4 -116.5L-42.4 -127.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 -32.9 -112)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">1</text><path d="M-6.5 -82.7L-6.5 -83.5L-6.7 -84.2L-6.9 -85L-7.1 -85.8L-7.5 -86.6L-7.9 -87.4L-8.4 -88.1L-8.9 -88.8L-9.4 -89.5L-10 -90.1L-10.6 -90.6L-11.3 -91L-11.9 -91.3L-12.5 -91.5L-13.1 -91.6L-13.6 -91.6L-14.2 -91.5L-14.6 -91.3L-15 -91L-15.4 -90.6L-15.7 -90.1L-15.9 -89.5L-16 -88.9L-16 -88.2L-16 -87.5L-15.9 -86.7L-15.7 -85.9L-15.4 -85.1L-15 -84.3L-14.6 -83.5L-14.2 -82.8L-13.6 -82.1L-13.1 -81.4L-12.5 -80.9L-11.9 -80.4L-11.3 -80L-10.6 -79.6L-10 -79.4L-9.4 -79.3L-8.9 -79.3L-8.4 -79.4L-7.9 -79.6L-7.5 -79.9L-7.1 -80.3L-6.9 -80.8L-6.7 -81.4L-6.5 -82Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M-11.3 -83.1L-11.3 -87.9" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3.5 -40L50.2 -13L50.2 -101L3.5 -128Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M14.7 -110.5L39 -96.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M14.7 -104L39 -90" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M14.7 -97.5L39 -83.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M9.5 -80.5L28.6 -69.5L28.6 -86.5L9.5 -97.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 19.1 -82)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">2</text><path d="M45.5 -52.7L45.4 -53.5L45.3 -54.2L45.1 -55L44.8 -55.8L44.5 -56.6L44.1 -57.4L43.6 -58.1L43.1 -58.8L42.5 -59.5L41.9 -60.1L41.3 -60.6L40.7 -61L40.1 -61.3L39.5 -61.5L38.9 -61.6L38.3 -61.6L37.8 -61.5L37.3 -61.3L36.9 -61L36.6 -60.6L36.3 -60.1L36.1 -59.5L36 -58.9L35.9 -58.2L36 -57.5L36.1 -56.7L36.3 -55.9L36.6 -55.1L36.9 -54.3L37.3 -53.5L37.8 -52.8L38.3 -52.1L38.9 -51.4L39.5 -50.9L40.1 -50.4L40.7 -50L41.3 -49.6L41.9 -49.4L42.5 -49.3L43.1 -49.3L43.6 -49.4L44.1 -49.6L44.5 -49.9L44.8 -50.3L45.1 -50.8L45.3 -51.4L45.4 -52Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M40.7 -53.1L40.7 -57.9" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M55.4 -10L102.2 17L102.2 -71L55.4 -98Z" fill="#0f5a38" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M66.7 -80.5L90.9 -66.5" stroke="#07301e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M66.7 -74L90.9 -60" stroke="#07301e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M66.7 -67.5L90.9 -53.5" stroke="#07301e" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M61.5 -50.5L80.5 -39.5L80.5 -56.5L61.5 -67.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 71 -52)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">3</text><path d="M97.4 -22.7L97.4 -23.5L97.3 -24.2L97.1 -25L96.8 -25.8L96.4 -26.6L96 -27.4L95.6 -28.1L95 -28.8L94.5 -29.5L93.9 -30.1L93.3 -30.6L92.7 -31L92 -31.3L91.4 -31.5L90.8 -31.6L90.3 -31.6L89.8 -31.5L89.3 -31.3L88.9 -31L88.5 -30.6L88.3 -30.1L88.1 -29.5L87.9 -28.9L87.9 -28.2L87.9 -27.5L88.1 -26.7L88.3 -25.9L88.5 -25.1L88.9 -24.3L89.3 -23.5L89.8 -22.8L90.3 -22.1L90.8 -21.4L91.4 -20.9L92 -20.4L92.7 -20L93.3 -19.6L93.9 -19.4L94.5 -19.3L95 -19.3L95.6 -19.4L96 -19.6L96.4 -19.9L96.8 -20.3L97.1 -20.8L97.3 -21.4L97.4 -22Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M92.7 -23.1L92.7 -27.9" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M107.4 20L154.2 47L154.2 -41L107.4 -68Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M118.6 -50.5L142.9 -36.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M118.6 -44L142.9 -30" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M118.6 -37.5L142.9 -23.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M113.4 -20.5L132.5 -9.5L132.5 -26.5L113.4 -37.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 123 -22)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">4</text><path d="M149.4 7.3L149.3 6.5L149.2 5.8L149 5L148.8 4.2L148.4 3.4L148 2.6L147.5 1.9L147 1.2L146.4 0.5L145.9 -0.1L145.2 -0.6L144.6 -1L144 -1.3L143.4 -1.5L142.8 -1.6L142.2 -1.6L141.7 -1.5L141.3 -1.3L140.8 -1L140.5 -0.6L140.2 -0.1L140 0.5L139.9 1.1L139.9 1.8L139.9 2.5L140 3.3L140.2 4.1L140.5 4.9L140.8 5.7L141.3 6.5L141.7 7.2L142.2 7.9L142.8 8.6L143.4 9.1L144 9.6L144.6 10L145.2 10.4L145.9 10.6L146.4 10.7L147 10.7L147.5 10.6L148 10.4L148.4 10.1L148.8 9.7L149 9.2L149.2 8.6L149.3 8Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M144.6 6.9L144.6 2.1" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-48.5 24L-1.7 51L-1.7 -37L-48.5 -64Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M-37.2 -46.5L-13 -32.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-37.2 -40L-13 -26" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-37.2 -33.5L-13 -19.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M-42.4 -16.5L-23.4 -5.5L-23.4 -22.5L-42.4 -33.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 -32.9 -18)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">5</text><path d="M-6.5 11.3L-6.5 10.5L-6.7 9.8L-6.9 9L-7.1 8.2L-7.5 7.4L-7.9 6.6L-8.4 5.9L-8.9 5.2L-9.4 4.5L-10 3.9L-10.6 3.4L-11.3 3L-11.9 2.7L-12.5 2.5L-13.1 2.4L-13.6 2.4L-14.2 2.5L-14.6 2.7L-15 3L-15.4 3.4L-15.7 3.9L-15.9 4.5L-16 5.1L-16 5.8L-16 6.5L-15.9 7.3L-15.7 8.1L-15.4 8.9L-15 9.7L-14.6 10.5L-14.2 11.2L-13.6 11.9L-13.1 12.6L-12.5 13.1L-11.9 13.6L-11.3 14L-10.6 14.4L-10 14.6L-9.4 14.7L-8.9 14.7L-8.4 14.6L-7.9 14.4L-7.5 14.1L-7.1 13.7L-6.9 13.2L-6.7 12.6L-6.5 12Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M-11.3 10.9L-11.3 6.1" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3.5 54L50.2 81L50.2 -7L3.5 -34Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M14.7 -16.5L39 -2.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M14.7 -10L39 4" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M14.7 -3.5L39 10.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M9.5 13.5L28.6 24.5L28.6 7.5L9.5 -3.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 19.1 12)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">6</text><path d="M45.5 41.3L45.4 40.5L45.3 39.8L45.1 39L44.8 38.2L44.5 37.4L44.1 36.6L43.6 35.9L43.1 35.2L42.5 34.5L41.9 33.9L41.3 33.4L40.7 33L40.1 32.7L39.5 32.5L38.9 32.4L38.3 32.4L37.8 32.5L37.3 32.7L36.9 33L36.6 33.4L36.3 33.9L36.1 34.5L36 35.1L35.9 35.8L36 36.5L36.1 37.3L36.3 38.1L36.6 38.9L36.9 39.7L37.3 40.5L37.8 41.2L38.3 41.9L38.9 42.6L39.5 43.1L40.1 43.6L40.7 44L41.3 44.4L41.9 44.6L42.5 44.7L43.1 44.7L43.6 44.6L44.1 44.4L44.5 44.1L44.8 43.7L45.1 43.2L45.3 42.6L45.4 42Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M40.7 40.9L40.7 36.1" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M55.4 84L102.2 111L102.2 23L55.4 -4Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M66.7 13.5L90.9 27.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M66.7 20L90.9 34" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M66.7 26.5L90.9 40.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M61.5 43.5L80.5 54.5L80.5 37.5L61.5 26.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 71 42)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">7</text><path d="M97.4 71.3L97.4 70.5L97.3 69.8L97.1 69L96.8 68.2L96.4 67.4L96 66.6L95.6 65.9L95 65.2L94.5 64.5L93.9 63.9L93.3 63.4L92.7 63L92 62.7L91.4 62.5L90.8 62.4L90.3 62.4L89.8 62.5L89.3 62.7L88.9 63L88.5 63.4L88.3 63.9L88.1 64.5L87.9 65.1L87.9 65.8L87.9 66.5L88.1 67.3L88.3 68.1L88.5 68.9L88.9 69.7L89.3 70.5L89.8 71.2L90.3 71.9L90.8 72.6L91.4 73.1L92 73.6L92.7 74L93.3 74.4L93.9 74.6L94.5 74.7L95 74.7L95.6 74.6L96 74.4L96.4 74.1L96.8 73.7L97.1 73.2L97.3 72.6L97.4 72Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M92.7 70.9L92.7 66.1" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M107.4 114L154.2 141L154.2 53L107.4 26Z" fill="#a9b6bf" stroke="#16211d" stroke-width="1.3" stroke-linejoin="round"/><path d="M118.6 43.5L142.9 57.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M118.6 50L142.9 64" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M118.6 56.5L142.9 70.5" stroke="#5a6973" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M113.4 73.5L132.5 84.5L132.5 67.5L113.4 56.5Z" fill="#fff" stroke="#16211d" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.866 .5 0 1 123 72)" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="#16211d">8</text><path d="M149.4 101.3L149.3 100.5L149.2 99.8L149 99L148.8 98.2L148.4 97.4L148 96.6L147.5 95.9L147 95.2L146.4 94.5L145.9 93.9L145.2 93.4L144.6 93L144 92.7L143.4 92.5L142.8 92.4L142.2 92.4L141.7 92.5L141.3 92.7L140.8 93L140.5 93.4L140.2 93.9L140 94.5L139.9 95.1L139.9 95.8L139.9 96.5L140 97.3L140.2 98.1L140.5 98.9L140.8 99.7L141.3 100.5L141.7 101.2L142.2 101.9L142.8 102.6L143.4 103.1L144 103.6L144.6 104L145.2 104.4L145.9 104.6L146.4 104.7L147 104.7L147.5 104.6L148 104.4L148.4 104.1L148.8 103.7L149 103.2L149.2 102.6L149.3 102Z" fill="#e8edf0" stroke="#16211d" stroke-width="1.1" stroke-linejoin="round"/><path d="M144.6 100.9L144.6 96.1" stroke="#16211d" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M-48.5 63L86.6 141L32.9 172L-102.2 94Z" fill="#d3dad7"/><path d="M-28.6 90.5L51.1 136.5L42.4 141.5L-37.2 95.5Z" fill="#dfe6ea" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M-37.2 101.5L42.4 147.5L42.4 141.5L-37.2 95.5Z" fill="#93a2ad" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M51.1 142.5L42.4 147.5L42.4 141.5L51.1 136.5Z" fill="#74848f" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 124.5L20.8 129L11.3 134.5L3.5 130Z" fill="#dfe6ea" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.5 136L11.3 140.5L11.3 134.5L3.5 130Z" fill="#93a2ad" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M20.8 135L11.3 140.5L11.3 134.5L20.8 129Z" fill="#74848f" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M28.6 133.5L36.4 138L22.5 146L14.7 141.5Z" fill="#dfe6ea" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M14.7 147.5L22.5 152L22.5 146L14.7 141.5Z" fill="#93a2ad" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M36.4 144L22.5 152L22.5 146L36.4 138Z" fill="#74848f" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><path d="M-80 82L-79.5 79.6L-77.9 77.4L-75.3 75.5L-59.8 66.5L-56.5 65L-52.6 64.1L-48.5 63.8L-44.4 64.1L-40.5 65L-37.2 66.5L-21.7 75.5L-19.1 77.4L-17.5 79.6L-17 82L-17 90L-17.5 92.4L-19.1 94.6L-21.7 96.5L-37.2 105.5L-40.5 107L-44.4 107.9L-48.5 108.2L-52.6 107.9L-56.5 107L-59.8 105.5L-75.3 96.5L-77.9 94.6L-79.5 92.4L-80 90Z" fill="#0f5a38"/><path d="M-37.2 105.5L-40.5 107L-40.5 99L-37.2 97.5Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-40.5 107L-44.4 107.9L-44.4 99.9L-40.5 99Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-44.4 107.9L-48.5 108.2L-48.5 100.2L-44.4 99.9Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-21.7 83.5L-19.1 85.4L-19.1 77.4L-21.7 75.5Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-19.1 85.4L-17.5 87.6L-17.5 79.6L-19.1 77.4Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-17.5 87.6L-17 90L-17 82L-17.5 79.6Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-17 90L-17.5 92.4L-17.5 84.4L-17 82Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-17.5 92.4L-19.1 94.6L-19.1 86.6L-17.5 84.4Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-19.1 94.6L-21.7 96.5L-21.7 88.5L-19.1 86.6Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-21.7 96.5L-37.2 105.5L-37.2 97.5L-21.7 88.5Z" fill="#0b482c" stroke="#0b482c" stroke-width="0.7" stroke-linejoin="round"/><path d="M-37.2 97.5L-40.5 99L-44.4 99.9L-48.5 100.2L-52.6 99.9L-56.5 99L-59.8 97.5L-75.3 88.5L-77.9 86.6L-79.5 84.4L-80 82L-79.5 79.6L-77.9 77.4L-75.3 75.5L-59.8 66.5L-56.5 65L-52.6 64.1L-48.5 63.8L-44.4 64.1L-40.5 65L-37.2 66.5L-21.7 75.5L-19.1 77.4L-17.5 79.6L-17 82L-17.5 84.4L-19.1 86.6L-21.7 88.5Z" fill="#1c7a4e" stroke="#16211d" stroke-width="1.1199999999999999" stroke-linejoin="round"/><path d="M-80 82L-79.5 79.6L-77.9 77.4L-75.3 75.5L-59.8 66.5L-56.5 65L-52.6 64.1L-48.5 63.8L-44.4 64.1L-40.5 65L-37.2 66.5L-21.7 75.5L-19.1 77.4L-17.5 79.6L-17 82L-17 90L-17.5 92.4L-19.1 94.6L-21.7 96.5L-37.2 105.5L-40.5 107L-44.4 107.9L-48.5 108.2L-52.6 107.9L-56.5 107L-59.8 105.5L-75.3 96.5L-77.9 94.6L-79.5 92.4L-80 90Z" fill="none" stroke="#16211d" stroke-width="1.4" stroke-linejoin="round"/><text transform="matrix(0.866 .5 -0.866 .5 -48.5 82)" text-anchor="middle" y="10" font-size="29" font-weight="700" fill="#fff">3</text></svg></div>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Biarkan dia melengkapi kalimat dari pertemuan lalu, lalu cocokkan kertas latihan yang dikerjakan di rumah.">
+  <h1>Pertemuan lalu: lihat buntutnya, baru ...</h1>
+  <div class="tumpuk" style="margin-top:44px">
+    <p class="awal tanya-dulu" style="margin:0">Lanjutannya?</p>
+    <div data-langkah="1"><p class="inti" style="font-size:72px;margin:0">dibuka.</p><p style="margin-top:34px;font-size:38px">Di luar .xlsx, .docx, .pdf, dan .jpg, telepon dulu pengirimnya.</p></div>
+  </div>
+</section>
+
+<section class="slide" hidden data-menit="4" data-guru="Biarkan dia menebak dulu. Lanjut pertama: tulisan diacak (enkripsi). Lanjut kedua: batasan jujur bahwa tidak ada gedung yang pasti aman.">
+  <h1>Kalau hard disk di Google dicuri?</h1>
+  <p class="lembar surat">Tabungan keluarga, Januari: Rp&nbsp;48.500.000</p>
+  <div class="tumpuk" style="margin-top:28px">
+    <p class="awal tanya-dulu" style="margin:0">Tulisan ini bisa dibaca malingnya?</p>
+    <div data-langkah="1"><p><b>Harusnya tidak.</b> Sebelum disimpan, isinya diacak dulu. Namanya <b>enkripsi</b>.</p><p class="lembar surat" style="margin-top:20px">x7Qm9vT2Lk0z8RwPe4YnJ5bHc3sUa6D</p></div>
+  </div>
+  <p data-langkah="2" style="margin-top:26px">File Anda juga tertutup sampai Anda membagikannya. Tapi tidak ada gedung yang pasti aman, jadi daftar PIN dan kata sandi jangan ditaruh di sana.</p>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Kemungkinan besar dia akan menjawab &quot;hacker&quot;. Tekan Lanjut dan jelaskan pelan-pelan: paling sering lewat memancing kunci (phishing).">
+  <h1>Terus, maling masuknya lewat mana?</h1>
+  <div class="tumpuk" style="margin-top:44px">
+    <p class="awal tanya-dulu" style="margin:0">Menurut Anda?</p>
+    <div data-langkah="1"><p class="inti" style="font-size:72px;margin:0">Lewat kuncinya.</p><p style="margin-top:34px;font-size:38px;max-width:1040px">Dia tidak perlu membobol apa-apa. Cukup menelepon atau kirim pesan, lalu minta kuncinya ke Anda.</p></div>
+  </div>
+  <p data-langkah="2" style="margin-top:40px;max-width:1040px">Namanya <b>phishing</b>, plesetan dari fishing, memancing. Google pernah meneliti akun yang dibajak. Cara ini yang paling berbahaya.</p>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Minta dia menunjuk mana saja yang termasuk kunci. Ingatkan: alamat email dan nomor HP cuma seperti nomor di pintu loker.">
+  <h1>Mana saja kunci akun Anda?</h1>
+  <p class="berkas kunci" style="margin-top:44px"><span class="ya">Kata sandi</span><span>Alamat email</span><span class="ya">Kode OTP</span><span>Nomor HP</span><span class="ya">PIN</span></p>
+  <div class="tumpuk" style="margin-top:44px">
+    <p class="awal tanya-dulu" style="margin:0">Boleh lebih dari satu.</p>
+    <div class="teks" data-langkah="1" style="max-width:1040px"><p>Kata sandi, kode OTP, dan PIN. Yang pegang ini bisa membuka loker Anda.</p><p>Alamat email dan nomor HP cuma nomor lokernya. Orang boleh tahu, tapi tetap tidak bisa membukanya.</p></div>
+  </div>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="&lt;em&gt;&quot;Diketik sendiri boleh, disebutkan ke orang jangan.&quot;&lt;/em&gt; Termasuk kalau dia yang menelepon balik, karena nomornya bisa palsu.">
+  <h1>Kapan kuncinya boleh dipakai?</h1>
+  <div class="tumpuk" style="margin-top:44px">
+    <p class="awal tanya-dulu" style="margin:0;max-width:1000px">Kode OTP memang untuk dipakai. Kapan boleh, kapan tidak?</p>
+    <div class="datang" data-langkah="1">
+      <div><h2>Diketik di aplikasinya</h2><p><b>Boleh.</b> Asal Anda sendiri yang membuka aplikasinya.</p></div>
+      <div><h2>Disebutkan ke orang</h2><p><b>Jangan pernah.</b> Yang minta itu palsu, juga kalau Anda yang menelepon.</p></div>
+    </div>
+  </div>
+  <div data-langkah="2"><p class="inti" style="margin-top:46px">Yang asli tidak pernah minta kuncinya.</p><p style="margin-top:12px">Bank tidak, Google tidak, saya juga tidak.</p></div>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Modus tarif Rp 150.000/bulan ini kasus nyata yang diperingatkan BCA. Link tarif-baru.contoh aman, tidak membuka apa-apa.">
+  <h1>Pengirimnya tertulis bank Anda. Percaya?</h1>
+  <div class="kolom" style="--k:530px 1fr;gap:0 52px;margin-top:44px">
+    <div><p class="pesan"><small>Bank Anda</small>Transfer Rp&nbsp;2.000.000 berhasil.</p><p class="pesan">Mulai besok biaya transfer jadi Rp&nbsp;150.000 per bulan. Tidak setuju? Isi formulir di <span style="white-space:nowrap">tarif-baru.contoh</span></p></div>
+    <div><p data-langkah="1"><b>Jangan.</b> Nama pengirim bisa ditiru, sampai menyelip di antara SMS yang asli. Bahasanya rapi? AI bisa menulis serapi bank.</p>
+      <p class="inti" data-langkah="2">Jangan lihat siapa yang mengirim.<br>Lihat dia minta apa.</p></div>
+  </div>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Orang baik hati sering langsung mengirim kodenya. Tanya pelan: &lt;em&gt;&quot;Coba lihat lagi, ini kunci WhatsApp siapa?&quot;&lt;/em&gt;">
+  <h1>Teman minta tolong. Anda kirim?</h1>
+  <div class="kolom" style="--k:530px 1fr;gap:0 52px;margin-top:44px">
+    <div><p class="pesan"><small>SMS</small>Kode WhatsApp Anda: 318-406. Jangan bagikan ke siapa pun.</p><p class="pesan"><small>WhatsApp dari Budi, teman lama</small>Maaf, kode saya salah terkirim ke nomor Anda. Tolong kirim ke sini, ya.</p></div>
+    <div><p class="inti" data-langkah="1" style="margin:0">Itu kunci WhatsApp Anda sendiri.</p>
+      <p data-langkah="1" style="margin-top:24px">Begitu dikirim, akun Anda bisa pindah tangan.</p>
+      <p data-langkah="2" style="margin-top:24px">Budi mungkin tidak tahu apa-apa. Akunnya dipakai maling, dan sekarang giliran Anda yang dipancing.</p></div>
+  </div>
+</section>
+
+<section class="slide" hidden data-menit="3" data-guru="Bacakan kutipan teleponnya dengan suara Anda sendiri supaya terasa nyata. OJK memang mengeluarkan peringatan soal tiruan suara AI.">
+  <h1>Telepon masuk, suaranya persis saya</h1>
+  <p class="lembar jawaban">"HP saya rusak, ini pinjam punya teman. Tolong transfer dulu Rp&nbsp;2&nbsp;juta. Nanti sore saya ganti."</p>
+  <div class="tumpuk" style="margin-top:32px">
+    <p class="awal tanya-dulu" style="margin:0">Pasti saya?</p>
+    <p data-langkah="1" style="max-width:1040px"><b>Belum tentu.</b> AI sudah bisa meniru suara orang. OJK sampai mengeluarkan peringatan soal ini.</p>
+  </div>
+  <div data-langkah="2"><p class="inti">Tutup dulu, lalu telepon nomor saya yang biasa.</p><p style="margin-top:14px">Kalau itu memang saya, saya tidak akan marah.</p></div>
+</section>
+
+<section class="slide" data-latihan="1" hidden data-menit="5" data-guru="Dia centang dulu di kertas lembar 2, baru tekan Lanjut. Urutannya: 1 Percaya, 2 Jangan dulu, 3 Jangan palsu, 4 Percaya, 5 Jangan dulu, 6 Jangan dulu (buka sendiri akun Google-nya).">
+  <h1>Tes 1: percaya, atau jangan dulu?</h1>
+  <table class="enam">
+    <tr><td>Anda sedang login</td><td>Kode OTP Anda 604218.</td><td data-langkah="1">Percaya</td></tr>
+    <tr><td>SMS</td><td>Paket tertahan. Bayar Rp&nbsp;4.500 di link ini.</td><td data-langkah="1">Jangan dulu</td></tr>
+    <tr><td>Telepon</td><td>Ini Google. Akun Anda dibobol. Sebutkan kodenya.</td><td data-langkah="1">Jangan, palsu</td></tr>
+    <tr><td>Teman</td><td>Besok jadi ketemu jam 10, ya?</td><td data-langkah="1">Percaya</td></tr>
+    <tr><td>Nomor asing</td><td>Ini nomor baru saya. Kirim Rp&nbsp;2&nbsp;juta dulu, ya.</td><td data-langkah="1">Jangan dulu</td></tr>
+    <tr><td>Email</td><td>Ada login baru di akun Google Anda. Cek di sini.</td><td data-langkah="1">Jangan dulu</td></tr>
+  </table>
+  <div class="tumpuk" style="margin-top:22px"><p class="awal">Centang di kertas. Lihat dia minta apa.</p><p class="inti" data-langkah="1" style="margin:0;font-size:40px">Minta kode, uang, atau klik? Cek sendiri dulu.</p></div>
+</section>
+
+<section class="slide" hidden data-menit="5" data-guru="Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor telepon call center bank (bukan nomor kartu). Sepakati kata rahasia berdua secara lisan saja.">
+  <h1>Tes 2: siapkan sebelum butuh</h1>
+  <ol class="langkah" style="margin-top:38px">
+    <li><b>1</b><div>Simpan nomor resmi bank Anda di kontak HP. Ambil dari aplikasinya, atau tanya di cabang. Yang di Google Maps dan stiker mesin ATM bisa palsu.</div></li>
+    <li><b>2</b><div>Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada "saya" yang menelepon minta uang, tanyakan kata itu.</div></li>
+    <li><b>3</b><div>Cari satu pesan aneh di HP Anda. Dia minta apa?</div></li>
+  </ol>
+</section>
+
+<section class="slide kuis" hidden data-menit="1" data-guru="Biarkan dia klik sendiri. Kunci jawaban: B.">
+  <h1>Telepon masuk: "Uang Anda sedang ditarik orang! Sebutkan kodenya, kami batalkan."</h1>
+  <div class="opsi" data-betul="B" role="group" aria-label="Pilihan jawaban">
+    <button data-huruf="A" data-alasan="Justru kode itu yang dia butuhkan untuk menariknya."><b>A</b><span>Sebutkan kodenya supaya uang Anda selamat</span></button>
+    <button data-huruf="B" data-alasan="Kalau memang ada masalah, bank yang asli bisa melihatnya."><b>B</b><span>Tutup, lalu telepon nomor resmi bank</span></button>
+    <button data-huruf="C" data-alasan="Nama dan jabatan gampang dikarang."><b>C</b><span>Tanyakan dulu nama lengkap dan jabatannya</span></button></div>
+  <p class="hasil" aria-live="polite"></p>
+</section>
+
+<section class="slide kuis" hidden data-menit="1" data-guru="Biarkan dia klik sendiri. Kunci jawaban: A.">
+  <h1>Mana yang sudah diurus Google untuk Anda?</h1>
+  <div class="opsi" data-betul="A" role="group" aria-label="Pilihan jawaban">
+    <button data-huruf="A" data-alasan="Itu enkripsi. Jalan sendiri, tidak perlu dinyalakan."><b>A</b><span>Mengacak isi file yang tersimpan</span></button>
+    <button data-huruf="B" data-alasan="Kodenya masuk ke HP Anda, jadi Anda yang jaga."><b>B</b><span>Merahasiakan kode yang baru masuk</span></button>
+    <button data-huruf="C" data-alasan="File tertutup sampai Anda membagikannya."><b>C</b><span>Memilih siapa boleh melihat file</span></button></div>
+  <p class="hasil" aria-live="polite"></p>
+</section>
+
+<section class="slide" hidden data-menit="2" data-guru="Dengarkan jawabannya dengan kata-kata sendiri dulu, catat, lalu tekan Lanjut.">
+  <h1>Jadi, siapa menjaga apa?</h1>
+  <p style="margin-top:30px;font-size:40px">Ceritakan ke saya pakai kata-kata sendiri.</p>
+  <div data-langkah="1" style="margin-top:70px"><p class="inti" style="margin:0;max-width:1000px">Google jaga gedungnya, Anda jaga kuncinya.<br>Yang asli tidak pernah minta kuncinya.</p>
+    <p style="margin-top:44px">Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita pasang kunci kedua, supaya maling yang tahu kata sandi Anda tetap tidak bisa masuk.</p></div>
+</section>
+
+<nav class="bar" aria-label="Pindah halaman"><div><button id="kembali">Kembali</button><button id="btn-guru" type="button" aria-pressed="false">Contekan</button></div><span id="nomor"></span><div class="kanan"><button id="penuh">Layar penuh</button><button id="lanjut">Lanjut</button></div></nav>
+<noscript><style>.pc{overflow:auto;height:auto}.panggung{position:static;width:auto;height:auto;transform:none}.slide,.slide[hidden]{display:block!important;position:static;padding:24px 18px;border-bottom:2px solid #b3c0ba}.bar{display:none}[data-langkah]{opacity:1!important;visibility:visible!important;transform:none!important}.awal{display:none}</style><p style="padding:14px 18px;background:#fbeaea;color:#a8121a;font-size:18px;font-weight:650">Tombol interaktif tidak aktif di pratinjau file WhatsApp. Untuk versi interaktif di HP, buka https://aldi-ang.github.io/belajar-ai-dasar/ atau kirim file PDF "3 - Baca di HP".</p></noscript>
+</main><script>// Interactive slides runtime for BOTH PC (1280x720 scaled stage + keyboard + F fullscreen)
+// and Phone (<768px native vertical reflow + touch swipe + flush bottom dock) + 1-tap Teacher Contekan drawer.
+(() => {
+  const stage = document.querySelector('.panggung');
+  const all = [...document.querySelectorAll('.slide')];
+  const main = all.filter((s) => !s.dataset.cadangan);
+  const by = (id) => document.getElementById(id);
+  const spare = all.find((s) => s.dataset.cadangan);
+  const after = main.findIndex((s) => s.dataset.latihan);
+  let now = main[0], step = 0, guruOpen = false;
+  const steps = (s) => Math.max(0, ...[...s.querySelectorAll('[data-langkah]')].map((e) => +e.dataset.langkah));
+  const isPhone = () => innerWidth < 768;
+
+  // Inject subtle top progress hairline + optional Teacher Contekan drawer (hidden by default & hidden in print)
+  const prog = document.createElement('div');
+  prog.className = 'progres';
+  prog.innerHTML = '<span id="progres-isi"></span>';
+  stage.prepend(prog);
+
+  const drawer = document.createElement('aside');
+  drawer.className = 'drawer-guru';
+  drawer.setAttribute('aria-label', 'Contekan pengajar');
+  drawer.hidden = true;
+  drawer.innerHTML = `<div class="drawer-head"><strong>Contekan pengajar</strong><button type="button" id="tutup-guru" aria-label="Tutup contekan">Tutup</button></div><div id="isi-guru" class="drawer-body"></div>`;
+  document.body.append(drawer);
+
+  const guruBtn = by('btn-guru');
+  const syncGuru = () => {
+    drawer.hidden = !guruOpen;
+    if (guruBtn) guruBtn.setAttribute('aria-pressed', String(guruOpen));
+    const cue = now.dataset.guru || 'Tunggu jawabannya dulu sebelum tekan Lanjut.';
+    const waktu = now.dataset.menit ? `<span class="chip-menit">${now.dataset.menit} menit</span>` : '';
+    const idx = main.indexOf(now);
+    by('isi-guru').innerHTML = `<p class="guru-meta">Slide ${idx < 0 ? 'Cadangan' : `${idx + 1} dari ${main.length}`} ${waktu}</p><p class="guru-cue">${cue}</p>`;
+  };
+  const toggleGuru = () => { guruOpen = !guruOpen; syncGuru(); };
+  if (guruBtn) guruBtn.onclick = toggleGuru;
+  by('tutup-guru').onclick = () => { guruOpen = false; syncGuru(); };
+
+  function show(slide, at = 0) {
+    now = slide; step = at;
+    all.forEach((s) => { s.hidden = s !== now; });
+    now.dataset.step = step;
+    now.querySelectorAll('[data-langkah]').forEach((e) => e.classList.toggle('tampil', +e.dataset.langkah <= step));
+    const i = main.indexOf(now);
+    const total = main.length;
+    by('nomor').textContent = i < 0 ? 'Latihan tanpa internet' : `${i + 1} dari ${total}`;
+    by('kembali').classList.toggle('hilang', i === 0 && !step);
+    const isEnd = i === total - 1 && step === steps(now);
+    by('lanjut').classList.toggle('hilang', isEnd);
+    const pct = i < 0 ? 1 : (i + 1) / total;
+    by('progres-isi').style.transform = `scaleX(${pct})`;
+    if (isPhone()) scrollTo({ top: 0, behavior: 'instant' });
+    syncGuru();
+    try { history.replaceState(null, '', `#${i < 0 ? 'i' : i + 1}${step ? `.${step}` : ''}`); } catch { /* local viewer */ }
+  }
+
+  const next = () => {
+    if (step < steps(now)) return show(now, step + 1);
+    if (now === spare) return show(main[after + 1]);
+    const i = main.indexOf(now); if (i < main.length - 1) show(main[i + 1]);
+  };
+  const back = () => {
+    if (step) return show(now, step - 1);
+    if (now === spare) return show(main[after]);
+    const i = main.indexOf(now); if (i > 0) show(main[i - 1], steps(main[i - 1]));
+  };
+  const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())?.catch(() => {});
+
+  // Interactive quiz buttons: immediate reason, neutral before guess, locked once right
+  document.querySelectorAll('.opsi').forEach((group) => {
+    const slide = group.closest('.slide'), note = slide.querySelector('.hasil'), buttons = [...group.children];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      if (slide.classList.contains('terjawab')) return;
+      const right = b.dataset.huruf === group.dataset.betul;
+      buttons.forEach((o) => { o.classList.remove('belum'); o.querySelector('em')?.remove(); });
+      b.classList.add(right ? 'benar' : 'belum');
+      b.insertAdjacentHTML('beforeend', `<em>${right ? 'Betul' : 'Bukan ini'}</em>`);
+      note.textContent = b.dataset.alasan + (right ? '' : ' Coba pilihan lain.');
+      if (right) { slide.classList.add('terjawab'); buttons.forEach((o) => o.setAttribute('aria-disabled', 'true')); }
+    }));
+  });
+
+  by('lanjut').onclick = next;
+  by('kembali').onclick = back;
+  if (by('penuh')) by('penuh').onclick = full;
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const onButton = e.target.closest?.('button');
+    if (e.key === 'Escape' && guruOpen) { guruOpen = false; syncGuru(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (!onButton && (e.key === ' ' || e.key === 'Enter'))) { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back(); }
+    else if (e.key === 'Home') show(main[0]);
+    else if (e.key.toLowerCase() === 'f') full();
+    else if (e.key.toLowerCase() === 'c') toggleGuru();
+    else if (e.key.toLowerCase() === 'i' && spare) show(spare);
+  });
+
+  // Phone swipe navigation (ignores horizontal scroll / quiz taps / vertical scroll)
+  let sx = 0, sy = 0, swiping = false;
+  addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1 || e.target.closest('button, a, .drawer-guru')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
+  }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (!swiping || e.changedTouches.length !== 1) return;
+    swiping = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next(); else back();
+    }
+  }, { passive: true });
+
+  document.addEventListener('fullscreenchange', () => { if (by('penuh')) by('penuh').hidden = !!document.fullscreenElement; });
+  if (!document.fullscreenEnabled && by('penuh')) by('penuh').hidden = true;
+
+  // Ctrl + P prints every slide complete with all steps & right answer marked
+  document.head.insertAdjacentHTML('beforeend', '<style>@page{size:1280px 720px;margin:0}</style>');
+  let marked = [];
+  addEventListener('beforeprint', () => {
+    drawer.hidden = true;
+    all.forEach((s) => {
+      s.dataset.step = Math.max(1, steps(s));
+      const group = s.querySelector('.opsi'); if (!group || s.classList.contains('terjawab')) return;
+      const right = group.querySelector(`[data-huruf="${group.dataset.betul}"]`), note = s.querySelector('.hasil');
+      marked.push([right, note, note.textContent]); right.classList.add('benar'); right.insertAdjacentHTML('beforeend', '<em>Betul</em>'); note.textContent = right.dataset.alasan;
+    });
+  });
+  addEventListener('afterprint', () => {
+    marked.forEach(([right, note, was]) => { right.classList.remove('benar'); right.lastElementChild.remove(); note.textContent = was; });
+    marked = []; show(now, step);
+  });
+
+  // Responsive stage fitter: PC/tablet scales 1280x720 cleanly; Phone (<768px) switches to fluid vertical layout!
+  const fit = () => {
+    if (isPhone()) {
+      document.body.classList.add('hp-mode');
+      stage.style.transform = '';
+      if (by('penuh')) by('penuh').hidden = true;
+    } else {
+      document.body.classList.remove('hp-mode');
+      if (by('penuh') && document.fullscreenEnabled) by('penuh').hidden = !!document.fullscreenElement;
+      const k = Math.min(innerWidth / 1280, innerHeight / 720);
+      stage.style.transform = `translate(${(innerWidth - 1280 * k) / 2}px,${(innerHeight - 720 * k) / 2}px) scale(${k})`;
+    }
+  };
+  addEventListener('resize', fit);
+  fit();
+  const [a, b] = location.hash.slice(1).split('.');
+  show(a === 'i' ? spare : main[Math.min(main.length, Math.max(1, +a || 1)) - 1], +b || 0);
+})();
+</script></body></html>
