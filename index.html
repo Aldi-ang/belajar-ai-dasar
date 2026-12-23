@@ -28,29 +28,37 @@
       --move:cubic-bezier(.77,0,.175,1);
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    html{-webkit-text-size-adjust:100%}
     ::selection{background:#cfe6d9;color:var(--ink)}
     body{
       font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif;
       font-weight:450;color:var(--ink);background:var(--bg);
       font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;
-      min-height:100dvh;padding-bottom:88px;
+      min-height:100dvh;
     }
+    body.in-slides{height:100dvh;overflow:hidden}
     button,a{font:inherit;color:inherit;touch-action:manipulation}
     button{cursor:pointer}
     button:active,a.btn:active{transform:scale(.97)}
     :focus-visible{outline:3px solid var(--green);outline-offset:2px}
-    .wrap{max-width:1040px;margin:0 auto;padding:14px 14px 24px}
 
-    /* Header */
-    .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-    .head h1{font-size:clamp(22px,4.5vw,32px);line-height:1.12;letter-spacing:-.02em}
-    .head-sub{color:var(--muted);font-size:15px;margin-top:3px}
-    .head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .wrap{max-width:1040px;margin:0 auto;padding:10px 12px 24px}
+    body.in-slides .wrap{
+      height:100dvh;display:flex;flex-direction:column;
+      padding:10px 12px calc(72px + env(safe-area-inset-bottom,0px));
+      overflow:hidden;
+    }
+
+    /* Compact top chrome */
+    .chrome{flex:none}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+    .head-text{min-width:0}
+    .head h1{font-size:clamp(18px,4.4vw,26px);line-height:1.12;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .head-sub{color:var(--muted);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:6px;
-      min-height:44px;padding:0 14px;border-radius:9px;border:2px solid var(--ink);
-      background:var(--white);color:var(--ink);font-size:15px;font-weight:650;
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+      min-height:42px;padding:0 13px;border-radius:9px;border:2px solid var(--ink);
+      background:var(--white);color:var(--ink);font-size:14px;font-weight:650;
       text-decoration:none;box-shadow:var(--shadow-btn);transition:transform 140ms var(--out);
     }
     .btn-green{background:var(--green);border-color:var(--green);color:var(--white)}
@@ -58,117 +66,156 @@
     .btn:disabled{opacity:.38;cursor:default;transform:none}
 
     /* Lesson switcher */
-    .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
     .tab{
-      flex:none;min-height:44px;padding:0 14px;border-radius:9px;
+      flex:none;min-height:40px;padding:0 12px;border-radius:8px;
       border:1.5px solid var(--rule);background:var(--white);color:var(--ink);
-      font-size:15px;font-weight:650;white-space:nowrap;transition:transform 140ms var(--out);
+      font-size:14px;font-weight:650;white-space:nowrap;transition:transform 140ms var(--out);
     }
     .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
 
     /* Mode bar */
     .mode-bar{
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-      margin-top:8px;padding:6px;background:var(--white);border:1.5px solid var(--rule);border-radius:12px;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-top:6px;padding:4px;background:var(--white);border:1.5px solid var(--rule);border-radius:11px;
     }
-    .modes{display:flex;gap:6px;flex:1;min-width:0}
+    .modes{display:flex;gap:4px;flex:1;min-width:0}
     .mode-btn{
-      flex:1;min-height:42px;padding:6px 10px;border-radius:8px;border:0;
-      background:transparent;color:var(--muted);font-size:14.5px;font-weight:650;
-      transition:transform 140ms var(--out);
+      flex:1;min-height:38px;padding:4px 8px;border-radius:7px;border:0;
+      background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;
+      transition:transform 140ms var(--out);white-space:nowrap;
     }
     .mode-btn[aria-selected="true"]{background:var(--ink);color:var(--white)}
-    .cue-toggle{display:none;min-height:42px;padding:0 14px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:650}
+    .cue-toggle{display:none;min-height:38px;padding:0 12px;border-radius:7px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-size:14px;font-weight:650;white-space:nowrap}
     .cue-toggle[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 
+    /* Main container */
+    #root{min-width:0}
+    body.in-slides #root{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:8px}
+
     /* Progress bar */
-    .prog{height:5px;margin-top:12px;background:var(--soft);border-radius:999px;overflow:hidden}
-    .prog>span{display:block;height:100%;background:var(--green);transition:width 240ms var(--out)}
+    .prog{flex:none;height:4px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:8px}
+    .prog>span{display:block;height:100%;background:var(--green);transform-origin:0 50%;transition:transform 220ms var(--out)}
 
-    /* Contekan banner */
-    .cue-box{
-      margin-top:10px;padding:13px 15px;background:var(--white);
-      border:2px solid var(--green);border-radius:12px;box-shadow:var(--shadow-sheet);
-    }
-    .cue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px;font-size:14px;font-weight:700;color:var(--green)}
-    .cue-head button{border:0;background:none;color:var(--muted);font-weight:650;text-decoration:underline;min-height:32px;padding:0 4px}
-    .cue-box p{font-size:15.5px;line-height:1.45}
-
-    /* Slide surface */
+    /* FIXED SLIDE STAGE: never grows, never shrinks, never jumps when pressing Buka/Lanjut */
     .card{
-      margin-top:12px;background:var(--white);border:1.5px solid var(--rule);
-      border-radius:16px;padding:20px 18px 22px;box-shadow:var(--shadow-sheet);
+      flex:1;min-height:0;display:flex;flex-direction:column;
+      background:var(--white);border:1.5px solid var(--rule);
+      border-radius:15px;box-shadow:var(--shadow-sheet);overflow:hidden;
     }
-    .slide-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--muted);margin-bottom:10px}
-    .slide-grid{display:grid;gap:20px;align-items:center}
-    .slide-title{font-size:clamp(24px,5.6vw,38px);line-height:1.14;letter-spacing:-.022em}
-    .slide-sub{font-size:17px;color:var(--muted);margin-top:8px;line-height:1.44}
-    .stack{display:grid;gap:14px;margin-top:14px}
-    .sheet{background:var(--bg);border:1.5px solid var(--rule);border-radius:11px;padding:14px 16px;font-family:var(--judul);font-size:19px;line-height:1.38}
-    .ask-line{font-size:18px;font-weight:650;color:var(--ink);line-height:1.4}
-    .ask-hint{display:block;font-size:14.5px;font-weight:500;color:var(--muted);margin-top:3px}
-    .takeaway{font-size:clamp(21px,4.5vw,28px);font-weight:700;color:var(--green);line-height:1.22}
-    .danger{padding:12px 14px;border:2px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:10px;font-weight:700;font-size:16.5px;line-height:1.38}
-    .highlight{display:inline-block;padding:7px 14px;border-radius:10px;background:var(--green-soft);border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:18px}
-    .body-p{font-size:17px;line-height:1.5;color:var(--ink)}
-    .chips{display:flex;flex-wrap:wrap;gap:9px}
-    .chip{font-family:var(--judul);padding:7px 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule);font-size:18px;font-weight:650}
-    .mini-grid{display:grid;gap:10px}
-    .mini-card{padding:12px 14px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
-    .mini-card b{display:block;font-size:16.5px;color:var(--ink)}
-    .mini-card span{display:block;font-size:15.5px;color:var(--muted);margin-top:3px;line-height:1.38}
-    .steps-ol{list-style:none;display:grid;gap:10px}
-    .steps-ol li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:11px 13px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule);font-size:16.5px;line-height:1.42}
-    .steps-ol li>b{width:28px;height:28px;border-radius:999px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:14.5px}
-    .bars{display:grid;gap:9px;padding:13px 15px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
-    .bar-row{display:grid;grid-template-columns:102px 1fr 44px;align-items:center;gap:10px;font-size:15.5px}
-    .bar-track{height:15px;border-radius:5px;background:var(--white);border:1px solid var(--rule);overflow:hidden}
+    .slide-meta{
+      flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;
+      padding:12px 16px 8px;border-bottom:1px solid var(--soft);
+      font-size:13.5px;font-weight:650;color:var(--muted);
+    }
+    .slide-scroll{
+      flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      padding:14px 16px 16px;
+    }
+    .slide-grid{display:grid;gap:14px;align-items:start}
+    .slide-title{font-size:clamp(21px,5vw,34px);line-height:1.15;letter-spacing:-.022em}
+    .slide-sub{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.42}
+    .stack{display:grid;gap:11px;margin-top:11px}
+
+    /* In-place swap container: Question (step 0) occupies exact same slot as Revealed content (step >= 1) */
+    .swap-slot{display:grid;align-items:start}
+    .swap-slot>*{grid-area:1/1}
+    .ask-wrap{transition:opacity 180ms var(--out)}
+    .card:not([data-step="0"]) .ask-wrap{opacity:0;visibility:hidden;pointer-events:none}
+    .steps-wrap{display:grid;gap:10px}
+    .step-block{
+      opacity:0;visibility:hidden;transform:translateY(5px);pointer-events:none;
+      transition:opacity 200ms var(--out),transform 200ms var(--out),visibility 0s 200ms;
+    }
+    .step-block.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+    .step-block-inner{display:grid;gap:10px}
+
+    .sheet{background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;font-family:var(--judul);font-size:18px;line-height:1.35}
+    .ask-line{font-size:17.5px;font-weight:650;color:var(--ink);line-height:1.4;padding:12px 14px;border-radius:10px;border:1.5px dashed var(--rule);background:var(--bg)}
+    .ask-hint{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}
+    .takeaway{font-size:clamp(19px,4.3vw,26px);font-weight:700;color:var(--green);line-height:1.22}
+    .danger{padding:11px 13px;border:2px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:10px;font-weight:700;font-size:16px;line-height:1.36}
+    .highlight{display:inline-block;padding:6px 13px;border-radius:9px;background:var(--green-soft);border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:17.5px}
+    .body-p{font-size:16px;line-height:1.48;color:var(--ink)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-family:var(--judul);padding:6px 12px;border-radius:9px;background:var(--bg);border:1.5px solid var(--rule);font-size:17px;font-weight:650}
+    .mini-grid{display:grid;gap:8px}
+    .mini-card{padding:10px 12px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
+    .mini-card b{display:block;font-size:15.5px;color:var(--ink)}
+    .mini-card span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+    .steps-ol{list-style:none;display:grid;gap:8px}
+    .steps-ol li{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;padding:9px 11px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule);font-size:15.5px;line-height:1.4}
+    .steps-ol li>b{width:26px;height:26px;border-radius:999px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:14px}
+    .bars{display:grid;gap:8px;padding:11px 13px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
+    .bar-row{display:grid;grid-template-columns:96px 1fr 42px;align-items:center;gap:8px;font-size:15px}
+    .bar-track{height:14px;border-radius:5px;background:var(--white);border:1px solid var(--rule);overflow:hidden}
     .bar-fill{height:100%;background:#6b7c75}
     .bar-row.top{font-weight:700;color:var(--green)}
     .bar-row.top .bar-fill{background:var(--green)}
-    .enam-tbl{width:100%;border-collapse:collapse;font-size:15.5px}
-    .enam-tbl th,.enam-tbl td{text-align:left;padding:9px 8px;border-bottom:1.5px solid var(--soft);vertical-align:top}
-    .enam-tbl th{color:var(--muted);font-size:14px;border-bottom-color:var(--rule)}
+    .enam-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+    .enam-tbl th,.enam-tbl td{text-align:left;padding:7px 6px;border-bottom:1.5px solid var(--soft);vertical-align:top}
+    .enam-tbl th{color:var(--muted);font-size:13.5px;border-bottom-color:var(--rule)}
     .enam-tbl td.msg{font-family:var(--judul)}
-    .ans-ok{color:var(--green);font-weight:700}
-    .ans-no{color:var(--red);font-weight:700}
+    .ans-cell{font-weight:700;color:var(--muted);transition:color 180ms ease}
+    .card:not([data-step="0"]) .ans-cell[data-ok="1"]{color:var(--green)}
+    .card:not([data-step="0"]) .ans-cell[data-ok="0"]{color:var(--red)}
+    .ans-cell .ans-val{display:none}
+    .card:not([data-step="0"]) .ans-cell .ans-wait{display:none}
+    .card:not([data-step="0"]) .ans-cell .ans-val{display:inline}
 
-    /* Quiz */
-    .quiz{display:grid;gap:10px}
+    /* Quiz (in-place updates, zero flicker) */
+    .quiz{display:grid;gap:9px}
     .opt{
-      width:100%;min-height:56px;padding:10px 14px;border-radius:11px;
+      width:100%;min-height:52px;padding:9px 13px;border-radius:10px;
       border:2px solid var(--ink);background:var(--white);color:var(--ink);
-      display:flex;align-items:center;gap:12px;text-align:left;font-size:16.5px;font-weight:550;
-      box-shadow:var(--shadow-btn);transition:transform 140ms var(--out);
+      display:flex;align-items:center;gap:11px;text-align:left;font-size:16px;font-weight:550;
+      box-shadow:var(--shadow-btn);transition:transform 140ms var(--out),background-color 140ms ease,border-color 140ms ease;
     }
-    .opt>b{width:22px;flex:none;font-size:17px}
-    .opt>em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;padding-left:8px;white-space:nowrap}
+    .opt>b{width:20px;flex:none;font-size:16.5px}
+    .opt>em{margin-left:auto;font-style:normal;font-size:13.5px;font-weight:700;padding-left:8px;white-space:nowrap}
     .opt.right{background:var(--green);border-color:var(--green);color:var(--white)}
     .opt.wrong{background:var(--soft);border-color:var(--red)}
     .opt.wrong>em{color:var(--red)}
     .opt:disabled{cursor:default;transform:none}
-    .quiz-note{padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);font-size:16px;font-weight:600;line-height:1.42}
+    .quiz-note{
+      min-height:48px;padding:10px 13px;border-radius:10px;
+      border:1.5px solid transparent;background:transparent;font-size:15.5px;font-weight:600;line-height:1.4;
+      transition:background-color 160ms ease,border-color 160ms ease;
+    }
+    .quiz-note.active{border-color:var(--rule);background:var(--bg)}
     .quiz-note.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 
-    /* Anatomy SVG stage */
-    .art-stage{background:var(--bg);border:1.5px solid var(--rule);border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:center}
-    .art-stage svg{display:block;width:100%;height:auto;max-height:300px}
+    /* Anatomy SVG stage (NEVER destroyed on step reveal so animations glide smoothly!) */
+    .art-stage{background:var(--bg);border:1.5px solid var(--rule);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
+    .art-stage svg{display:block;width:100%;height:auto;max-height:240px}
     .salinan{transition:transform 1050ms var(--move)}
-    .step-0 .salinan{transform:var(--asal)}
+    .card[data-step="0"] .salinan{transform:var(--asal)}
     .salah-mark{position:relative;display:inline-block;font-weight:700}
     .salah-mark::after{content:"";position:absolute;left:0;right:0;top:54%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--out)}
-    .revealed .salah-mark::after{transform:scaleX(1)}
-    .step-block{display:none}
-    .step-block.show{display:grid;gap:12px;animation:fadeUp 220ms var(--out)}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .card:not([data-step="0"]) .salah-mark::after{transform:scaleX(1)}
 
-    /* Desktop slide footer */
-    .desk-nav{display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1.5px solid var(--soft)}
+    /* Desktop slide footer — pinned immovably inside fixed .card */
+    .desk-nav{
+      flex:none;display:none;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 18px;border-top:1.5px solid var(--soft);background:var(--white);
+    }
     .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
     .dot{min-width:34px;height:34px;padding:0 6px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--muted);font-size:14px;font-weight:650}
     .dot[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
 
-    /* Flush Mobile Dock (<=720px) */
+    /* Floating Contekan overlay (NEVER shifts the slide card!) */
+    .cue-drawer{
+      position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:50;
+      max-width:440px;margin:0 auto;background:var(--white);border:2px solid var(--green);border-radius:13px;
+      box-shadow:0 16px 40px -12px rgba(20,31,27,.3);overflow:hidden;
+    }
+    .cue-drawer[hidden]{display:none}
+    .cue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--green-soft);border-bottom:1.5px solid var(--rule);font-size:14px;font-weight:700;color:var(--green)}
+    .cue-head button{border:1.5px solid var(--ink);background:var(--white);color:var(--ink);border-radius:6px;padding:4px 11px;font-size:13.5px;font-weight:650;min-height:34px}
+    .cue-body{padding:12px 14px 14px;font-size:15.5px;line-height:1.45;color:var(--ink);max-height:42vh;overflow-y:auto}
+
+    /* Flush Mobile Dock (<740px) — pinned immovably at bottom edge */
     .dock{
       position:fixed;left:0;right:0;bottom:0;z-index:40;
       display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;
@@ -176,6 +223,7 @@
       background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
       border-top:1.5px solid var(--rule);
     }
+    .dock[hidden]{display:none}
     .dock button{min-height:48px;padding:0 12px;border-radius:9px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-size:15px;font-weight:650}
     .dock #m-cue{border-color:var(--rule);font-size:14px}
     .dock #m-cue[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
@@ -183,7 +231,7 @@
     .dock #m-num{text-align:center;font-size:14.5px;font-weight:650;color:var(--muted);white-space:nowrap}
     .dock button:disabled{opacity:.35;transform:none}
 
-    /* Section cards (Guru & Ringkasan/PDF) */
+    /* Long-scroll pages (Ringkasan & PDF, Contekan Pengajar) */
     .sec{margin-top:12px;background:var(--white);border:1.5px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sheet)}
     .sec h2{font-size:19px;margin-bottom:10px}
     .qa-item{border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);overflow:hidden;margin-top:9px}
@@ -199,14 +247,16 @@
     .glossary div:first-child{border-top:0;padding-top:0}
     .glossary dt{font-weight:700;color:var(--green);font-size:16px}
     .glossary dd{font-size:15.5px;line-height:1.44}
-    .src-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:6px}
+    .src-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
     .offline-pill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px;margin-top:6px}
 
     @media (min-width:740px){
-      body{padding-bottom:36px}
-      .wrap{padding:20px 24px 36px}
-      .card{padding:28px 30px}
-      .slide-grid.has-art{grid-template-columns:1.15fr 1fr;gap:28px}
+      .wrap{padding:16px 24px 32px}
+      body.in-slides .wrap{padding:14px 24px 16px}
+      .slide-meta{padding:14px 26px 10px}
+      .slide-scroll{padding:20px 26px 18px}
+      .slide-grid.has-art{grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
+      .art-stage svg{max-height:295px}
       .mini-grid.cols-2{grid-template-columns:repeat(2,1fr)}
       .mini-grid.cols-3{grid-template-columns:repeat(3,1fr)}
       .dl-grid{grid-template-columns:repeat(2,1fr)}
@@ -214,6 +264,7 @@
       .cue-toggle{display:inline-flex;align-items:center}
       .desk-nav{display:flex}
       .dock{display:none!important}
+      .cue-drawer{left:auto;right:24px;bottom:84px;width:400px;margin:0}
     }
     @media (hover:hover) and (pointer:fine){
       .btn:not(.btn-green):not(.btn-ink):hover,.tab:not([aria-selected="true"]):hover,.opt:not(:disabled):not(.right):hover{background:var(--soft)}
@@ -221,27 +272,33 @@
     @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
 </head>
-<body>
+<body class="in-slides">
   <div class="wrap">
-    <header class="head">
-      <div>
-        <h1>Belajar AI Dasar · Pelajaran 1–5</h1>
-        <p id="head-sub" class="head-sub"></p>
+    <div class="chrome">
+      <header class="head">
+        <div class="head-text">
+          <h1>Belajar AI Dasar · Pelajaran 1–5</h1>
+          <p id="head-sub" class="head-sub"></p>
+        </div>
+        <a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">1 PDF (HP)</a>
+      </header>
+      <nav class="tabs" role="tablist" aria-label="Pilih Pelajaran" id="lesson-tabs"></nav>
+      <div class="mode-bar">
+        <div class="modes" role="tablist" aria-label="Pilih Tampilan" id="mode-tabs"></div>
+        <button type="button" id="d-cue" class="cue-toggle" aria-pressed="false">Contekan (C)</button>
       </div>
-      <div class="head-actions">
-        <a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">Simpan 1 PDF (HP)</a>
-      </div>
-    </header>
-
-    <nav class="tabs" role="tablist" aria-label="Pilih Pelajaran" id="lesson-tabs"></nav>
-
-    <div class="mode-bar">
-      <div class="modes" role="tablist" aria-label="Pilih Tampilan" id="mode-tabs"></div>
-      <button type="button" id="d-cue" class="cue-toggle" aria-pressed="false">Contekan Pengajar (C)</button>
     </div>
 
     <main id="root"></main>
   </div>
+
+  <aside class="cue-drawer" id="cue-drawer" hidden aria-label="Contekan pengajar">
+    <div class="cue-head">
+      <span id="cue-title">Contekan Pengajar</span>
+      <button type="button" id="cue-close">Tutup</button>
+    </div>
+    <div class="cue-body" id="cue-body"></div>
+  </aside>
 
   <div class="dock" id="dock">
     <button type="button" id="m-prev">Kembali</button>
@@ -921,58 +978,72 @@ const LESSONS = [
 
 /* ===== 3. Interactive State & Rendering ===== */
 
+const shortTitles = ['Apa itu AI', 'File & folder', 'Jaga kunci', 'Kunci kedua', 'Google Drive'];
 const state = { lessonIdx: 0, mode: 'slides', slideIdx: 0, step: 0, showCue: false, quizPicked: {}, qaOpen: {} };
 const $ = (id) => document.getElementById(id);
 const L = () => LESSONS[state.lessonIdx];
 const S = () => L().slides[state.slideIdx];
 const maxStep = (s) => (s.steps && s.steps.length) ? s.steps.length : 0;
 
-function syncHash() {
-  try { history.replaceState(null, '', '#p' + L().no); } catch {}
-}
-function loadHash() {
-  const m = location.hash.match(/^#p([1-5])$/i);
-  if (m) state.lessonIdx = Number(m[1]) - 1;
-}
+function syncHash() { try { history.replaceState(null, '', '#p' + L().no); } catch {} }
+function loadHash() { const m = location.hash.match(/^#p([1-5])$/i); if (m) state.lessonIdx = Number(m[1]) - 1; }
 
-function nextSlide() {
-  const s = S();
-  if (state.step < maxStep(s)) { state.step++; render(); return; }
-  if (state.slideIdx < L().slides.length - 1) { state.slideIdx++; state.step = 0; scrollTo({ top: 0, behavior: 'instant' }); render(); }
-}
-function prevSlide() {
-  if (state.step > 0) { state.step--; render(); return; }
-  if (state.slideIdx > 0) { state.slideIdx--; state.step = maxStep(S()); scrollTo({ top: 0, behavior: 'instant' }); render(); }
-}
-
-function renderHeader() {
-  const cur = L();
-  $('head-sub').textContent = 'Pelajaran ' + cur.no + ': ' + cur.title + ' · ' + cur.rule + ' (' + cur.duration + ')';
-  const shortTitles = ['Apa itu AI', 'File & folder', 'Jaga kunci', 'Kunci kedua', 'Google Drive'];
+// Build header tabs ONCE (zero flicker on step/slide change!)
+function initChrome() {
   $('lesson-tabs').innerHTML = LESSONS.map((l, i) =>
-    '<button type="button" class="tab" role="tab" data-l="' + i + '" aria-selected="' + (i === state.lessonIdx) + '">P' + l.no + ' · ' + shortTitles[i] + '</button>'
+    '<button type="button" class="tab" role="tab" data-l="' + i + '">P' + l.no + ' · ' + shortTitles[i] + '</button>'
   ).join('');
-  const activeTab = $('lesson-tabs').querySelector('[aria-selected="true"]');
-  if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
   $('lesson-tabs').querySelectorAll('button').forEach((b) => {
-    b.onclick = () => { state.lessonIdx = +b.dataset.l; state.slideIdx = 0; state.step = 0; syncHash(); render(); };
+    b.onclick = () => {
+      if (state.lessonIdx === +b.dataset.l) return;
+      state.lessonIdx = +b.dataset.l; state.slideIdx = 0; state.step = 0;
+      syncHash(); syncChrome(); renderView();
+    };
   });
-
-  const modes = [['slides', 'Slide Interaktif'], ['ringkasan', 'Ringkasan & PDF'], ['guru', 'Contekan Pengajar']];
+  const modes = [['slides', 'Slide'], ['ringkasan', 'Ringkasan & PDF'], ['guru', 'Contekan']];
   $('mode-tabs').innerHTML = modes.map(([k, lbl]) =>
-    '<button type="button" class="mode-btn" role="tab" data-m="' + k + '" aria-selected="' + (state.mode === k) + '">' + lbl + '</button>'
+    '<button type="button" class="mode-btn" role="tab" data-m="' + k + '">' + lbl + '</button>'
   ).join('');
   $('mode-tabs').querySelectorAll('button').forEach((b) => {
-    b.onclick = () => { state.mode = b.dataset.m; render(); };
+    b.onclick = () => {
+      if (state.mode === b.dataset.m) return;
+      state.mode = b.dataset.m;
+      if (state.mode !== 'slides') state.showCue = false;
+      syncChrome(); renderView();
+    };
   });
-
-  $('d-cue').style.display = state.mode === 'slides' ? '' : 'none';
-  $('d-cue').setAttribute('aria-pressed', String(state.showCue));
-  $('m-cue').setAttribute('aria-pressed', String(state.showCue));
-  $('dock').style.display = state.mode === 'slides' ? '' : 'none';
 }
 
-function renderStep(st) {
+function syncChrome() {
+  const cur = L();
+  document.body.classList.toggle('in-slides', state.mode === 'slides');
+  $('head-sub').textContent = 'P' + cur.no + ': ' + cur.title + ' · ' + cur.rule;
+  $('lesson-tabs').querySelectorAll('button').forEach((b) => {
+    const on = +b.dataset.l === state.lessonIdx;
+    b.setAttribute('aria-selected', String(on));
+    if (on && b.scrollIntoView) b.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+  });
+  $('mode-tabs').querySelectorAll('button').forEach((b) => {
+    b.setAttribute('aria-selected', String(b.dataset.m === state.mode));
+  });
+  $('d-cue').style.display = state.mode === 'slides' ? '' : 'none';
+  $('dock').hidden = state.mode !== 'slides';
+  syncCue();
+}
+
+function syncCue() {
+  const show = state.mode === 'slides' && state.showCue;
+  $('cue-drawer').hidden = !show;
+  $('d-cue').setAttribute('aria-pressed', String(show));
+  $('m-cue').setAttribute('aria-pressed', String(show));
+  if (show) {
+    const cur = L(), s = S();
+    $('cue-title').textContent = 'Contekan · Slide ' + (state.slideIdx + 1) + '/' + cur.slides.length + ' (' + s.menit + ' menit)';
+    $('cue-body').textContent = s.guru;
+  }
+}
+
+function renderStepInner(st) {
   let h = '';
   if (st.highlight) h += '<div><span class="highlight">' + st.highlight + '</span></div>';
   if (st.danger) h += '<div class="danger">' + st.danger + '</div>';
@@ -989,10 +1060,10 @@ function renderStep(st) {
   return h;
 }
 
-function renderSlides() {
+// Renders the current slide card ONCE per slide change (NEVER called on step reveal or quiz tap!)
+function mountSlide() {
   const cur = L(), s = S(), total = cur.slides.length, ms = maxStep(s);
-  const pct = Math.round(((state.slideIdx + 1) / total) * 100);
-  const qKey = cur.no + '-' + state.slideIdx, picked = state.quizPicked[qKey], solved = picked && picked === s.right;
+  const qKey = cur.no + '-' + state.slideIdx;
 
   let body = '';
   if (s.sub) body += '<p class="slide-sub">' + s.sub + '</p>';
@@ -1006,52 +1077,112 @@ function renderSlides() {
   if (s.numbered) body += '<ol class="steps-ol">' + s.numbered.map((x, i) => '<li><b>' + (i + 1) + '</b><div>' + x + '</div></li>').join('') + '</ol>';
   if (s.table) {
     body += '<div style="overflow-x:auto"><table class="enam-tbl"><thead><tr><th>Dari</th><th>Isi pesan</th><th>Sikap</th></tr></thead><tbody>'
-      + s.table.map(([f, m, a]) => '<tr><td>' + f + '</td><td class="msg">' + m + '</td><td class="' + (state.step >= 1 ? (a === 'Percaya' ? 'ans-ok' : 'ans-no') : '') + '">' + (state.step >= 1 ? a : 'Tebak dulu...') + '</td></tr>').join('')
+      + s.table.map(([f, m, a]) => '<tr><td>' + f + '</td><td class="msg">' + m + '</td><td class="ans-cell" data-ok="' + (a === 'Percaya' ? '1' : '0') + '"><span class="ans-wait">Tebak dulu...</span><span class="ans-val">' + a + '</span></td></tr>').join('')
       + '</tbody></table></div>';
   }
-  if (s.ask && state.step === 0) body += '<p class="ask-line">' + s.ask + '<span class="ask-hint">Tebak dulu, lalu tekan Buka Jawaban di bawah.</span></p>';
-  if (s.steps) body += s.steps.map((st, idx) => '<div class="step-block' + (state.step > idx ? ' show' : '') + '">' + renderStep(st) + '</div>').join('');
+
+  // Stack Question (step 0) and Revealed Steps (step >= 1) in exact same grid area -> ZERO height jump!
+  if (s.ask || (s.steps && s.steps.length)) {
+    const askHtml = s.ask ? '<div class="ask-wrap"><p class="ask-line">' + s.ask + '<span class="ask-hint">Tebak dulu, lalu tekan Buka di bawah.</span></p></div>' : '';
+    const stepsHtml = (s.steps && s.steps.length)
+      ? '<div class="steps-wrap">' + s.steps.map((st, idx) => '<div class="step-block" data-sidx="' + idx + '"><div class="step-block-inner">' + renderStepInner(st) + '</div></div>').join('') + '</div>'
+      : '';
+    body += '<div class="swap-slot">' + askHtml + stepsHtml + '</div>';
+  }
   if (s.takeaway) body += '<p class="takeaway">' + s.takeaway + '</p>';
 
   if (s.type === 'quiz') {
-    body += '<div class="quiz">' + s.options.map(([k, txt]) => {
-      const me = picked === k, ok = k === s.right;
-      const cls = me ? (ok ? ' right' : ' wrong') : '';
-      const tag = me ? '<em>' + (ok ? 'Betul' : 'Bukan ini') + '</em>' : '';
-      return '<button type="button" class="opt' + cls + '" data-opt="' + k + '"' + (solved ? ' disabled' : '') + '><b>' + k + '</b><span>' + txt + '</span>' + tag + '</button>';
-    }).join('') + '</div>';
-    if (picked) {
-      const f = s.options.find((o) => o[0] === picked);
-      body += '<p class="quiz-note' + (solved ? ' right' : '') + '">' + f[2] + (solved ? '' : ' Coba pilihan lain.') + '</p>';
-    }
+    body += '<div class="quiz" id="quiz-box">' + s.options.map(([k, txt]) =>
+      '<button type="button" class="opt" data-opt="' + k + '"><b>' + k + '</b><span>' + txt + '</span><em></em></button>'
+    ).join('') + '</div><p class="quiz-note" id="quiz-note" aria-live="polite"></p>';
   }
 
-  const art = s.art ? '<div class="art-stage ' + (state.step === 0 ? 'step-0' : '') + '">' + ART[s.art]() + '</div>' : '';
-  const cue = state.showCue
-    ? '<aside class="cue-box"><div class="cue-head"><span>Contekan Pengajar · Slide ' + (state.slideIdx + 1) + '/' + total + ' (' + s.menit + ' menit)</span><button type="button" id="close-cue">Tutup</button></div><p>' + s.guru + '</p></aside>'
-    : '';
+  const art = s.art ? '<div class="art-stage">' + ART[s.art]() + '</div>' : '';
 
   $('root').innerHTML =
-    '<div class="prog"><span style="width:' + pct + '%"></span></div>' + cue
-    + '<article class="card ' + (state.step > 0 ? 'revealed' : '') + '">'
-    + '<div class="slide-meta"><span>Pelajaran ' + cur.no + ' · ' + (s.spare ? 'Cadangan (Tanpa Internet)' : 'Slide ' + (state.slideIdx + 1) + ' dari ' + total) + '</span><span>' + (ms > 0 ? 'Langkah ' + state.step + '/' + ms : (s.type === 'quiz' ? 'Kuis' : 'Materi')) + '</span></div>'
-    + '<div class="slide-grid' + (art ? ' has-art' : '') + '"><div><h2 class="slide-title">' + s.title + '</h2><div class="stack">' + body + '</div></div>' + art + '</div>'
-    + '<div class="desk-nav">'
-      + '<button type="button" id="d-prev" class="btn"' + (state.slideIdx === 0 && state.step === 0 ? ' disabled' : '') + '>Kembali</button>'
-      + '<div class="dots">' + cur.slides.map((_, i) => '<button type="button" class="dot" data-go="' + i + '"' + (i === state.slideIdx ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>').join('') + '</div>'
-      + '<button type="button" id="d-next" class="btn btn-ink"' + (state.slideIdx === total - 1 && state.step === ms ? ' disabled' : '') + '>' + (state.step < ms ? 'Buka Jawaban' : 'Lanjut') + '</button>'
-    + '</div></article>';
+    '<div class="prog"><span id="prog-bar"></span></div>'
+    + '<article class="card" id="slide-card" data-step="0">'
+      + '<div class="slide-meta"><span>Pelajaran ' + cur.no + ' · ' + (s.spare ? 'Cadangan' : 'Slide ' + (state.slideIdx + 1) + ' dari ' + total) + '</span><span id="step-meta"></span></div>'
+      + '<div class="slide-scroll" id="slide-scroll"><div class="slide-grid' + (art ? ' has-art' : '') + '"><div><h2 class="slide-title">' + s.title + '</h2><div class="stack">' + body + '</div></div>' + art + '</div></div>'
+      + '<div class="desk-nav">'
+        + '<button type="button" id="d-prev" class="btn">Kembali</button>'
+        + '<div class="dots">' + cur.slides.map((_, i) => '<button type="button" class="dot" data-go="' + i + '"' + (i === state.slideIdx ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>').join('') + '</div>'
+        + '<button type="button" id="d-next" class="btn btn-ink">Lanjut</button>'
+      + '</div>'
+    + '</article>';
 
   $('d-prev').onclick = prevSlide;
   $('d-next').onclick = nextSlide;
-  $('root').querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { state.slideIdx = +b.dataset.go; state.step = 0; render(); }; });
-  $('root').querySelectorAll('[data-opt]').forEach((b) => { b.onclick = () => { state.quizPicked[qKey] = b.dataset.opt; render(); }; });
-  if ($('close-cue')) $('close-cue').onclick = () => { state.showCue = false; render(); };
+  $('root').querySelectorAll('[data-go]').forEach((b) => {
+    b.onclick = () => { if (state.slideIdx === +b.dataset.go) return; state.slideIdx = +b.dataset.go; state.step = 0; mountSlide(); };
+  });
+  $('root').querySelectorAll('[data-opt]').forEach((b) => {
+    b.onclick = () => { state.quizPicked[qKey] = b.dataset.opt; updateQuizInPlace(); };
+  });
 
+  updateStepInPlace();
+  if (s.type === 'quiz') updateQuizInPlace();
+  syncCue();
+}
+
+// IN-PLACE ZERO-FLICKER STEP UPDATE (touches ZERO innerHTML, ZERO layout jump!)
+function updateStepInPlace() {
+  const cur = L(), s = S(), total = cur.slides.length, ms = maxStep(s);
+  const card = $('slide-card');
+  if (!card) return;
+  card.dataset.step = String(state.step);
+  card.querySelectorAll('[data-sidx]').forEach((el) => {
+    el.classList.toggle('show', state.step > +el.dataset.sidx);
+  });
+  $('prog-bar').style.transform = 'scaleX(' + ((state.slideIdx + 1) / total) + ')';
+  $('step-meta').textContent = ms > 0 ? 'Langkah ' + state.step + '/' + ms : (s.type === 'quiz' ? 'Kuis' : 'Materi');
+
+  const atStart = state.slideIdx === 0 && state.step === 0;
+  const atEnd = state.slideIdx === total - 1 && state.step === ms;
+  const nextLabelDesk = state.step < ms ? 'Buka Jawaban' : 'Lanjut';
+  const nextLabelMob = state.step < ms ? 'Buka' : 'Lanjut';
+
+  $('d-prev').disabled = atStart;
+  $('d-next').disabled = atEnd;
+  $('d-next').textContent = nextLabelDesk;
+  $('m-prev').disabled = atStart;
+  $('m-next').disabled = atEnd;
+  $('m-next').textContent = nextLabelMob;
   $('m-num').textContent = (state.slideIdx + 1) + ' / ' + total;
-  $('m-prev').disabled = state.slideIdx === 0 && state.step === 0;
-  $('m-next').disabled = state.slideIdx === total - 1 && state.step === ms;
-  $('m-next').textContent = state.step < ms ? 'Buka' : 'Lanjut';
+}
+
+// IN-PLACE ZERO-FLICKER QUIZ UPDATE
+function updateQuizInPlace() {
+  const cur = L(), s = S(), qKey = cur.no + '-' + state.slideIdx;
+  const picked = state.quizPicked[qKey], solved = picked && picked === s.right;
+  const box = $('quiz-box'), note = $('quiz-note');
+  if (!box || !note) return;
+  box.querySelectorAll('[data-opt]').forEach((btn) => {
+    const k = btn.dataset.opt, me = picked === k, ok = k === s.right;
+    btn.classList.toggle('right', me && ok);
+    btn.classList.toggle('wrong', me && !ok);
+    btn.disabled = !!solved;
+    btn.querySelector('em').textContent = me ? (ok ? 'Betul' : 'Bukan ini') : '';
+  });
+  if (picked) {
+    const f = s.options.find((o) => o[0] === picked);
+    note.textContent = f[2] + (solved ? '' : ' Coba pilihan lain.');
+    note.classList.add('active');
+    note.classList.toggle('right', !!solved);
+  } else {
+    note.textContent = '';
+    note.classList.remove('active', 'right');
+  }
+}
+
+function nextSlide() {
+  const s = S();
+  if (state.step < maxStep(s)) { state.step++; updateStepInPlace(); return; }
+  if (state.slideIdx < L().slides.length - 1) { state.slideIdx++; state.step = 0; mountSlide(); }
+}
+function prevSlide() {
+  if (state.step > 0) { state.step--; updateStepInPlace(); return; }
+  if (state.slideIdx > 0) { state.slideIdx--; state.step = maxStep(S()); mountSlide(); }
 }
 
 function renderRingkasan() {
@@ -1071,8 +1202,8 @@ function renderRingkasan() {
       }).join('') + '</section>'
     + '<section class="sec"><h2>Istilah penting</h2><dl class="glossary">' + cur.glossary.map(([t, d]) => '<div><dt>' + t + '</dt><dd>' + d + '</dd></div>').join('') + '</dl></section>';
 
-  $('root').querySelectorAll('[data-qa]').forEach((b) => { b.onclick = () => { state.qaOpen[b.dataset.qa] = !state.qaOpen[b.dataset.qa]; render(); }; });
-  $('qa-all').onclick = () => { const anyClosed = cur.qa.some((_, i) => !state.qaOpen[n + '-' + i]); cur.qa.forEach((_, i) => { state.qaOpen[n + '-' + i] = anyClosed; }); render(); };
+  $('root').querySelectorAll('[data-qa]').forEach((b) => { b.onclick = () => { state.qaOpen[b.dataset.qa] = !state.qaOpen[b.dataset.qa]; renderRingkasan(); }; });
+  $('qa-all').onclick = () => { const anyClosed = cur.qa.some((_, i) => !state.qaOpen[n + '-' + i]); cur.qa.forEach((_, i) => { state.qaOpen[n + '-' + i] = anyClosed; }); renderRingkasan(); };
 }
 
 function renderGuru() {
@@ -1107,29 +1238,30 @@ function renderGuru() {
   };
 }
 
-function render() {
-  renderHeader();
-  if (state.mode === 'slides') renderSlides();
+function renderView() {
+  if (state.mode === 'slides') mountSlide();
   else if (state.mode === 'ringkasan') renderRingkasan();
   else renderGuru();
 }
 
-$('d-cue').onclick = () => { state.showCue = !state.showCue; render(); };
-$('m-cue').onclick = () => { state.showCue = !state.showCue; render(); };
+$('d-cue').onclick = () => { state.showCue = !state.showCue; syncCue(); };
+$('m-cue').onclick = () => { state.showCue = !state.showCue; syncCue(); };
+$('cue-close').onclick = () => { state.showCue = false; syncCue(); };
 $('m-prev').onclick = prevSlide;
 $('m-next').onclick = nextSlide;
 
 addEventListener('keydown', (e) => {
   if (state.mode !== 'slides' || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'Escape' && state.showCue) { state.showCue = false; syncCue(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
-  else if (e.key.toLowerCase() === 'c') { state.showCue = !state.showCue; render(); }
+  else if (e.key.toLowerCase() === 'c') { state.showCue = !state.showCue; syncCue(); }
 });
 
 let sx = 0, sy = 0, swiping = false;
 addEventListener('touchstart', (e) => {
-  if (state.mode !== 'slides' || e.touches.length !== 1 || e.target.closest('button, a, textarea, table')) return;
+  if (state.mode !== 'slides' || e.touches.length !== 1 || e.target.closest('button, a, textarea, table, .cue-drawer')) return;
   sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
 }, { passive: true });
 addEventListener('touchend', (e) => {
@@ -1144,7 +1276,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 loadHash();
-render();
+initChrome();
+syncChrome();
+renderView();
 </script>
 </body>
 </html>
