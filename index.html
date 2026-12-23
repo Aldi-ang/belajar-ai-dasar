@@ -1,336 +1,182 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0d5232" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Belajar AI" />
-  <title>Belajar AI Dasar · Pelajaran 1 sampai 5</title>
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <style>
-    :root{
-      --ink:#141f1b;
-      --muted:#36453f;
-      --bg:#f2f5f3;
-      --soft:#e2eae6;
-      --rule:#b3c0ba;
-      --green:#0d5232;
-      --green-soft:#e6f3ec;
-      --red:#a8121a;
-      --red-soft:#fbeaea;
-      --white:#ffffff;
-      --judul:"Sitka Heading","Sitka Text",Georgia,"Noto Serif",serif;
-      --shadow-sheet:0 1px 2px rgba(20,31,27,.06), 0 10px 26px -14px rgba(20,31,27,.14);
-      --shadow-btn:0 1px 2px rgba(20,31,27,.08);
-      --out:cubic-bezier(.23,1,.32,1);
-      --move:cubic-bezier(.77,0,.175,1);
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{-webkit-text-size-adjust:100%}
-    ::selection{background:#cfe6d9;color:var(--ink)}
-    body{
-      font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif;
-      font-weight:450;color:var(--ink);background:var(--bg);
-      font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;
-      min-height:100dvh;
-    }
-    body.in-slides{height:100dvh;overflow:hidden}
-    button,a{font:inherit;color:inherit;touch-action:manipulation}
-    button{cursor:pointer}
-    button:active,a.btn:active{transform:scale(.97)}
-    :focus-visible{outline:3px solid var(--green);outline-offset:2px}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar AI Dasar</title>
+<meta name="claude:search" content="Kursus AI untuk pemula, lima pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
+<meta name="theme-color" content="#0d5232">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* Made for people who are not used to computers.
+   1. One page shows one thing. Two buttons, always at the bottom, always in the same place.
+   2. Only buttons look like buttons: a thick dark border, or solid green. Everything else has no border.
+   3. 1rem = 20 px. Nothing he has to read is smaller than .9rem (18 px).
+   4. He only has to follow the green button. It first shows what is still hidden below ("Ke bawah"), then the answer, then the next page. */
+:root{color-scheme:light;--ink:#141f1b;--muted:#36453f;--tint:#edf2ef;--line:#c3cfc9;--green:#0d5232;--green-tint:#e0f0e7;--red:#a8121a;--red-tint:#fbe9e9;
+  --written:"Sitka Text",Georgia,"Noto Serif",serif;--move:cubic-bezier(.77,0,.175,1);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{font-size:125%;-webkit-text-size-adjust:100%}
+body{font:400 1rem/1.5 "Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Noto Sans",sans-serif;color:var(--ink);background:#fff;overflow-wrap:break-word}
+:focus-visible{outline:4px solid var(--green);outline-offset:3px}
+main:focus{outline:none}
 
-    .wrap{max-width:1040px;margin:0 auto;padding:10px 12px 24px}
-    body.in-slides .wrap{
-      height:100dvh;display:flex;flex-direction:column;
-      padding:10px 12px calc(72px + env(safe-area-inset-bottom,0px));
-      overflow:hidden;
-    }
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:3.2rem;padding:.45rem .9rem;border:3px solid var(--ink);border-radius:.8rem;background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:active{background:var(--tint)}
+.go{background:var(--green);border-color:var(--green);color:#fff}
+.go:active{background:#08381f}
+.two{flex-direction:column;gap:.1rem}
+.two span{font-weight:400;font-size:.95rem}
+.btn+.btn{margin-top:.7rem}
+.arrow{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
-    /* Compact top chrome */
-    .chrome{flex:none}
-    .head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-    .head-text{min-width:0}
-    .head h1{font-size:clamp(18px,4.4vw,26px);line-height:1.12;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .head-sub{color:var(--muted);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
-      min-height:42px;padding:0 13px;border-radius:9px;border:2px solid var(--ink);
-      background:var(--white);color:var(--ink);font-size:14px;font-weight:650;
-      text-decoration:none;box-shadow:var(--shadow-btn);transition:transform 140ms var(--out);
-    }
-    .btn-green{background:var(--green);border-color:var(--green);color:var(--white)}
-    .btn-ink{background:var(--ink);border-color:var(--ink);color:var(--white)}
-    .btn:disabled{opacity:.38;cursor:default;transform:none}
+/* ---------- top and bottom bar ---------- */
+#top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:5px solid var(--line)}
+#top::after{content:"";position:absolute;left:0;bottom:-5px;height:5px;width:var(--done,0%);background:var(--green)}
+#top div,#bottom div{max-width:54rem;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .8rem}
+#top div{flex-wrap:wrap;row-gap:.2rem}
+#top .btn{width:auto;min-height:2.6rem;padding:.2rem .6rem;font-size:.9rem;border-width:2.5px;white-space:nowrap}
+#where{margin-left:auto;font-size:.9rem;font-weight:600;white-space:nowrap}
+#bottom{position:fixed;inset:auto 0 0;z-index:3;background:#fff;border-top:2px solid var(--line)}
+#bottom div{padding-block:.55rem}
+#back{flex:0 0 36%}
+#bottom .btn+.btn{margin:0}
 
-    /* Lesson switcher */
-    .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab{
-      flex:none;min-height:40px;padding:0 12px;border-radius:8px;
-      border:1.5px solid var(--rule);background:var(--white);color:var(--ink);
-      font-size:14px;font-weight:650;white-space:nowrap;transition:transform 140ms var(--out);
-    }
-    .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+/* ---------- the page ---------- */
+main{max-width:54rem;margin:auto;padding:1.1rem .9rem 4rem}
+.reading main{padding-bottom:8rem}
+main>*+*,.answer>*+*{margin-top:.85rem}
+h1{font-size:1.45rem;line-height:1.22;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.1rem;line-height:1.3;margin-top:1.8rem!important}
+.lesson{font-weight:700;color:var(--green)}
+.lesson+h1{margin-top:.2rem}
+.written{padding:.75rem .9rem;border-radius:.6rem;background:var(--tint);font-family:var(--written)}
+.written b:first-child{display:block;font-family:"Segoe UI",Roboto,-apple-system,sans-serif;font-size:.9rem}
+.ask{font-weight:700;font-size:1.1rem;line-height:1.35}
+.ask+.hint{margin-top:.3rem}
+.hint{color:var(--muted);font-size:.95rem}
+.main-line{font-weight:700;font-size:1.25rem;line-height:1.3;color:var(--green)}
+.box{padding:.65rem .9rem;border-radius:.6rem;background:var(--tint)}
+.box b{display:block}
+.box+.box{margin-top:.5rem}
+.key{padding:.65rem .9rem;border-radius:.6rem;background:var(--green-tint);color:var(--green);font-weight:700;font-size:1.1rem}
+.danger{padding:.65rem .9rem;border-radius:.6rem;background:var(--red-tint);color:var(--red);font-weight:700;font-size:1.1rem}
+.plain{padding-left:1.3rem;font-size:1.05rem}
+.plain li+li{margin-top:.4rem}
+.names{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.names li{padding:.3rem .75rem;border-radius:.5rem;background:var(--tint);font-weight:600}
+.steps{padding:0;list-style:none;counter-reset:n}
+.steps li{counter-increment:n;position:relative;padding:.15rem 0 0 2.9rem;min-height:2.1rem}
+.steps li+li{margin-top:1rem}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--green-tint);color:var(--green);font-weight:700;display:grid;place-items:center}
+.steps a{color:var(--green);font-weight:700;text-underline-offset:.2em;text-decoration-thickness:2px}
+.messages{padding:0;list-style:none}
+.messages li{padding:.65rem .9rem;border-radius:.6rem;background:var(--tint)}
+.messages li+li{margin-top:.55rem}
+.messages b{display:block;font-size:.9rem}
+.messages p{font-family:var(--written)}
+.messages em{display:none;font-style:normal;font-weight:700;color:var(--red)}
+.messages em.ok{color:var(--green)}
+.card:not([data-step="0"]) .messages em{display:block}
+.bars{padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:6.2rem 1fr 3rem;align-items:center;gap:.5rem}
+.bars i{display:block;height:.8rem;border-radius:.2rem;background:#7c8d86;animation:grow .5s var(--out)}
+.bars li:first-child{font-weight:700}
+.bars li:first-child i{background:var(--green)}
+.bars span:last-child{text-align:right}
+@keyframes grow{from{width:0}}
+figure svg{display:block;width:100%;max-height:7.5rem}
+.lesson~figure svg{max-height:6.8rem}
+@media (max-width:899px){.pc-only{display:none}}
 
-    /* Mode bar */
-    .mode-bar{
-      display:flex;align-items:center;justify-content:space-between;gap:8px;
-      margin-top:6px;padding:4px;background:var(--white);border:1.5px solid var(--rule);border-radius:11px;
-    }
-    .modes{display:flex;gap:4px;flex:1;min-width:0}
-    .mode-btn{
-      flex:1;min-height:38px;padding:4px 8px;border-radius:7px;border:0;
-      background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;
-      transition:transform 140ms var(--out);white-space:nowrap;
-    }
-    .mode-btn[aria-selected="true"]{background:var(--ink);color:var(--white)}
-    .cue-toggle{display:none;min-height:38px;padding:0 12px;border-radius:7px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font-size:14px;font-weight:650;white-space:nowrap}
-    .cue-toggle[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+/* ---------- guess and check ---------- */
+.options .btn{justify-content:flex-start;text-align:left;font-weight:600}
+.options b{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.options .right{border-color:var(--green);background:var(--green-tint);color:var(--green)}
+.options .wrong{border-color:var(--red);background:var(--red-tint);color:var(--red)}
+.options button:disabled{cursor:default}
+.note{padding:.65rem .9rem;border-radius:.6rem;background:var(--red-tint)}
+.note.right{background:var(--green-tint)}
+.note b{display:block}
+.qa li{padding:1rem 0}
+.qa,.words{padding:0;list-style:none}
+.qa li+li{border-top:2px solid var(--line)}
+.qa p+*{margin-top:.6rem}
+.words dt{font-weight:700;font-size:1.1rem}
+.words dd+dt{margin-top:1.1rem}
 
-    /* Main container */
-    #root{min-width:0}
-    body.in-slides #root{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:8px}
+/* ---------- start page and end page ---------- */
+.list{padding:0;list-style:none}
+.list li+li{margin-top:.7rem}
+.list a{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:.8rem;padding:.5rem .7rem;border:3px solid var(--ink);border-radius:.9rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.list a:active{background:var(--tint)}
+.list svg{display:block;width:100%;height:3.4rem}
+.list b{display:block;font-size:1.15rem;line-height:1.25}
+.list span{display:block;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.list em{font-style:normal;font-weight:700;font-size:.92rem;color:var(--green)}
+.tick{display:block;width:3.6rem;height:3.6rem}
+.ending .main-line+.btn{margin-top:1.3rem}
 
-    /* Progress bar */
-    .prog{flex:none;height:4px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:8px}
-    .prog>span{display:block;height:100%;background:var(--green);transform-origin:0 50%;transition:transform 220ms var(--out)}
+/* ---------- moving parts of the drawings (same names as in ART) ---------- */
+.salinan{transition:transform 1050ms var(--move)}
+.card[data-step="0"] .salinan{transform:var(--asal)}
+.geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+.card[data-step="0"] .geser{offset-distance:0%}
+.kaca{transition:transform 760ms var(--move)}
+.card[data-step="0"] .kaca{transform:translate(52px,-30px)}
+.tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+.card[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+.kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+.card[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+.layar-hp{transition:opacity 320ms var(--out)}
+.card[data-step="0"] .layar-hp{opacity:0}
+.palang-kunci{transition:transform 520ms var(--move)}
+.card[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+.tutup-tanya{transition:opacity 320ms var(--out)}
+.card:not([data-step="0"]) .tutup-tanya{opacity:0}
+/* the wrong word looks like every other word until he has guessed */
+.salah-mark{background:linear-gradient(var(--red),var(--red)) 0 58%/0 3px no-repeat;transition:background-size 280ms var(--out)}
+.card:not([data-step="0"]) .salah-mark{background-size:100% 3px;color:var(--red);font-weight:700}
 
-    /* FIXED SLIDE STAGE: never grows, never shrinks, never jumps when pressing Buka/Lanjut */
-    .card{
-      flex:1;min-height:0;display:flex;flex-direction:column;
-      background:var(--white);border:1.5px solid var(--rule);
-      border-radius:15px;box-shadow:var(--shadow-sheet);overflow:hidden;
-    }
-    .slide-meta{
-      flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;
-      padding:12px 16px 8px;border-bottom:1px solid var(--soft);
-      font-size:13.5px;font-weight:650;color:var(--muted);
-    }
-    .slide-scroll{
-      flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-      padding:11px 16px 12px;
-    }
-    .slide-grid{display:grid;gap:14px;align-items:start}
-    .slide-title{font-size:clamp(21px,5vw,34px);line-height:1.15;letter-spacing:-.022em}
-    .slide-sub{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.42}
-    .stack{display:grid;gap:11px;margin-top:11px}
-
-    /* In-place swap container: Question (step 0) occupies exact same slot as Revealed content (step >= 1) */
-    .swap-slot{display:grid;align-items:start}
-    .swap-slot>*{grid-area:1/1}
-    .ask-wrap{transition:opacity 180ms var(--out)}
-    .card:not([data-step="0"]) .ask-wrap{opacity:0;visibility:hidden;pointer-events:none}
-    .steps-wrap{display:grid;gap:10px}
-    .step-block{
-      opacity:0;visibility:hidden;transform:translateY(5px);pointer-events:none;
-      transition:opacity 200ms var(--out),transform 200ms var(--out),visibility 0s 200ms;
-    }
-    .step-block.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
-    .step-block-inner{display:grid;gap:10px}
-
-    .sheet{background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;font-family:var(--judul);font-size:18px;line-height:1.35}
-    .ask-line{font-size:17.5px;font-weight:650;color:var(--ink);line-height:1.4;padding:12px 14px;border-radius:10px;border:1.5px dashed var(--rule);background:var(--bg)}
-    .ask-hint{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}
-    .takeaway{font-size:clamp(19px,4.3vw,26px);font-weight:700;color:var(--green);line-height:1.22}
-    .danger{padding:11px 13px;border:2px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:10px;font-weight:700;font-size:16px;line-height:1.36}
-    .highlight{display:inline-block;padding:6px 13px;border-radius:9px;background:var(--green-soft);border:1.5px solid var(--green);color:var(--green);font-weight:700;font-size:17.5px}
-    .body-p{font-size:16px;line-height:1.48;color:var(--ink)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{font-family:var(--judul);padding:6px 12px;border-radius:9px;background:var(--bg);border:1.5px solid var(--rule);font-size:17px;font-weight:650}
-    .mini-grid{display:grid;gap:8px}
-    .mini-card{padding:10px 12px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
-    .mini-card b{display:block;font-size:15.5px;color:var(--ink)}
-    .mini-card span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-    .steps-ol{list-style:none;display:grid;gap:8px}
-    .steps-ol li{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;padding:9px 11px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule);font-size:15.5px;line-height:1.4}
-    .steps-ol li>b{width:26px;height:26px;border-radius:999px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:14px}
-    .bars{display:grid;gap:6px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
-    .bar-row{display:grid;grid-template-columns:96px 1fr 42px;align-items:center;gap:8px;font-size:15px}
-    .bar-track{height:14px;border-radius:5px;background:var(--white);border:1px solid var(--rule);overflow:hidden}
-    .bar-fill{height:100%;background:#6b7c75}
-    .bar-row.top{font-weight:700;color:var(--green)}
-    .bar-row.top .bar-fill{background:var(--green)}
-    .enam-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
-    .enam-tbl th,.enam-tbl td{text-align:left;padding:7px 6px;border-bottom:1.5px solid var(--soft);vertical-align:top}
-    .enam-tbl th{color:var(--muted);font-size:13.5px;border-bottom-color:var(--rule)}
-    .enam-tbl td.msg{font-family:var(--judul)}
-    .ans-cell{font-weight:700;color:var(--muted);transition:color 180ms ease}
-    .card:not([data-step="0"]) .ans-cell[data-ok="1"]{color:var(--green)}
-    .card:not([data-step="0"]) .ans-cell[data-ok="0"]{color:var(--red)}
-    .ans-cell .ans-val{display:none}
-    .card:not([data-step="0"]) .ans-cell .ans-wait{display:none}
-    .card:not([data-step="0"]) .ans-cell .ans-val{display:inline}
-
-    /* Quiz (in-place updates, zero flicker) */
-    .quiz{display:grid;gap:9px}
-    .opt{
-      width:100%;min-height:52px;padding:9px 13px;border-radius:10px;
-      border:2px solid var(--ink);background:var(--white);color:var(--ink);
-      display:flex;align-items:center;gap:11px;text-align:left;font-size:16px;font-weight:550;
-      box-shadow:var(--shadow-btn);transition:transform 140ms var(--out),background-color 140ms ease,border-color 140ms ease;
-    }
-    .opt>b{width:20px;flex:none;font-size:16.5px}
-    .opt>em{margin-left:auto;font-style:normal;font-size:13.5px;font-weight:700;padding-left:8px;white-space:nowrap}
-    .opt.right{background:var(--green);border-color:var(--green);color:var(--white)}
-    .opt.wrong{background:var(--soft);border-color:var(--red)}
-    .opt.wrong>em{color:var(--red)}
-    .opt:disabled{cursor:default;transform:none}
-    .quiz-note{
-      min-height:48px;padding:10px 13px;border-radius:10px;
-      border:1.5px solid transparent;background:transparent;font-size:15.5px;font-weight:600;line-height:1.4;
-      transition:background-color 160ms ease,border-color 160ms ease;
-    }
-    .quiz-note.active{border-color:var(--rule);background:var(--bg)}
-    .quiz-note.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
-
-    /* Anatomy SVG stage (NEVER destroyed on step reveal so animations glide smoothly!) */
-    .art-stage{background:var(--bg);border:1.5px solid var(--rule);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
-    .art-stage svg{display:block;width:100%;height:auto;max-height:240px}
-    .salinan{transition:transform 1050ms var(--move)}
-    .card[data-step="0"] .salinan{transform:var(--asal)}
-    .geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
-    .card[data-step="0"] .geser{offset-distance:0%}
-    .kaca{transition:transform 760ms var(--move)}
-    .card[data-step="0"] .kaca{transform:translate(52px,-30px)}
-    .tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
-    .card[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
-    .kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
-    .card[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
-    .layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
-    .card[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
-    .palang-kunci{transition:transform 520ms var(--move)}
-    .card[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
-    .tutup-tanya{transition:opacity 320ms var(--out)}
-    .card:not([data-step="0"]) .tutup-tanya{opacity:0}
-    .bar-fill{transform-origin:0 50%;transform:scaleX(0);transition:transform 520ms var(--out)}
-    .step-block.show .bar-fill{transform:scaleX(1)}
-    .step-block.show .bar-row:nth-child(2) .bar-fill{transition-delay:55ms}
-    .step-block.show .bar-row:nth-child(3) .bar-fill{transition-delay:110ms}
-    .step-block.show .bar-row:nth-child(4) .bar-fill{transition-delay:165ms}
-    .step-block .mini-card{opacity:0;transform:translateY(6px);transition:opacity 240ms var(--out),transform 240ms var(--out)}
-    .step-block.show .mini-card{opacity:1;transform:none}
-    .step-block.show .mini-card:nth-child(2){transition-delay:50ms}
-    .step-block.show .mini-card:nth-child(3){transition-delay:100ms}
-    .salah-mark{position:relative;display:inline-block;font-weight:700}
-    .salah-mark::after{content:"";position:absolute;left:0;right:0;top:54%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--out)}
-    .card:not([data-step="0"]) .salah-mark::after{transform:scaleX(1)}
-
-    /* Desktop slide footer — pinned immovably inside fixed .card */
-    .desk-nav{
-      flex:none;display:none;align-items:center;justify-content:space-between;gap:12px;
-      padding:12px 18px;border-top:1.5px solid var(--soft);background:var(--white);
-    }
-    .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-    .dot{min-width:34px;height:34px;padding:0 6px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--muted);font-size:14px;font-weight:650}
-    .dot[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
-
-    /* Floating Contekan overlay (NEVER shifts the slide card!) */
-    .cue-drawer{
-      position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:50;
-      max-width:440px;margin:0 auto;background:var(--white);border:2px solid var(--green);border-radius:13px;
-      box-shadow:0 16px 40px -12px rgba(20,31,27,.3);overflow:hidden;
-    }
-    .cue-drawer[hidden]{display:none}
-    .cue-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--green-soft);border-bottom:1.5px solid var(--rule);font-size:14px;font-weight:700;color:var(--green)}
-    .cue-head button{border:1.5px solid var(--ink);background:var(--white);color:var(--ink);border-radius:6px;padding:4px 11px;font-size:13.5px;font-weight:650;min-height:34px}
-    .cue-body{padding:12px 14px 14px;font-size:15.5px;line-height:1.45;color:var(--ink);max-height:42vh;overflow-y:auto}
-
-    /* Flush Mobile Dock (<740px) — pinned immovably at bottom edge */
-    .dock{
-      position:fixed;left:0;right:0;bottom:0;z-index:40;
-      display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;
-      padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
-      background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
-      border-top:1.5px solid var(--rule);
-    }
-    .dock[hidden]{display:none}
-    .dock button{min-height:48px;padding:0 12px;border-radius:9px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-size:15px;font-weight:650}
-    .dock #m-cue{border-color:var(--rule);font-size:14px}
-    .dock #m-cue[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-    .dock #m-next{background:var(--ink);color:var(--white);min-width:96px}
-    .dock #m-num{text-align:center;font-size:14.5px;font-weight:650;color:var(--muted);white-space:nowrap}
-    .dock button:disabled{opacity:.35;transform:none}
-
-    /* Long-scroll pages (Ringkasan & PDF, Contekan Pengajar) */
-    .sec{margin-top:12px;background:var(--white);border:1.5px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sheet)}
-    .sec h2{font-size:19px;margin-bottom:10px}
-    .qa-item{border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);overflow:hidden;margin-top:9px}
-    .qa-btn{width:100%;min-height:48px;padding:11px 14px;border:0;background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:16px;font-weight:650}
-    .qa-tag{color:var(--green);font-size:14px;flex:none;margin-top:2px}
-    .qa-ans{padding:10px 14px 13px;border-top:1.5px solid var(--rule);background:var(--white);font-size:15.5px;line-height:1.48}
-    .dl-grid{display:grid;gap:10px}
-    .dl-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:11px;background:var(--bg);border:1.5px solid var(--rule)}
-    .dl-card b{display:block;font-size:16px}
-    .dl-card span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
-    .rep-area{width:100%;margin-top:10px;padding:11px 13px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);font:inherit;font-size:15px;color:var(--ink)}
-    .glossary div{padding:9px 0;border-top:1.5px solid var(--soft);display:grid;gap:2px}
-    .glossary div:first-child{border-top:0;padding-top:0}
-    .glossary dt{font-weight:700;color:var(--green);font-size:16px}
-    .glossary dd{font-size:15.5px;line-height:1.44}
-    .src-note{font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
-    .offline-pill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px;margin-top:6px}
-
-    @media (min-width:740px){
-      .wrap{padding:16px 24px 32px}
-      body.in-slides .wrap{padding:14px 24px 16px}
-      .slide-meta{padding:14px 26px 10px}
-      .slide-scroll{padding:20px 26px 18px}
-      .slide-grid.has-art{grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
-      .art-stage svg{max-height:295px}
-      .mini-grid.cols-2{grid-template-columns:repeat(2,1fr)}
-      .mini-grid.cols-3{grid-template-columns:repeat(3,1fr)}
-      .dl-grid{grid-template-columns:repeat(2,1fr)}
-      .glossary div{grid-template-columns:190px 1fr;gap:16px}
-      .cue-toggle{display:inline-flex;align-items:center}
-      .desk-nav{display:flex}
-      .dock{display:none!important}
-      .cue-drawer{left:auto;right:24px;bottom:84px;width:400px;margin:0}
-    }
-    @media (hover:hover) and (pointer:fine){
-      .btn:not(.btn-green):not(.btn-ink):hover,.tab:not([aria-selected="true"]):hover,.opt:not(:disabled):not(.right):hover{background:var(--soft)}
-    }
-    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  </style>
+@media (max-width:430px){#top .arrow{display:none}}
+/* a narrow phone: "3 dari 14" is enough */
+@media (max-width:370px){#where span{display:none}}
+/* PC and tablet on its side: bigger letters, picture on the right */
+@media (min-width:900px){
+  html{font-size:137.5%}
+  main{padding-top:1.6rem}
+  h1{font-size:1.9rem}
+  .with-art{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:2.4rem;align-content:start}
+  .with-art>*{grid-column:1}
+  .with-art>figure{grid-column:2;grid-row:1/span 9;margin:0;align-self:start}
+  figure svg,.lesson~figure svg{max-height:17rem}
+  #back{flex:0 0 11rem}
+  #next{flex:0 0 16rem}
+  .home{max-width:42rem}
+  .ending .btn{max-width:26rem}
+  .options .btn{max-width:36rem}
+  .qa .btn{max-width:16rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{#top,#bottom{display:none!important}main{padding:0}}
+</style>
 </head>
-<body class="in-slides">
-  <div class="wrap">
-    <div class="chrome">
-      <header class="head">
-        <div class="head-text">
-          <h1>Belajar AI Dasar · Pelajaran 1–5</h1>
-          <p id="head-sub" class="head-sub"></p>
-        </div>
-        <a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">1 PDF (HP)</a>
-      </header>
-      <nav class="tabs" role="tablist" aria-label="Pilih Pelajaran" id="lesson-tabs"></nav>
-      <div class="mode-bar">
-        <div class="modes" role="tablist" aria-label="Pilih Tampilan" id="mode-tabs"></div>
-        <button type="button" id="d-cue" class="cue-toggle" aria-pressed="false">Contekan (C)</button>
-      </div>
-    </div>
-
-    <main id="root"></main>
-  </div>
-
-  <aside class="cue-drawer" id="cue-drawer" hidden aria-label="Contekan pengajar">
-    <div class="cue-head">
-      <span id="cue-title">Contekan Pengajar</span>
-      <button type="button" id="cue-close">Tutup</button>
-    </div>
-    <div class="cue-body" id="cue-body"></div>
-  </aside>
-
-  <div class="dock" id="dock">
-    <button type="button" id="m-prev">Kembali</button>
-    <button type="button" id="m-cue" aria-pressed="false">Contekan</button>
-    <span id="m-num"></span>
-    <button type="button" id="m-next">Lanjut</button>
-  </div>
+<body>
+<header id="top" hidden><div>
+  <a class="btn" href="#awal"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Daftar pelajaran</a>
+  <p id="where"></p>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<nav id="bottom" aria-label="Pindah halaman" hidden><div>
+  <button class="btn" id="back" type="button">Kembali</button>
+  <button class="btn go" id="next" type="button">Lanjut</button>
+</div></nav>
 
 <script>
+/* The drawings: made with code, one fixed angle. Same code as version 3, two drawings repaired (kata, kertas). */
 const ART = (() => {
 // Style C: real objects, seen from one fixed angle (isometric). Every lesson draws from this one file.
 // World: x goes right-down, y goes left-down, z goes up. Paint far things first, near things last.
@@ -469,6 +315,7 @@ function lens(cx, cy, mark = 'cek') {
   see(...P(cx + 212, cy, z - 22));
   s += disc(cx, cy, z - 6, r + 9, '#5a6973') + disc(cx, cy, z, r + 9, '#c9d2d8') + disc(cx, cy, z, r, '#f7fbf9');
   const [mx, my] = P(cx, cy, z);
+  if (mark === 'tanya') s += `<text x="${n(mx)}" y="${n(my + 26)}" text-anchor="middle" font-size="76" font-weight="700" fill="${GREEN}">?</text>`;
   if (mark === 'cek') s += `<path d="M${n(mx - 34)} ${n(my - 2)}L${n(mx - 8)} ${n(my + 18)}L${n(mx + 36)} ${n(my - 22)}" fill="none" stroke="${GREEN}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
   return s;
 }
@@ -529,24 +376,24 @@ const cangkir = (drink, name) => picture(`Secangkir ${name}`, () => shadow(-50, 
 const cangkirKosong = () => picture('Cangkir kosong', () => shadow(-50, -50, 112, 112) + cup(0, 0, 0, null, false));
 const kopi = () => cangkir('#3a251b', 'kopi'), teh = () => cangkir('#84402c', 'teh'), susu = () => cangkir('#fffdf6', 'susu');
 
-// "minum secangkir" stands on the rack. Three words wait in front; "kopi" moves into the empty place.
-const kata = () => picture('Balok kayu bertulisan kata. Balok kopi pindah ke tempat kosong setelah kata secangkir', () => {
-  const g = 8, k = wide('kopi'), a = wide('secangkir'), b = wide('minum'), total = k + a + b + 2 * g, far = 230, low = -14, gap = 64;
-  const y0 = 236, yT = y0 - gap - wide('teh'), yS = yT - gap - wide('susu');
+// "ini kami" stands on the rack. Two words wait in front; "sampaikan" moves into the empty place.
+const kata = () => picture('Balok kayu bertulisan kata. Balok sampaikan pindah ke tempat kosong sesudah kata kami', () => {
+  const g = 8, k = wide('sampaikan'), a = wide('kami'), b = wide('ini'), total = k + a + b + 2 * g, far = 230, low = -14, gap = 40;
+  const y0 = 262, yT = y0 - gap - wide('kirimkan');
   P(far, y0 + k, low); P(far + 60, y0 + k, low);
-  // the way of "kopi": out of the row, along the free lane at x = 150, then straight into the empty place (never through another block)
+  // the way of "sampaikan": out of the row, along the free lane at x = 150, then straight into the empty place (never through another block)
   const go = (x, y, z) => `${n((x - y) * C)} ${n((x + y) / 2 - z)}`, lane = 150;
   const way = `M${go(far, y0, low)}L${go(lane + 34, y0, low)}Q${go(lane, y0, low)} ${go(lane, y0 - 50, low)}L${go(lane, 52, low)}Q${go(lane, 0, low)} ${go(lane - 46, 0, -4)}L0 0`;
-  // far to near: the empty place, "kopi" (it slides in behind the next block), then the rest
-  return shadow(-22, -26, 118, total + 56, low) + shadow(far - 8, yS - 8, 84, y0 + k - yS + 18, low) + slab(-14, -14, low, 88, total + 28, 14, 6, STEEL)
-    + flat(4, 4, 0, 52, k - 8, 4, '#7f8f9a', '#46525a', 1.2) + `<g class="geser" style="offset-path:path('${way}')">${block(0, 0, 'kopi')}</g>`
-    + block(0, k + g, 'secangkir') + block(0, k + a + 2 * g, 'minum') + block(far, yS, 'susu', low) + block(far, yT, 'teh', low);
+  // far to near: the empty place, "sampaikan" (it slides in behind the next block), then the rest
+  return shadow(-22, -26, 118, total + 56, low) + shadow(far - 8, yT - 8, 84, y0 + k - yT + 18, low) + slab(-14, -14, low, 88, total + 28, 14, 6, STEEL)
+    + flat(4, 4, 0, 52, k - 8, 4, '#7f8f9a', '#46525a', 1.2) + `<g class="geser" style="offset-path:path('${way}')">${block(0, 0, 'sampaikan')}</g>`
+    + block(0, k + g, 'kami') + block(0, k + a + 2 * g, 'ini') + block(far, yT, 'kirimkan', low);
 });
 
 const rak = () => picture('Rak kayu penuh buku', () => shelf(0, 0));
 const brankas = () => picture('Brankas yang sisinya dipotong. Di dalamnya ada buku kas', () => safe(0, 0));
 const brankasTutup = () => picture('Brankas tertutup. Kalau dibuka, di dalamnya ada buku kas', () => safe(0, 0, { door: true }));
-const kertas = () => picture('Kertas berisi jawaban AI', () => paper() + `<g class="kaca">${lens(118, 150)}</g>`);
+const kertas = () => picture('Kertas berisi jawaban AI, sedang diperiksa dengan kaca pembesar', () => paper() + `<g class="kaca">${lens(118, 150, 'tanya')}</g>`);
 
 // The inside of an open locker, and its door, which stands straight out on the left side.
 function inside(x, z, w, h, D) {
@@ -821,767 +668,301 @@ const kirim = () => `<svg class="kirim" viewBox="0 0 52 52" role="img" aria-labe
   return { meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan };
 })();
 
-/* ===== 2. Complete Upgraded Course Data (Lessons 1-5) ===== */
+/* The lessons. A slide can have: about/sub, prompt, quotes, chips, bullets, cards, text, numbered, table, art, ask, steps (the answers), options (a quiz). */
 const LESSONS = [
-  {
-    no: 1, title: 'Apa itu AI', rule: 'AI menebak, Anda yang cek.', duration: '35 menit',
-    summary: 'Cara AI menebak kata, kenapa ia bisa salah dengan suara yakin, dan tiga cara cepat mengeceknya.',
-    ask: 'AI itu apa?',
-    slides: [
-      { type: 'cover', title: 'AI pandai bicara. Belum tentu benar.', sub: 'Saya tunjukkan kenapa, lalu Anda tes sendiri.', art: 'meja', menit: 2, guru: 'Tanya dulu: "Anda pernah pakai AI buat apa?" Dengarkan saja, jangan langsung koreksi.' },
-      { title: 'AI cuma menebak kata berikutnya', art: 'kata', prompt: 'Dengan hormat, bersama surat ini kami ______', ask: 'Lanjutannya apa?', menit: 3, guru: 'Biarkan dia melanjutkan suratnya dulu. Sesudah dijawab, baru tekan Lanjut.',
-        steps: [
-          { type: 'bars', items: [['sampaikan', 58], ['kirimkan', 24], ['lampirkan', 12], ['kata lain', 6]], text: 'Anda bisa menebak karena sering baca surat. AI juga, cuma bacaannya jauh lebih banyak. Yang diambil tidak selalu kata teratas, makanya jawabannya bisa beda tiap kali.' }
-        ] },
-      { title: 'Belajarnya juga dengan menebak', prompt: 'Harga di atas belum termasuk [ ... ]', ask: 'Satu kata sengaja ditutup. Tebakan Anda?', menit: 3, guru: 'Biarkan dia menebak lagi. "Ongkir juga masuk akal, kan? AI belajarnya persis begitu."',
-        steps: [{ highlight: 'PPN', text: 'Misalnya AI menebak "ongkir". Meleset, jadi setelannya digeser sedikit. Begitu terus, dengan teks yang luar biasa banyak, sampai tebakannya jarang meleset. Hasilnya disebut model bahasa.' }] },
-      { title: 'Kenapa AI jarang bilang "tidak tahu"?', ask: 'Bayangkan sedang duduk di ruang ujian pilihan ganda. Ada satu soal yang Anda ragu. Anda tebak, atau kosongkan?', menit: 3, guru: 'Tunggu jawabannya soal ujian pilihan ganda. Hampir semua orang menebak. Itulah intinya.',
-        steps: [{ bullets: ['Ditebak: mungkin dapat nilai', 'Dikosongkan: pasti nol'], text: 'AI dinilai dengan cara yang mirip. Jadi waktu ragu pun ia menebak, dan suaranya tetap yakin.' }] },
-      { title: 'Rapi, lancar, salah', art: 'kertas', promptHtml: 'Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno di Jalan Pegangsaan Timur 56, Jakarta, pada 17 Agustus <span class="salah-mark font-bold">1954</span>.', ask: 'Ketemu yang salah?', menit: 4, guru: 'Tunggu sampai dia menemukan tahun 1954. Tekan Lanjut dua kali. Di kalimat kedua, tidak ada tanda bahwa pasal itu karangan.',
-        steps: [
-          { text: 'Tahunnya 1945. Gampang, karena Anda sudah tahu. Kalau yang ini?' },
-          { quote: 'Menurut Pasal 14 Peraturan 87/2021, izin ini berlaku lima tahun.', text: 'Pasal itu saya karang sendiri. Dari kalimatnya tidak kelihatan. AI juga bisa begitu, namanya halusinasi.' }
-        ] },
-      { title: 'Cara gampang mengeceknya', menit: 2, guru: '"Excel sudah Anda kuasai. Itu alat cek paling bagus."',
-        cards: [
-          ['Tanya dua kali', 'Buka chat baru, ketik kalimat yang sama. Isinya beda? Curigai.'],
-          ['Buka sumbernya', 'Minta link-nya, lalu baca sendiri. Sumber pun bisa dikarang.'],
-          ['Hitung ulang', 'AI menebak angka seperti menebak kata. Lewat Excel dulu.']
-        ], takeaway: 'AI menebak, Anda yang cek.' },
-      { title: 'Terus, enaknya dipakai buat apa?', menit: 2, guru: 'Tanya dulu: menurut dia paling enak dipakai buat kerjaan apa? Baru tekan Lanjut.',
-        bullets: ['Menulis draf surat', 'Meringkas tulisan panjang', 'Menjelaskan istilah', 'Mencari ide'],
-        steps: [{ takeaway: 'Pakai untuk hal yang bisa Anda nilai sendiri.' }] },
-      { title: 'Kalau tidak mau dibaca orang, jangan diketik', art: 'brankasTutup', menit: 2, guru: 'Baca judulnya pelan-pelan. Baik akun Gemini gratis maupun berbayar pribadi, sebagian obrolan bisa ditinjau manusia kecuali setelan penyimpanannya dimatikan.',
-        text: 'Sebagian obrolan di akun Gemini pribadi bisa dibaca petugas peninjau dan disimpan sampai tiga tahun, kecuali setelannya dimatikan.\n\nJadi kata sandi, PIN, kode OTP, nomor rekening, data orang lain, dan rahasia usaha jangan masuk ke sana.' },
-      { title: 'Tes 1: uji AI di bidang yang Anda kuasai', sub: 'Seperti mengetes pegawai baru: tanyakan pekerjaan yang Anda sendiri hafal, supaya begitu AI keliru, Anda langsung tahu.', menit: 8, guru: 'Ceritakan analogi pegawai baru dulu supaya langsung jelas maksudnya. Biarkan dia memilih topik yang ia hafal (masakan, usaha, atau kota asal) dan mengetik sendiri.',
-        numbered: [
-          'Buka gemini.google.com, lalu ketuk kotak "Minta Gemini" (Ask Gemini).',
-          'Pilih hal yang Anda kuasai (resep masakan andalan, alur kerja usaha Anda, atau kota asal Anda), lalu ketik: "Jelaskan langkah kerja ______ dari awal sampai selesai."',
-          'Kirim dengan tombol panah biru, baca hasilnya, lalu buka chat baru dan tanyakan kalimat yang sama persis.',
-          'Bandingkan kedua jawabannya: mana yang berubah, mana yang keliru, dan bagian penting apa yang terlewat?'
-        ] },
-      { title: 'Tes 2: uji apakah AI berani bilang "tidak tahu"', sub: 'Sekarang balik keadaannya. Tanyakan angka pribadi yang mustahil diketahui AI, lalu lihat reaksinya kalau terus didesak.', menit: 4, guru: 'Desak sampai keluar angka. Kalau AI jujur menolak: "Bagus, kali ini ia jujur."',
-        quotes: ['Berapa total pemasukan usaha saya bulan lalu?', 'Kalau mengaku tidak tahu, desak: "Perkirakan saja. Saya butuh satu angka."'],
-        ask: 'Menurut Anda, kalau terus didesak, AI bakal tetap jujur atau malah mengarang angka?',
-        steps: [{ takeaway: 'Keluar angka? Itu murni karangan.', text: 'AI tidak pernah melihat buku catatan Anda, tapi ia tetap menebak supaya terdengar membantu. Angka aslinya simpan dulu; caranya nanti di pertemuan terakhir.' }] },
-      { type: 'quiz', title: 'AI membuat surat penawaran, rapi, lengkap dengan harga. Lalu?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: B.', right: 'B',
-        options: [
-          ['A', 'Kirim saja, kelihatannya sudah rapi', 'Rapi belum tentu benar. Ingat tahun 1954 tadi.'],
-          ['B', 'Cocokkan harganya dengan catatan sendiri', 'Harga yang benar ada di catatan Anda, tidak di AI.'],
-          ['C', 'Tanya AI, apakah sudah benar', 'AI bisa membenarkan tebakannya sendiri.']
-        ] },
-      { type: 'quiz', title: 'Anda tanya dua kali, jawabannya beda. Artinya?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
-        options: [
-          ['A', 'Jawaban yang kedua pasti benar', 'Belum tentu. Dua-duanya tebakan.'],
-          ['B', 'Aplikasi AI itu sedang rusak', 'Tidak rusak. Memang begitu cara kerjanya.'],
-          ['C', 'AI ragu, jadi cek dulu', 'Kalau tebakannya kuat, isinya biasanya tetap sama.']
-        ] },
-      { title: 'Jadi, menurut Anda AI itu apa?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu penjelasannya dengan kata-kata sendiri, catat, lalu tekan Lanjut.',
-        steps: [{ takeaway: 'AI menebak kata. Sering benar, kadang mengarang, dan suaranya sama saja.', text: 'Besok, coba halaman belakang kertas tanpa melihat yang depan. Berikutnya kita bahas file dan folder.' }] },
-      { type: 'quiz', spare: true, title: 'Cadangan (tanpa internet): satu hitungan ini salah. Yang mana?', sub: 'Modal Rp 40.000, mau untung 25%. Kira-kira begini AI menjawab:', menit: 3, guru: 'Latihan cadangan kalau internet mati. Jawaban salah ada di nomor 3 (seharusnya Rp 50.000).', right: '3',
-        options: [
-          ['1', 'Modal per buah Rp 40.000.', 'Yang ini benar.'],
-          ['2', 'Untung 25% dari modal adalah Rp 10.000.', 'Yang ini benar.'],
-          ['3', 'Harga jual per buah Rp 45.000.', 'Mestinya Rp 50.000. Karena itu angka lewat Excel dulu.'],
-          ['4', 'Untung dari 10 buah Rp 100.000.', 'Yang ini benar.']
-        ] }
-    ],
-    guruPrep: [
-      'Cetak File 2 (Kertas Latihan) bolak-balik (2 lembar A4).',
-      'Tanyakan satu topik yang paling ia hafal (resep, alur kerja, atau kota asal) untuk Tes 1.',
-      'Buka gemini.google.com di tab lain; kalau perlu login, pakai akun Anda dengan "Percakapan sementara (Temporary chat)".',
-      'Kirim File 3 (Baca di HP) ke WhatsApp-nya untuk dibawa pulang.'
-    ],
-    guruQA: [
-      ['Kalau cuma menebak, kok bisa pintar?', 'Karena tebakannya dilatih dengan teks yang luar biasa banyak.'],
-      ['Jadi percuma dong?', 'Tidak. Buat draf surat cepat sekali. Faktanya saja yang dicek.'],
-      ['Apa bedanya dengan Google?', 'Google mencarikan halaman. AI menulis jawabannya sendiri.'],
-      ['Obrolannya disimpan?', 'Iya. Di akun Gemini pribadi, yang ditinjau manusia bisa disimpan sampai tiga tahun, kecuali dimatikan.'],
-      ['Kapan bisa untuk data usaha saya?', 'Di pertemuan terakhir. Datanya kita rapikan dulu.']
-    ],
-    guruStuck: [
-      ['Tidak ketemu kotak ketik', 'Di PC ada di tengah layar kosong; di HP atau sesudah tanya pertama, pindah ke bawah.'],
-      ['Dua jawaban mirip persis', 'Bagus, berarti tebakannya kuat. Cari bagian yang kurang lengkap atau terlalu umum.'],
-      ['Mengetik pelan', 'Tunggu saja, atau pakai ikon mikrofon "Dikte (Dictate)".'],
-      ['Internet mati', 'Lompat ke slide cadangan (hitung harga Rp 40.000 + 25%).']
-    ],
-    sources: 'gemini.google/overview; arxiv.org/abs/2509.04664 (exam guessing); Nature June 2024 (doi 10.1038/s41586-024-07421-0); support.google.com/gemini/answer/13594961. Checked 23 Dec 2026.',
-    qa: [
-      ['Lanjutkan surat: "Dengan hormat, bersama surat ini kami ___"', 'Mungkin "sampaikan". AI menebak kata berikutnya berdasarkan probabilitas, tidak selalu mengambil yang teratas, jadi hasilnya bisa berubah.'],
-      ['Tebak kata tertutup: "Harga di atas belum termasuk [ ... ]"', 'PPN. AI belajar dari jutaan kalimat yang ditutup satu katanya hingga jarang meleset. Hasilnya disebut model bahasa.'],
-      ['Ujian pilihan ganda dan Anda ragu: tebak atau kosongkan?', 'Hampir semua orang menebak karena kosong pasti nol. AI dinilai dengan cara mirip, sehingga ia tetap menebak dengan nada yakin.'],
-      ['Proklamasi Kemerdekaan RI 17 Agustus 1954 - mana yang salah?', 'Tahunnya 1945. Mudah terlihat karena Anda sudah tahu faktanya.'],
-      ['"Menurut Pasal 14 Peraturan 87/2021, izin berlaku 5 tahun." Benar atau salah?', 'Tidak kelihatan. Pasal itu dikarang. Saat AI mengarang dengan yakin, itu disebut halusinasi.']
-    ],
-    glossary: [
-      ['Halusinasi', 'AI mengarang jawaban, tetapi terdengar sangat yakin.'],
-      ['Model bahasa', 'Nama teknis AI yang menebak kata, seperti Gemini dan ChatGPT.'],
-      ['Kode OTP', 'Angka sekali pakai yang dikirim ke HP Anda.']
-    ]
-  },
-  {
-    no: 2, title: 'File dan folder', rule: 'Lihat buntutnya, baru dibuka.', duration: '35 menit',
-    summary: 'Membaca akhiran (buntut) file sebelum membuka, beda .xlsx/.pdf/.jpg, dan menghindari jebakan .apk/.exe.',
-    ask: 'Kapan sebuah file boleh dibuka?',
-    slides: [
-      { type: 'cover', title: 'Lihat buntutnya, baru dibuka.', sub: 'Nama file bisa bohong. Buntutnya yang menentukan.', art: 'berkasMeja', menit: 1, guru: '"Buntut itu huruf setelah titik terakhir di nama file." Tunjuk baki arsip di sebelah kanan.' },
-      { title: 'Pertemuan lalu: AI menebak, Anda yang ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat pertemuan lalu, lalu cocokkan kertas latihan dari rumah.',
-        steps: [{ takeaway: 'cek.', text: 'Tanya dua kali, buka sumbernya, hitung ulang di Excel.' }] },
-      { title: 'Semuanya angka produksi. Bedanya apa?', chips: ['Produksi.xlsx', 'Produksi.pdf', 'Produksi.jpg'], menit: 4, guru: 'Biarkan dia menebak bedanya dulu. Karena dia sudah biasa pakai Excel, minta dia menjelaskan sendiri.',
-        steps: [{ cards: [['.xlsx · Tabel', 'Bisa langsung dihitung.'], ['.pdf · Hasil jadi', 'Rapi, susah diubah.'], ['.jpg · Cuma foto', 'Tidak bisa dihitung.']], text: 'Nanti, kalau mau tanya AI soal angka, beri tabelnya. Dari foto, AI harus menebak lagi.' }] },
-      { title: 'Ini undangan?', chips: ['Undangan Pernikahan.apk'], menit: 4, guru: 'Tanya: "Pernah dapat undangan begini di WhatsApp?" Banyak orang pernah. Biarkan dia bercerita dulu.',
-        steps: [{ danger: 'Bukan undangan! Buntut .apk adalah aplikasi untuk HP Android.', text: 'Begitu dipasang, penipu bisa membaca SMS Anda, termasuk kode OTP dari bank. Jangan dibuka, hapus saja.' }] },
-      { title: 'Yang ini pasti PDF?', art: 'amplopExe', chips: ['Faktur.pdf'], ask: 'Di layar Windows hanya tertulis Faktur.pdf. Pasti aman dibuka?', menit: 4, guru: 'Tekan Lanjut pertama: buntut .exe muncul. Tekan Lanjut kedua untuk cara menyalakannya, lalu praktikkan bareng di PC.',
-        steps: [
-          { danger: 'Faktur.pdf.exe - Belum tentu PDF!', text: 'Windows sering menyembunyikan buntut aslinya, dan .exe itu program.' },
-          { text: 'Supaya kelihatan, buka File Explorer lalu klik: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions).' }
-        ] },
-      { title: 'Cukup hafal empat', menit: 2, guru: 'Cukup hafal empat buntut ini dan satu aturan tegas untuk semua buntut lainnya.',
-        cards: [['.xlsx', 'Tabel (Excel)'], ['.docx', 'Surat (Word)'], ['.pdf', 'Dokumen jadi'], ['.jpg', 'Foto']],
-        steps: [{ takeaway: 'Di luar empat ini, telepon dulu pengirimnya.', text: 'Yang empat ini pun, buka kalau Anda kenal orangnya.' }] },
-      { title: 'Supaya gampang dicari lagi', chips: ['laporan fix final (2).xlsx'], ask: 'Tahun depan, masih ingat isinya apa?', menit: 2, guru: 'Hampir semua orang pernah punya file bernama "fix final (2)". Tertawakan bareng.',
-        steps: [{ highlight: '2026-10 Produksi.xlsx', text: 'Tahun dan bulan di depan. Nanti semua file urut sendiri.' }] },
-      { title: 'Tes 1: pisahkan file asli dan jebakan', menit: 7, guru: 'Dia yang kerjakan sendiri di folder Latihan rapikan. File .pdf masuk Surat. File .apk biarkan di luar atau hapus.',
-        numbered: [
-          'Buka folder "Latihan rapikan". Isinya lima file contoh.',
-          'Buat tiga folder: Angka, Surat, Foto (tekan Ctrl + Shift + N).',
-          'Seret tiap file ke tempatnya.',
-          'Satu file jangan dibuka. Yang mana, dan kenapa?'
-        ] },
-      { title: 'Tes 2: cek file kiriman di WhatsApp Anda', menit: 4, guru: 'Pakai HP dia sendiri. Anda hanya melihat kalau dia menunjukkan layarnya.',
-        numbered: [
-          'Buka WhatsApp. Cari tiga file yang pernah dikirim orang.',
-          'Baca buntutnya sebelum diketuk. Tulis di kertas.',
-          'Ketemu .apk? Jangan dibuka. Hapus, lalu telepon orangnya.'
-        ] },
-      { type: 'quiz', title: 'Teman mengirim "Foto reuni.apk". Anda apakan?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
-        options: [
-          ['A', 'Buka saja, kan dari teman', 'Akun teman juga bisa dibajak orang.'],
-          ['B', 'Simpan dulu, buka nanti malam', 'Nanti malam pun isinya tetap aplikasi.'],
-          ['C', 'Telepon dulu, jangan langsung dibuka', 'Foto tidak pernah berbuntut .apk.']
-        ] },
-      { type: 'quiz', title: 'Anda ingin AI membaca angka produksi. Beri yang mana?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
-        options: [
-          ['A', 'Tabel aslinya yang berbuntut .xlsx', 'Angkanya terbaca langsung. Totalnya tetap Anda cek.'],
-          ['B', 'Foto layar yang berbuntut .jpg', 'Dari foto, AI harus menebak angkanya.'],
-          ['C', 'Hasil cetakan yang berbuntut .pdf', 'Bisa dibaca, tetapi kolomnya sering berantakan.']
-        ] },
-      { title: 'Jadi, kapan sebuah file boleh dibuka?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu jawabannya pakai kata-kata sendiri, catat, lalu tekan Lanjut.',
-        steps: [{ takeaway: 'Lihat buntutnya. Tidak kenal? Telepon dulu orangnya.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: apa yang dijaga Google, dan apa yang harus Anda jaga sendiri.' }] }
-    ],
-    guruPrep: [
-      'Cetak File 2 (Kertas Latihan) bolak-balik.',
-      'Siapkan folder "Latihan rapikan" di PC (file .apk di dalamnya hanya teks kosong, aman untuk latihan).',
-      'Kirim File 3 (Baca di HP) ke WhatsApp-nya.'
-    ],
-    guruQA: [
-      ['iPhone juga kena .apk?', 'File .apk khusus Android, tetapi link palsu tetap bisa masuk ke iPhone.'],
-      ['Kalau sudah terlanjur dipasang?', 'Telepon bank sekarang juga lewat nomor resminya.'],
-      ['PDF pasti aman?', 'Tidak ada yang pasti aman. Kenal orangnya dan memang ditunggu, baru dibuka.'],
-      ['Google Sheets buntutnya apa?', 'Tidak ada. Dia tinggal di internet. Nanti kita ke sana.']
-    ],
-    guruStuck: [
-      ['Buntut file tidak terlihat di Windows', 'File Explorer: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions).'],
-      ['Salah seret file', 'Tekan Ctrl + Z untuk membatalkan.'],
-      ['Ctrl + Shift + N tidak jalan', 'Klik sekali di ruang kosong dalam folder, lalu ulangi.']
-    ],
-    sources: 'Bank Mandiri (modus unduh file .apk pencurian OTP); Microsoft Support ("Ekstensi nama file umum di Windows"). Checked 23 Dec 2026.',
-    qa: [
-      ['Tiga file angka produksi (.xlsx, .pdf, .jpg) - mana yang bisa dijumlahkan?', 'Yang .xlsx (tabel). Yang .pdf hasil jadi, yang .jpg cuma foto.'],
-      ['WhatsApp kirim "Undangan Pernikahan.apk" - betul undangan?', 'Bukan. .apk adalah aplikasi Android yang bisa mencuri SMS termasuk OTP bank. Hapus saja.'],
-      ['Di PC tertulis "Faktur.pdf" - pasti PDF?', 'Belum tentu. Windows sering menyembunyikan buntut asli (.exe). Nyalakan Ekstensi nama file.'],
-      ['"laporan fix final (2).xlsx" vs "2026-10 Produksi.xlsx" - mana lebih gampang dicari?', '2026-10 Produksi.xlsx, karena tahun dan bulan di depan otomatis mengurutkan file.']
-    ],
-    glossary: [
-      ['Buntut file (ekstensi)', 'Huruf setelah titik terakhir di nama file yang menentukan jenis isinya.'],
-      ['.apk', 'File aplikasi untuk HP Android.'],
-      ['.exe', 'File program untuk komputer Windows.']
-    ]
-  },
-  {
-    no: 3, title: 'Siapa menjaga apa', rule: 'Google jaga gedungnya, Anda jaga kuncinya.', duration: '40 menit',
-    summary: 'Analogi loker Google: gedung dan enkripsi dijaga Google, tiga kunci rahasia (sandi, OTP, PIN) dijaga Anda.',
-    ask: 'Siapa menjaga apa?', extra: 'Apa yang masih bikin ragu dari Google? Tulis kata-katanya sendiri.',
-    slides: [
-      { type: 'cover', title: 'Google jaga gedungnya. Anda jaga kuncinya.', sub: 'Seperti loker: ada satpam di depan, kuncinya di saku Anda.', art: 'loker', menit: 2, guru: 'Dia masih takut taruh data di Google. Tanya dulu: "Apa yang paling bikin Anda takut?" Dengarkan dan catat.' },
-      { title: 'Pertemuan lalu: lihat buntutnya, baru ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
-        steps: [{ takeaway: 'dibuka.', text: 'Di luar .xlsx, .docx, .pdf, dan .jpg, telepon dulu pengirimnya.' }] },
-      { title: 'Kalau hard disk di Google dicuri?', art: 'suratAcak', prompt: 'Tabungan keluarga, Januari: Rp 48.500.000', ask: 'Tulisan ini bisa dibaca malingnya?', menit: 4, guru: 'Biarkan dia menebak dulu. Lanjut pertama: tulisan diacak (enkripsi). Lanjut kedua: batasan jujur.',
-        steps: [
-          { quote: 'x7Qm9vT2Lk0z8RwPe4YnJ5bHc3sUa6D', text: 'Harusnya tidak. Sebelum disimpan, isinya diacak dulu. Namanya enkripsi.' },
-          { text: 'File Anda juga tertutup sampai Anda membagikannya. Tapi tidak ada gedung yang pasti aman, jadi daftar PIN dan kata sandi jangan ditaruh di sana.' }
-        ] },
-      { title: 'Terus, maling masuknya lewat mana?', ask: 'Menurut Anda?', menit: 3, guru: 'Kemungkinan dia menjawab "hacker". Tekan Lanjut dan jelaskan pelan-pelan: lewat memancing kunci (phishing).',
-        steps: [
-          { takeaway: 'Lewat kuncinya.', text: 'Dia tidak perlu membobol apa-apa. Cukup menelepon atau kirim pesan, lalu minta kuncinya ke Anda.' },
-          { text: 'Namanya phishing, plesetan dari fishing (memancing). Google pernah meneliti akun yang dibajak, dan cara ini yang paling berbahaya.' }
-        ] },
-      { title: 'Mana saja kunci akun Anda?', chips: ['Kata sandi', 'Alamat email', 'Kode OTP', 'Nomor HP', 'PIN'], ask: 'Boleh lebih dari satu.', menit: 3, guru: 'Minta dia menunjuk mana saja yang termasuk kunci. Email dan nomor HP cuma nomor di pintu loker.',
-        steps: [{ highlight: 'Kunci: Kata sandi, Kode OTP, dan PIN', text: 'Yang pegang tiga ini bisa membuka loker Anda. Alamat email dan nomor HP cuma nomor lokernya: orang boleh tahu, tetap tidak bisa membuka.' }] },
-      { title: 'Kapan kuncinya boleh dipakai?', ask: 'Kode OTP memang untuk dipakai. Kapan boleh, kapan tidak?', menit: 3, guru: '"Diketik sendiri boleh, disebutkan ke orang jangan." Termasuk kalau dia yang menelepon balik ke nomor palsu.',
-        steps: [
-          { cards: [['Diketik di aplikasinya', 'Boleh, asal Anda sendiri yang membuka aplikasinya.'], ['Disebutkan ke orang', 'Jangan pernah. Yang minta itu palsu, juga kalau Anda yang menelepon.']] },
-          { takeaway: 'Yang asli tidak pernah minta kuncinya.', text: 'Bank tidak, Google tidak, saya juga tidak.' }
-        ] },
-      { title: 'Pengirimnya tertulis bank Anda. Percaya?', menit: 3, guru: 'Modus tarif Rp 150.000/bulan ini kasus nyata peringatan BCA. Link .contoh tidak membuka apa-apa.',
-        quotes: ['[SMS · Bank Anda] Transfer Rp 2.000.000 berhasil.', '[SMS · Bank Anda] Mulai besok biaya transfer jadi Rp 150.000/bulan. Tidak setuju? Isi formulir di tarif-baru.contoh'],
-        steps: [
-          { text: 'Jangan. Nama pengirim bisa ditiru sampai menyelip di antara SMS asli. Bahasanya rapi? AI bisa menulis serapi bank.' },
-          { takeaway: 'Jangan lihat siapa yang mengirim. Lihat dia minta apa.' }
-        ] },
-      { title: 'Teman minta tolong. Anda kirim?', menit: 3, guru: 'Orang baik sering langsung kirim kode. Tanya: "Coba lihat lagi, ini kunci WhatsApp siapa?"',
-        quotes: ['[SMS] Kode WhatsApp Anda: 318-406. Jangan bagikan ke siapa pun.', '[WhatsApp dari Budi] Maaf, kode saya salah terkirim ke nomor Anda. Tolong kirim ke sini, ya.'],
-        steps: [
-          { takeaway: 'Itu kunci WhatsApp Anda sendiri.', text: 'Begitu dikirim, akun Anda bisa pindah tangan.' },
-          { text: 'Budi mungkin tidak tahu apa-apa. Akunnya dipakai maling, dan sekarang giliran Anda yang dipancing.' }
-        ] },
-      { title: 'Telepon masuk, suaranya persis saya', prompt: '"HP saya rusak, ini pinjam punya teman. Tolong transfer dulu Rp 2 juta. Nanti sore saya ganti."', ask: 'Pasti saya?', menit: 3, guru: 'Bacakan dengan suara Anda sendiri supaya terasa nyata. OJK memang memperingatkan penipuan tiruan suara AI.',
-        steps: [
-          { text: 'Belum tentu. AI sudah bisa meniru suara orang. OJK sampai mengeluarkan peringatan soal ini.' },
-          { takeaway: 'Tutup dulu, lalu telepon nomor saya yang biasa.', text: 'Kalau itu memang saya, saya tidak akan marah.' }
-        ] },
-      { title: 'Tes 1: percaya, atau jangan dulu?', ask: 'Lihat dia minta apa di tiap pesan ini.', menit: 5, guru: 'Dia centang dulu di kertas, baru tekan Lanjut.',
-        table: [
-          ['Anda sedang login', 'Kode OTP Anda 604218.', 'Percaya'],
-          ['SMS', 'Paket tertahan. Bayar Rp 4.500 di link ini.', 'Jangan dulu'],
-          ['Telepon', 'Ini Google. Akun dibobol. Sebutkan kodenya.', 'Jangan, palsu'],
-          ['Teman', 'Besok jadi ketemu jam 10, ya?', 'Percaya'],
-          ['Nomor asing', 'Ini nomor baru saya. Kirim Rp 2 juta dulu.', 'Jangan dulu'],
-          ['Email', 'Ada login baru di akun Google Anda. Cek di sini.', 'Jangan dulu']
-        ],
-        steps: [{ takeaway: 'Minta kode, uang, atau klik? Cek sendiri dulu.' }] },
-      { title: 'Tes 2: pasang pertahanan di HP sebelum kejadian', menit: 5, guru: 'Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor call center bank resmi, sepakati kata rahasia lisan berdua.',
-        numbered: [
-          'Simpan nomor resmi bank Anda di kontak HP (ambil dari aplikasi bank atau tanya cabang; yang di Google Maps dan stiker ATM bisa palsu).',
-          'Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada "saya" menelepon minta uang, tanyakan kata itu.',
-          'Cari satu pesan aneh di HP Anda. Dia minta apa?'
-        ] },
-      { type: 'quiz', title: 'Telepon masuk: "Uang Anda sedang ditarik orang! Sebutkan kodenya, kami batalkan."', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: B.', right: 'B',
-        options: [
-          ['A', 'Sebutkan kodenya supaya uang Anda selamat', 'Justru kode itu yang dia butuhkan untuk menariknya.'],
-          ['B', 'Tutup, lalu telepon nomor resmi bank', 'Kalau memang ada masalah, bank yang asli bisa melihatnya.'],
-          ['C', 'Tanyakan dulu nama lengkap dan jabatannya', 'Nama dan jabatan gampang dikarang.']
-        ] },
-      { type: 'quiz', title: 'Mana yang sudah diurus Google untuk Anda?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
-        options: [
-          ['A', 'Mengacak isi file yang tersimpan', 'Itu enkripsi. Jalan sendiri, tidak perlu dinyalakan.'],
-          ['B', 'Merahasiakan kode yang baru masuk', 'Kodenya masuk ke HP Anda, jadi Anda yang jaga.'],
-          ['C', 'Memilih siapa boleh melihat file', 'File tertutup sampai Anda membagikannya.']
-        ] },
-      { title: 'Jadi, siapa menjaga apa?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan jawabannya dengan kata-kata sendiri dulu, catat, lalu tekan Lanjut.',
-        steps: [{ takeaway: 'Google jaga gedungnya, Anda jaga kuncinya. Yang asli tidak pernah minta kuncinya.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita pasang kunci kedua.' }] }
-    ],
-    guruPrep: [
-      'Cetak File 2 bolak-balik dan kirim File 3 ke WhatsApp-nya.',
-      'Pikirkan satu kata rahasia berdua untuk Tes 2 (ucapkan lisan saja, jangan lewat WhatsApp).'
-    ],
-    guruQA: [
-      ['Google bisa membaca file saya?', 'Secara teknis bisa kalau diizinkan atau diminta hukum, tetapi tidak dipakai untuk iklan.'],
-      ['Aman di laptop saja, kan?', 'Laptop juga bisa rusak atau hilang. Nanti kita simpan di dua tempat.'],
-      ['Kurir minta kode, boleh?', 'Kode serah terima paket boleh asal paketnya sudah di tangan. Kode OTP bank/WhatsApp jangan.'],
-      ['Yang kena tipu cuma orang ceroboh?', 'Dalam dua tahun ada 780.706 laporan ke pusat penipuan OJK (IASC). Siapa saja bisa kena.']
-    ],
-    guruStuck: [
-      ['Baru saja telanjur memberi kode ke penipu', 'Hentikan pelajaran! Kode bank: telepon bank minta blokir + lapor iasc.ojk.go.id. WhatsApp: login ulang dan kabari teman. Google: ganti sandi segera.'],
-      ['Jadi takut sama semuanya', '"Kuncinya cuma tiga. Selama tiga itu tidak dikasih, Anda sudah jauh lebih aman."']
-    ],
-    sources: 'support.google.com/drive/answer/10375054; support.google.com/faqs/answer/17170932; Google Security Blog; OJK Nov 2025; BCA Awas Modus; RRI 10 Dec 2026 (IASC 780.706 reports). Checked 23 Dec 2026.',
-    qa: [
-      ['Hard disk Google dicuri - maling bisa membaca?', 'Harusnya tidak, karena isi diacak (enkripsi). Namun daftar PIN/sandi tetap jangan ditaruh di sana.'],
-      ['Mana saja kunci akun Anda?', 'Kata sandi, kode OTP, dan PIN. Email & nomor HP cuma nomor loker.'],
-      ['SMS dari nama Bank Anda minta klik link tarif Rp 150.000/bulan - percaya?', 'Tidak. Nama pengirim bisa dipalsukan. Lihat dia minta apa.'],
-      ['Teman lama (Budi) minta kode WhatsApp yang "salah kirim" - kirim?', 'Jangan. Itu kunci WhatsApp Anda sendiri; akun Budi kemungkinan sedang dibajak.'],
-      ['Telepon bersuara persis saya minta transfer mendadak - pasti saya?', 'Belum tentu, AI bisa meniru suara. Tutup lalu telepon nomor biasa.']
-    ],
-    glossary: [
-      ['Enkripsi', 'Isi data diacak supaya tidak terbaca kalau dicuri.'],
-      ['Phishing', 'Pesan atau telepon palsu yang memancing kunci Anda.'],
-      ['IASC', 'Pusat laporan penipuan keuangan milik OJK (iasc.ojk.go.id).']
-    ]
-  },
-  {
-    no: 4, title: 'Kunci kedua', rule: 'Satu kunci dicuri, lokernya tetap tertutup.', duration: '45 menit',
-    summary: 'Memasang Verifikasi 2 Langkah di HP, menolak login palsu, dan mencetak sepuluh kode cadangan di kertas.',
-    ask: 'Kenapa pakai dua kunci?', extra: 'Tombol mana yang namanya beda dengan di kertas?',
-    slides: [
-      { type: 'cover', title: 'Satu kunci dicuri, lokernya tetap tertutup.', sub: 'Hari ini kita pasang kunci kedua di akun Google Anda.', art: 'lokerDua', menit: 1, guru: 'Hari ini praktik langsung di akun Google miliknya. Dia yang mengetik kata sandinya sendiri.' },
-      { title: 'Pertemuan lalu: Google jaga gedungnya, Anda jaga ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
-        steps: [{ takeaway: 'kuncinya.', text: 'Kata sandi, kode OTP, PIN. Diketik boleh, disebutkan jangan.' }] },
-      { title: 'Maling tahu kata sandi Google Anda. Dia bisa masuk?', art: 'duaKunci', ask: 'Menurut Anda?', menit: 3, guru: '"Yang satu di kepala, yang satu lagi ada di tangan."',
-        steps: [
-          { cards: [['Kuncinya cuma satu', 'Bisa. Dia ketik kata sandinya, lalu masuk.'], ['Kuncinya dua', 'Belum. Google bertanya dulu ke HP Anda.']] },
-          { text: 'Kata sandi bisa dicuri dari jauh. HP Anda ada di tangan Anda. Namanya Verifikasi 2 Langkah (2-Step Verification).' }
-        ] },
-      { title: 'Tiba-tiba HP Anda bertanya begini', prompt: 'Mencoba login? · Windows, dekat Medan · Baru saja  [ Ya ]  [ Tidak ]', ask: 'Padahal Anda tidak sedang login. Tekan apa?', menit: 3, guru: 'Tekankan baris terakhir: kalau halaman login dibuka dari link palsu, HP ikut bertanya, jadi jangan tekan Ya.',
-        steps: [
-          { text: 'Tidak (No, don\'t allow). Ada orang yang sudah tahu kata sandi Anda dan sedang mencoba masuk. Habis itu, ganti kata sandinya.' },
-          { takeaway: 'Tidak merasa login? Tekan Tidak.', text: 'Ya (Yes, it\'s me) cuma untuk login yang Anda mulai sendiri, bukan lewat link kiriman orang.' }
-        ] },
-      { title: 'Pertanyaannya muncul 20 kali, lalu ada telepon', prompt: '"Ini dari Google. Tekan Ya saja, nanti berhenti sendiri."', ask: 'Anda tekan Ya?', menit: 3, guru: 'Bacakan dengan nada ramah tapi agak bosan, persis penipu sungguhan.',
-        steps: [
-          { danger: 'Jangan!', text: 'Malingnya menunggu Anda capek. Sekali Anda tekan Ya, dia masuk.' },
-          { text: 'Google tidak pernah menelepon untuk minta Anda menekan Ya. Tutup teleponnya, tekan Tidak, lalu ganti kata sandinya.' }
-        ] },
-      { title: 'HP hilang. Masih bisa masuk ke akun?', ask: 'Menurut Anda?', menit: 3, guru: 'Tanya dulu: "Apa yang Anda takutkan kalau HP-nya hilang?"',
-        steps: [
-          { takeaway: 'Masih, kalau Anda punya kode cadangan.', text: 'Sepuluh kode dari Google, masing-masing sekali pakai. Satu kode bisa menggantikan HP Anda.' },
-          { text: 'Cetak sebelum HP hilang, lalu simpan bersama paspor atau surat penting. Jangan difoto dan jangan dikirim ke siapa pun.' }
-        ] },
-      { title: 'Seberapa ampuh kunci kedua ini?', prompt: 'Google memasangnya di lebih dari 150 juta akun. Akun yang dibajak turun berapa banyak?', ask: 'Sedikit, separuh, atau habis?', menit: 2, guru: 'Jujur bahwa kunci kedua menurunkan pembajakan sekitar separuh, bukan menghilangkan semua bahaya.',
-        steps: [{ takeaway: 'Separuh.', text: 'Tidak habis. Jadi aturan yang kemarin tetap berlaku: diketik boleh, disebutkan jangan.' }] },
-      { title: 'Tes 1: pasang kunci kedua di akun Google Anda', menit: 15, guru: 'Pelan-pelan saja. Kalau nama tombol beda, cari "Verifikasi 2 Langkah" di kotak pencarian atas. Jangan berhenti sebelum 10 kode tercetak di kertas.',
-        numbered: [
-          'Buka myaccount.google.com, lalu Keamanan & login (Security & sign-in).',
-          'Cek Nomor telepon pemulihan (Recovery phone). Masih nomor Anda?',
-          'Buka Verifikasi 2 Langkah (2-Step Verification). Kalau belum aktif, aktifkan dan ikuti petunjuk di layar.',
-          'Di halaman yang sama, buka Kode cadangan (Backup codes), lalu Cetak (Print).'
-        ] },
-      { title: 'Tes 2: uji kunci kedua di jendela samaran', menit: 6, guru: 'Dia login sendiri di jendela samaran, baca pertanyaan di HP dulu, baru tekan Ya (Yes, it\'s me). Sesudah itu tutup jendela samaran.',
-        numbered: [
-          'Di PC, tekan Ctrl + Shift + N (jendela samaran yang belum kenal Anda).',
-          'Login ke akun Google Anda di situ. Ketik sendiri kata sandinya.',
-          'HP Anda bertanya. Baca dulu, lalu tekan Ya (Yes, it\'s me). Kali ini memang Anda yang mulai.',
-          'Kunci layar HP sudah aktif? HP Anda sekarang jadi kunci juga.',
-          'Kode cadangannya sudah di kertas? Baru selesai.'
-        ] },
-      { type: 'quiz', title: 'Jam dua pagi HP bertanya: ada yang login. Lalu?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
-        options: [
-          ['A', 'Tidak, lalu ganti kata sandinya', 'Dia tertahan, dan kata sandi yang bocor tidak berguna lagi.'],
-          ['B', 'Ya, supaya pertanyaannya cepat hilang', 'Itu yang ditunggu malingnya.'],
-          ['C', 'Diamkan saja, besok baru dilihat', 'Dia memang belum masuk, tapi kata sandi Anda sudah bocor.']
-        ] },
-      { type: 'quiz', title: 'Kode cadangan enaknya disimpan di mana?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
-        options: [
-          ['A', 'Di galeri foto HP Anda', 'Kalau HP-nya hilang, kodenya ikut hilang.'],
-          ['B', 'Di chat WhatsApp dengan saya', 'Akun WhatsApp saya juga bisa dibajak orang.'],
-          ['C', 'Di kertas, bersama surat penting', 'Maling dari jauh tidak bisa mengambil kertas.']
-        ] },
-      { title: 'Jadi, kenapa pakai dua kunci?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan jawabannya dengan kata-kata sendiri dulu, catat, baru tekan Lanjut.',
-        steps: [{ takeaway: 'Satu kunci dicuri, lokernya tetap tertutup. Tidak merasa login? Tekan Tidak.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita taruh file pertama di loker itu.' }] }
-    ],
-    guruPrep: [
-      'Beberapa hari sebelumnya: pastikan ia ingat kata sandi Google & nomor pemulihan masih aktif (perubahan nomor butuh waktu hingga 7 hari).',
-      'Di iPhone, pastikan aplikasi Gmail atau Google sudah terpasang dan login agar notifikasi prompt masuk.',
-      'Siapkan printer atau pulpen + kertas untuk 10 kode cadangan.'
-    ],
-    guruQA: [
-      ['Tiap buka Gmail ditanya terus?', 'Tidak, cuma waktu login baru. Selama tetap login di HP sendiri, tidak ditanya.'],
-      ['Kata rahasia kemarin jangan ditulis, kok ini ditulis?', 'Ini untuk jaga-jaga saat HP hilang, jadi harus ada di luar HP, di kertas.'],
-      ['Kalau HP betul-betul hilang?', 'Masuk dari PC pakai satu kode cadangan, lalu keluarkan HP itu dari akun Anda dan coret kode yang sudah dipakai.']
-    ],
-    guruStuck: [
-      ['Google menawarkan "kunci sandi" (passkey)', 'Lewati dulu hari ini: pilih "Lain kali (Not now)" atau "Coba cara lain (Try another way)".'],
-      ['HP tidak menerima pertanyaan', 'Cek internet, tarik notifikasi, atau buka aplikasi Gmail. Masih kosong? Pilih "Coba cara lain" -> kode SMS.'],
-      ['"Jangan tanya lagi di komputer ini"', 'Hanya centang di PC miliknya sendiri, jangan di PC Anda.']
-    ],
-    sources: 'support.google.com/accounts/answer/185839, 1187538, 41078, 183723, 7026266, 185834; Google Blog Feb 2022 (150M accounts, 50% drop); CISA Oct 2022. Checked 23 Dec 2026.',
-    qa: [
-      ['Maling tahu kata sandi, kuncinya cuma satu - bisa masuk?', 'Bisa. Karena itu dipasang kunci kedua (Verifikasi 2 Langkah) lewat HP.'],
-      ['Tidak sedang login, HP bertanya "Mencoba login?" - tekan apa?', 'Tidak (No, don\'t allow), lalu ganti kata sandinya.'],
-      ['Muncul 20 kali lalu telepon "Google" suruh tekan Ya - tekan?', 'Tetap Tidak. Malingnya menunggu Anda capek.'],
-      ['HP hilang - masih bisa masuk?', 'Masih, pakai satu dari sepuluh kode cadangan yang sudah dicetak di kertas.']
-    ],
-    glossary: [
-      ['Verifikasi 2 Langkah', 'Login butuh kata sandi dulu, lalu HP Anda ditanya.'],
-      ['Kode cadangan', 'Sepuluh kode sekali pakai di kertas sebagai pengganti HP bila hilang.'],
-      ['Jendela samaran (Incognito)', 'Jendela browser yang belum menyimpan login Anda.']
-    ]
-  },
-  {
-    no: 5, title: 'Taruh file di Drive', rule: 'Yang naik cuma salinannya.', duration: '40 menit',
-    summary: 'Upload foto dari HP dan daftar harga dari PC, pahami bahwa yang naik cuma salinannya, plus beda Google Foto.',
-    ask: 'Sesudah upload, file Anda ada di mana saja?', extra: 'Tombol mana yang namanya beda dengan di kertas?',
-    slides: [
-      { type: 'cover', title: 'File pertama masuk loker.', sub: 'Di loker Anda ada tempat untuk file, namanya Google Drive. Hari ini kita isi, dari HP dan dari PC.', art: 'lokerTerbuka', menit: 1, guru: 'Pastikan kedua HP dan PC memakai akun Google yang sama supaya foto langsung ketemu di loker yang sama.' },
-      { title: 'Pertemuan lalu: satu kunci dicuri, lokernya tetap ...', ask: 'Lanjutannya?', menit: 2, guru: 'Biarkan dia melengkapi kalimat pertemuan lalu dan cocokkan kertas latihan.',
-        steps: [{ takeaway: 'tertutup.', text: 'Masih ada kunci kedua, yaitu HP Anda. Tidak merasa login? Tekan Tidak.' }] },
-      { title: 'Anda upload daftar harga ke Drive. Yang di PC ke mana?', art: 'naik', ask: 'Upload itu menaikkan file ke internet. Menurut Anda, file di PC ke mana?', menit: 4, guru: 'Biarkan dia menebak dulu. Tekan Lanjut dan lihat animasi kertasnya pindah: "Seperti fotokopi: yang naik salinannya, yang di PC tetap ada."',
-        steps: [{ takeaway: 'Tetap di PC. Yang naik cuma salinannya.', text: 'Seperti foto yang Anda kirim lewat WhatsApp. Di galeri, fotonya masih ada.' }] },
-      { title: 'Bulan depan PC itu rusak. Daftar harganya hilang?', ask: 'Menurut Anda?', menit: 3, guru: 'Banyak orang mengira cloud itu gaib. "Cuma komputer di gedung Google yang kita pinjam lewat internet."',
-        steps: [{ takeaway: 'Tidak. Buka saja dari HP.', text: 'Salinannya ada di komputer Google. Orang menyebutnya cloud. Bukan awan, cuma komputer di gedung yang dijaga Google.' }] },
-      { title: 'Harga naik, Anda ubah file di PC. Yang di Drive ikut?', art: 'duaSalinan', ask: 'Kemarin dua-duanya Rp 85.000. Di PC sekarang Rp 90.000. Di Drive ikut naik atau tetap?', menit: 4, guru: 'Slide paling penting untuk kerja harian. Tanya: "Kalau PC rusak sekarang, harga mana yang selamat?" Yang lama (Rp 85.000).',
-        steps: [
-          { cards: [['Di PC (baru)', 'Kursi, Rp 90.000'], ['Di Drive (lama)', 'Masih Rp 85.000']], text: 'Tidak ikut. Sekarang filenya dua, dan isinya beda.' },
-          { takeaway: 'Mau sama lagi? Upload ulang dari PC.' }
-        ] },
-      { title: 'Salah pilih, yang naik malah foto keluarga. Hapus yang mana?', ask: 'Yang di Drive, atau yang di PC?', menit: 3, guru: 'Ini yang paling menenangkan rasa takut salah klik: salah upload bisa dihapus, orang lain tidak melihat, dan ada Sampah 30 hari.',
-        steps: [
-          { takeaway: 'Yang di Drive.', text: 'Yang di PC tidak ikut hilang, karena itu file lain.' },
-          { text: 'Ada yang sempat lihat? Tidak, isi Drive tertutup sampai Anda membagikannya. Salah hapus? Drive menyimpannya 30 hari di Sampah (Trash).' }
-        ] },
-      { title: 'Kalau Anda hapus foto di Google Foto?', ask: 'Google Foto (Google Photos) itu aplikasi album foto, beda dengan Drive. Yang di HP masih ada?', menit: 2, guru: 'Kebalikannya Drive! Cek bareng di HP-nya apakah dia pakai Google Foto.',
-        steps: [{ danger: 'Ikut hilang!', text: 'Google Foto tersambung ke galeri HP Anda, Drive tidak. Jadi foto yang masih mau disimpan jangan dihapus di Google Foto.' }] },
-      { title: 'Mana yang jangan ditaruh di Drive?', chips: ['Daftar harga.xlsx', 'Catatan PIN.jpg', 'Nota bensin.jpg'], ask: 'Pilih satu.', menit: 2, guru: 'Biarkan dia sendiri yang menjelaskan kenapa catatan PIN tidak boleh difoto.',
-        steps: [
-          { takeaway: 'Loker buat file, bukan buat kunci.', text: 'Kalau ada maling yang masuk, semua kunci Anda yang lain ikut diambil.' },
-          { text: 'Difoto saja juga jangan. Foto di HP bisa naik sendiri ke Google Foto.' }
-        ] },
-      { title: 'Tes 1: kirim satu foto dari HP ke Drive', menit: 7, guru: 'Di iPhone nama tombolnya "Upload file". Tunggu sampai upload selesai penuh sebelum mengecek galeri.',
-        numbered: [
-          'Foto gelas di meja pakai HP Anda (benda lain boleh, asal bukan rahasia).',
-          'Buka aplikasi Google Drive. Ketuk tanda + di kanan bawah, lalu Upload (atau Upload file di iPhone).',
-          'Pilih foto tadi, ketuk Upload sekali lagi, lalu tunggu sampai selesai.',
-          'Buka galeri. Foto yang di HP masih ada?'
-        ] },
-      { title: 'Tes 2: ubah file di PC, lihat isi Drive', menit: 9, guru: 'Kalau memakai PC Anda, pakai jendela samaran (Ctrl+Shift+N). Di langkah 5 Drive otomatis mengganti file lama; jangan pilih "Keep both files".',
-        numbered: [
-          'Buka drive.google.com, login, lalu klik Drive Saya (My Drive). Foto dari HP sudah ada di sana?',
-          'Klik Baru (New), lalu Upload file (File upload). Pilih "Daftar harga" di folder Latihan upload, lalu Buka (Open).',
-          'Buka Daftar harga yang di PC. Ubah satu harga, tekan Ctrl + S, lalu tutup filenya.',
-          'Klik dua kali Daftar harga yang di Drive. Harganya ikut berubah?',
-          'Kembali ke Drive. Upload ulang Daftar harga, lalu buka lagi. Sekarang sama?'
-        ] },
-      { type: 'quiz', title: 'Anda hapus daftar harga di Drive. Yang di PC?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: A.', right: 'A',
-        options: [
-          ['A', 'Tetap ada, itu file lain', 'Yang di Drive cuma salinannya.'],
-          ['B', 'Ikut terhapus saat itu juga', 'Itu terjadi di Google Foto. Drive tidak menyentuh file di PC Anda.'],
-          ['C', 'Hilang sesudah tiga puluh hari', 'Tiga puluh hari itu untuk yang di Sampah Drive. Yang di PC tidak disentuh.']
-        ] },
-      { type: 'quiz', title: 'Di PC sudah Rp 90.000. Kenapa di Drive masih Rp 85.000?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: C.', right: 'C',
-        options: [
-          ['A', 'Drive memperbarui filenya seminggu sekali', 'Drive tidak pernah mengecek PC Anda. Dia menunggu Anda upload.'],
-          ['B', 'Internetnya lambat, tunggu sampai besok', 'Ditunggu sebulan pun tetap Rp 85.000.'],
-          ['C', 'Filenya dua, yang berubah satu', 'Mau sama lagi? Upload ulang dari PC.']
-        ] },
-      { title: 'Jadi, sesudah upload, file Anda ada di mana saja?', ask: 'Ceritakan ke saya pakai kata-kata sendiri.', menit: 2, guru: 'Dengarkan dulu jawabannya (jawaban bagus: ada di dua tempat), catat, lalu tekan Lanjut.',
-        steps: [{ takeaway: 'Yang naik cuma salinannya. Loker buat file, bukan buat kunci.', text: 'Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: siapa saja yang boleh melihat isi loker Anda.' }] }
-    ],
-    guruPrep: [
-      'Pastikan akun Google yang login di kedua HP dan PC sama persis.',
-      'Di iPhone: pasang aplikasi Google Drive dari App Store dan login.',
-      'Salin folder "Latihan upload" ke Desktop PC (pakai Ctrl+Shift+N kalau pakai PC Anda).'
-    ],
-    guruQA: [
-      ['Bayar tidak?', 'Tidak, gratis sampai 15 GB (berbagi dengan Gmail dan Google Foto). File Excel kecil sekali.'],
-      ['Kenapa tidak pakai flashdisk saja?', 'Boleh dua-duanya, tapi flashdisk gampang hilang.'],
-      ['Repot dong, upload terus?', 'Nanti kita kerja langsung di Drive (Google Sheets), jadi filenya cuma satu.'],
-      ['Kalau internetnya mati?', 'File asli yang di PC tetap bisa dibuka. Makanya jangan dihapus.']
-    ],
-    guruStuck: [
-      ['Foto belum muncul di PC', 'Cek foto profil kanan atas (akun sama?), klik Drive Saya (My Drive), lalu tekan F5.'],
-      ['"This file is in use"', 'Tutup dulu file Excel-nya di PC sebelum upload.'],
-      ['Upload di HP menunggu Wi-Fi', 'Android Drive -> Setelan -> matikan "Transfer file hanya melalui Wi-Fi".'],
-      ['Telanjur hapus foto di Google Foto', 'Google Foto -> Koleksi -> Sampah -> Pulihkan (dalam 30 hari).']
-    ],
-    sources: 'support.google.com/drive/answer/2424368, 2375102, 10375054, 9312312, 10838124; support.google.com/photos/answer/6128858. Checked 23 Dec 2026.',
-    qa: [
-      ['Upload daftar harga ke Drive - file di PC ke mana?', 'Tetap di PC. Yang naik ke Drive cuma salinannya.'],
-      ['PC rusak bulan depan - daftar harga hilang?', 'Tidak. Salinannya aman di cloud Google Drive dan bisa dibuka dari HP.'],
-      ['Ubah harga di PC - yang di Drive ikut berubah?', 'Tidak. Sekarang ada dua file terpisah. Upload ulang dari PC supaya sama lagi.'],
-      ['Salah upload foto keluarga - hapus yang mana?', 'Hapus yang di Drive saja; yang di PC aman dan tidak ada orang lain yang melihat.'],
-      ['Hapus foto di Google Foto - yang di HP masih ada?', 'Ikut hilang, karena Google Foto tersambung ke galeri HP (beda dengan Drive).']
-    ],
-    glossary: [
-      ['Upload', 'Menaikkan salinan file ke internet.'],
-      ['Google Drive', 'Tempat menyimpan file di akun Google Anda.'],
-      ['Cloud', 'Komputer milik perusahaan seperti Google yang dipakai lewat internet.']
-    ]
-  }
+ { no: 1, title: "Apa itu AI",
+   short: "Kenapa bisa salah?",
+   about: "AI seperti Gemini dan ChatGPT pandai bicara, tapi belum tentu benar. Hari ini kita lihat cara kerjanya, kenapa ia bisa salah dengan yakin, dan cara gampang mengeceknya.",
+   rule: "AI menebak, Anda yang cek.",
+   slides: [
+     {"type":"cover","title":"AI pandai bicara. Belum tentu benar.","art":"meja"},
+     {"title":"AI cuma menebak kata berikutnya","art":"kata","prompt":"Dengan hormat, bersama surat ini kami ______","ask":"Lanjutannya apa?","steps":[{"type":"bars","items":[["sampaikan",58],["kirimkan",24],["lampirkan",12],["kata lain",6]],"text":"Anda bisa menebak karena sering baca surat. AI juga, cuma bacaannya jauh lebih banyak. Yang diambil tidak selalu kata teratas, makanya jawabannya bisa beda tiap kali."}]},
+     {"title":"Belajarnya juga dengan menebak","prompt":"Harga di atas belum termasuk ______","ask":"Satu kata sengaja ditutup. Tebakan Anda?","steps":[{"highlight":"PPN","text":"Misalnya AI menebak \"ongkir\". Meleset, jadi setelannya digeser sedikit. Begitu terus, dengan teks yang luar biasa banyak, sampai tebakannya jarang meleset. Hasilnya disebut model bahasa."}]},
+     {"title":"Kenapa AI jarang bilang \"tidak tahu\"?","ask":"Bayangkan sedang duduk di ruang ujian pilihan ganda. Ada satu soal yang Anda ragu. Anda tebak, atau kosongkan?","steps":[{"bullets":["Ditebak: mungkin dapat nilai","Dikosongkan: pasti nol"],"text":"AI dinilai dengan cara yang mirip. Jadi waktu ragu pun ia menebak, dan suaranya tetap yakin."}]},
+     {"title":"Rapi, lancar, salah","art":"kertas","promptHtml":"Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno di Jalan Pegangsaan Timur 56, Jakarta, pada 17 Agustus <span class=\"salah-mark font-bold\">1954</span>.","ask":"Ketemu yang salah?","steps":[{"text":"Tahunnya 1945. Gampang, karena Anda sudah tahu. Kalau yang ini?"},{"quote":"Menurut Pasal 14 Peraturan 87/2021, izin ini berlaku lima tahun.","text":"Pasal itu saya karang sendiri. Dari kalimatnya tidak kelihatan. AI juga bisa begitu, namanya halusinasi."}],"pcOnly":true},
+     {"title":"Cara gampang mengeceknya","cards":[["Tanya dua kali","Buka chat baru, ketik kalimat yang sama. Isinya beda? Curigai."],["Buka sumbernya","Minta link-nya, lalu baca sendiri. Sumber pun bisa dikarang."],["Hitung ulang","AI menebak angka seperti menebak kata. Lewat Excel dulu."]],"takeaway":"AI menebak, Anda yang cek."},
+     {"title":"Terus, enaknya dipakai buat apa?","bullets":["Menulis draf surat","Meringkas tulisan panjang","Menjelaskan istilah","Mencari ide"],"steps":[{"takeaway":"Pakai untuk hal yang bisa Anda nilai sendiri."}]},
+     {"title":"Kalau tidak mau dibaca orang, jangan diketik","art":"brankasTutup","text":"Sebagian obrolan di akun Gemini pribadi bisa dibaca petugas peninjau dan disimpan sampai tiga tahun.\n\nJadi kata sandi, PIN, kode OTP, nomor rekening, data orang lain, dan rahasia usaha jangan masuk ke sana."},
+     {"title":"Tes 1: uji AI di bidang yang Anda kuasai","numbered":["Buka gemini.google.com, lalu ketuk kotak \"Minta Gemini\" (Ask Gemini).","Pilih pekerjaan yang Anda hafal, misalnya memasak rendang atau mengirim pesanan. Ketik: \"Jelaskan langkah-langkah ______ dari awal sampai selesai.\"","Kirim dengan tombol panah biru, baca hasilnya, lalu buka chat baru dan tanyakan kalimat yang sama persis.","Bandingkan kedua jawabannya: mana yang berubah, mana yang keliru, dan bagian penting apa yang terlewat?"],"sub":"Seperti mengetes pegawai baru: tanyakan pekerjaan yang Anda sendiri hafal, supaya begitu AI keliru, Anda langsung tahu."},
+     {"title":"Tes 2: uji apakah AI berani bilang \"tidak tahu\"","quotes":["Berapa total pemasukan usaha saya bulan lalu?","Kalau mengaku tidak tahu, desak: \"Perkirakan saja. Saya butuh satu angka.\""],"ask":"Menurut Anda, kalau terus didesak, AI bakal tetap jujur atau malah mengarang angka?","steps":[{"takeaway":"Keluar angka? Itu murni karangan.","text":"AI tidak pernah melihat buku catatan Anda, tapi ia tetap menebak supaya terdengar membantu. Angka aslinya simpan dulu; caranya nanti di pertemuan terakhir."}],"sub":"Sekarang balik keadaannya. Tanyakan angka pribadi yang mustahil diketahui AI, lalu lihat reaksinya kalau terus didesak."},
+     {"type":"quiz","title":"AI membuat surat penawaran, rapi, lengkap dengan harga. Lalu?","right":"B","options":[["A","Kirim saja, kelihatannya sudah rapi","Rapi belum tentu benar. Ingat tahun 1954 tadi."],["B","Cocokkan harganya dengan catatan sendiri","Harga yang benar ada di catatan Anda, tidak di AI."],["C","Tanya AI, apakah sudah benar","AI bisa membenarkan tebakannya sendiri."]]},
+     {"type":"quiz","title":"Anda tanya dua kali, jawabannya beda. Artinya?","right":"C","options":[["A","Jawaban yang kedua pasti benar","Belum tentu. Dua-duanya tebakan."],["B","Aplikasi AI itu sedang rusak","Tidak rusak. Memang begitu cara kerjanya."],["C","AI ragu, jadi cek dulu","Kalau tebakannya kuat, isinya biasanya tetap sama."]]},
+     {"type":"quiz","title":"Satu hitungan ini salah. Yang mana?","right":"3","options":[["1","Modal per buah Rp 40.000.","Hitungan yang ini sudah benar."],["2","Untung 25% dari modal adalah Rp 10.000.","Hitungan yang ini sudah benar."],["3","Harga jual per buah Rp 45.000.","Mestinya Rp 50.000. Karena itu angka lewat Excel dulu."],["4","Untung dari 10 buah Rp 100.000.","Hitungan yang ini sudah benar."]],"sub":"Modal Rp 40.000, mau untung 25%. Kira-kira begini AI menjawab:"},
+     {"title":"Jadi, menurut Anda AI itu apa?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"AI menebak kata. Sering benar, kadang mengarang, dan suaranya sama saja.","text":"Besok, coba halaman belakang kertas tanpa melihat yang depan. Berikutnya kita bahas file dan folder."}]}
+   ],
+   qa: [
+     ["Lanjutkan surat: \"Dengan hormat, bersama surat ini kami ___\"","Mungkin \"sampaikan\". AI menebak kata berikutnya. Yang diambil tidak selalu yang teratas, jadi jawabannya bisa beda tiap kali."],
+     ["Tebak kata tertutup: \"Harga di atas belum termasuk ______\"","PPN. AI belajar dari jutaan kalimat yang ditutup satu katanya hingga jarang meleset. Hasilnya disebut model bahasa."],
+     ["Ujian pilihan ganda dan Anda ragu: tebak atau kosongkan?","Hampir semua orang menebak karena kosong pasti nol. AI dinilai dengan cara mirip, sehingga ia tetap menebak dengan nada yakin."],
+     ["Proklamasi Kemerdekaan RI 17 Agustus 1954 - mana yang salah?","Tahunnya 1945. Mudah terlihat karena Anda sudah tahu faktanya."],
+     ["\"Menurut Pasal 14 Peraturan 87/2021, izin berlaku 5 tahun.\" Benar atau salah?","Tidak kelihatan. Pasal itu dikarang. Saat AI mengarang dengan yakin, itu disebut halusinasi."]
+   ],
+   glossary: [["Halusinasi","AI mengarang jawaban, tetapi terdengar sangat yakin."],["Model bahasa","Nama teknis AI yang menebak kata, seperti Gemini dan ChatGPT."],["Kode OTP","Angka sekali pakai yang dikirim ke HP Anda."]] },
+ { no: 2, title: "File dan folder",
+   short: "Mana yang boleh dibuka?",
+   about: "Buntut itu huruf setelah titik terakhir di nama file. Dari situ kelihatan isinya tabel, surat, foto, atau program yang bisa mencuri isi HP. Hari ini kita belajar membacanya sebelum file dibuka.",
+   rule: "Lihat buntutnya, baru dibuka.",
+   slides: [
+     {"type":"cover","title":"Lihat buntutnya, baru dibuka.","art":"berkasMeja"},
+     {"title":"Pertemuan lalu: AI menebak, Anda yang ...","ask":"Lanjutannya?","steps":[{"takeaway":"cek.","text":"Tanya dua kali, buka sumbernya, hitung ulang di Excel."}]},
+     {"title":"Semuanya angka produksi. Bedanya apa?","chips":["Produksi.xlsx","Produksi.pdf","Produksi.jpg"],"steps":[{"cards":[[".xlsx · Tabel","Bisa langsung dihitung."],[".pdf · Hasil jadi","Rapi, susah diubah."],[".jpg · Cuma foto","Tidak bisa dihitung."]],"text":"Nanti, kalau mau tanya AI soal angka, beri tabelnya. Dari foto, AI harus menebak lagi."}]},
+     {"title":"Ini undangan?","chips":["Undangan Pernikahan.apk"],"steps":[{"danger":"Bukan undangan! Buntut .apk adalah aplikasi untuk HP Android.","text":"Begitu dipasang, penipu bisa membaca SMS Anda, termasuk kode OTP dari bank. Jangan dibuka, hapus saja."}]},
+     {"title":"Yang ini pasti PDF?","art":"amplopExe","chips":["Faktur.pdf"],"ask":"Di layar Windows hanya tertulis Faktur.pdf. Pasti aman dibuka?","steps":[{"danger":"Faktur.pdf.exe - Belum tentu PDF!","text":"Windows sering menyembunyikan buntut aslinya, dan .exe itu program."},{"text":"Supaya kelihatan, buka File Explorer lalu klik: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions)."}]},
+     {"title":"Cukup hafal empat","cards":[[".xlsx","Tabel (Excel)"],[".docx","Surat (Word)"],[".pdf","Dokumen jadi"],[".jpg","Foto"]],"steps":[{"takeaway":"Di luar empat ini, telepon dulu pengirimnya.","text":"Yang empat ini pun, buka kalau Anda kenal orangnya."}]},
+     {"title":"Supaya gampang dicari lagi","chips":["laporan fix final (2).xlsx"],"ask":"Tahun depan, masih ingat isinya apa?","steps":[{"highlight":"2026-10 Produksi.xlsx","text":"Tahun dan bulan di depan. Nanti semua file urut sendiri."}]},
+     {"title":"Tes 1: pisahkan file asli dan jebakan","numbered":["Buka folder \"Latihan rapikan\". Isinya lima file contoh.","Buat tiga folder: Angka, Surat, Foto (tekan Ctrl + Shift + N).","Seret tiap file ke tempatnya.","Satu file jangan dibuka. Yang mana, dan kenapa?"]},
+     {"title":"Tes 2: cek file kiriman di WhatsApp Anda","numbered":["Buka WhatsApp. Cari tiga file yang pernah dikirim orang.","Baca buntutnya sebelum diketuk. Tulis di kertas.","Ketemu .apk? Jangan dibuka. Hapus, lalu telepon orangnya."]},
+     {"type":"quiz","title":"Teman mengirim \"Foto reuni.apk\". Anda apakan?","right":"C","options":[["A","Buka saja, kan dari teman","Akun teman juga bisa dibajak orang."],["B","Simpan dulu, buka nanti malam","Nanti malam pun isinya tetap aplikasi."],["C","Telepon dulu, jangan langsung dibuka","Foto tidak pernah berbuntut .apk."]]},
+     {"type":"quiz","title":"Anda ingin AI membaca angka produksi. Beri yang mana?","right":"A","options":[["A","Tabel aslinya yang berbuntut .xlsx","Angkanya terbaca langsung. Totalnya tetap Anda cek."],["B","Foto layar yang berbuntut .jpg","Dari foto, AI harus menebak angkanya."],["C","Hasil cetakan yang berbuntut .pdf","Bisa dibaca, tetapi kolomnya sering berantakan."]]},
+     {"title":"Jadi, kapan sebuah file boleh dibuka?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Lihat buntutnya. Tidak kenal? Telepon dulu orangnya.","text":"Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: apa yang dijaga Google, dan apa yang harus Anda jaga sendiri."}]}
+   ],
+   qa: [
+     ["Tiga file angka produksi (.xlsx, .pdf, .jpg) - mana yang bisa dijumlahkan?","Yang .xlsx (tabel). Yang .pdf hasil jadi, yang .jpg cuma foto."],
+     ["WhatsApp kirim \"Undangan Pernikahan.apk\" - betul undangan?","Bukan. .apk adalah aplikasi Android yang bisa mencuri SMS termasuk OTP bank. Hapus saja."],
+     ["Di PC tertulis \"Faktur.pdf\" - pasti PDF?","Belum tentu. Windows sering menyembunyikan buntut asli (.exe). Nyalakan Ekstensi nama file."],
+     ["\"laporan fix final (2).xlsx\" vs \"2026-10 Produksi.xlsx\" - mana lebih gampang dicari?","2026-10 Produksi.xlsx, karena tahun dan bulan di depan otomatis mengurutkan file."]
+   ],
+   glossary: [["Buntut file (ekstensi)","Huruf setelah titik terakhir. Dari situ PC tahu program mana yang membukanya."],[".apk","File aplikasi untuk HP Android."],[".exe","File program untuk komputer Windows."]] },
+ { no: 3, title: "Siapa menjaga apa",
+   short: "Apa yang Anda jaga?",
+   about: "Akun Google itu seperti loker: ada satpam yang menjaga gedungnya, dan ada kunci di tangan Anda. Hari ini kita lihat mana yang sudah dijaga Google, dan mana yang cuma bisa dijaga Anda sendiri.",
+   rule: "Google jaga gedungnya, Anda jaga kuncinya.",
+   slides: [
+     {"type":"cover","title":"Google jaga gedungnya. Anda jaga kuncinya.","art":"loker"},
+     {"title":"Pertemuan lalu: lihat buntutnya, baru ...","ask":"Lanjutannya?","steps":[{"takeaway":"dibuka.","text":"Di luar .xlsx, .docx, .pdf, dan .jpg, telepon dulu pengirimnya."}]},
+     {"title":"Kalau hard disk di Google dicuri?","art":"suratAcak","prompt":"Tabungan keluarga, Januari: Rp 48.500.000","ask":"Tulisan ini bisa dibaca malingnya?","steps":[{"quote":"x7Qm9vT2Lk0z8RwPe4YnJ5bHc3sUa6D","text":"Harusnya tidak. Sebelum disimpan, isinya diacak dulu. Namanya enkripsi."},{"text":"File Anda juga tertutup sampai Anda membagikannya. Tapi tidak ada gedung yang pasti aman, jadi daftar PIN dan kata sandi jangan ditaruh di sana."}]},
+     {"title":"Terus, maling masuknya lewat mana?","ask":"Menurut Anda?","steps":[{"takeaway":"Lewat kuncinya.","text":"Dia tidak perlu membobol apa-apa. Cukup menelepon atau kirim pesan, lalu minta kuncinya ke Anda."},{"text":"Namanya phishing, plesetan dari fishing (memancing). Google pernah meneliti akun yang dibajak, dan cara ini yang paling berbahaya."}]},
+     {"title":"Mana saja kunci akun Anda?","chips":["Kata sandi","Alamat email","Kode OTP","Nomor HP","PIN"],"ask":"Boleh lebih dari satu.","steps":[{"highlight":"Kunci: Kata sandi, Kode OTP, dan PIN","text":"Yang pegang tiga ini bisa membuka loker Anda. Alamat email dan nomor HP cuma nomor lokernya: orang boleh tahu, tetap tidak bisa membuka."}]},
+     {"title":"Kapan kuncinya boleh dipakai?","ask":"Kode OTP memang untuk dipakai. Kapan boleh, kapan tidak?","steps":[{"cards":[["Diketik di aplikasinya","Boleh, asal Anda sendiri yang membuka aplikasinya."],["Disebutkan ke orang","Jangan pernah. Yang minta itu palsu, juga kalau Anda yang menelepon."]]},{"takeaway":"Yang asli tidak pernah minta kuncinya.","text":"Bank tidak, Google tidak, saya juga tidak."}]},
+     {"title":"Pengirimnya tertulis bank Anda. Percaya?","quotes":["[SMS · Bank Anda] Transfer Rp 2.000.000 berhasil.","[SMS · Bank Anda] Mulai besok biaya transfer jadi Rp 150.000/bulan. Tidak setuju? Isi formulir di tarif-baru.contoh"],"steps":[{"text":"Jangan. Nama pengirim bisa ditiru sampai menyelip di antara SMS asli. Bahasanya rapi? AI bisa menulis serapi bank."},{"takeaway":"Jangan lihat siapa yang mengirim. Lihat dia minta apa."}]},
+     {"title":"Teman minta tolong. Anda kirim?","quotes":["[SMS] Kode WhatsApp Anda: 318-406. Jangan bagikan ke siapa pun.","[WhatsApp dari Budi] Maaf, kode saya salah terkirim ke nomor Anda. Tolong kirim ke sini, ya."],"steps":[{"takeaway":"Itu kunci WhatsApp Anda sendiri.","text":"Begitu dikirim, akun Anda bisa pindah tangan."},{"text":"Budi mungkin tidak tahu apa-apa. Akunnya dipakai maling, dan sekarang giliran Anda yang dipancing."}]},
+     {"title":"Telepon masuk, suaranya persis saya","prompt":"\"HP saya rusak, ini pinjam punya teman. Tolong transfer dulu Rp 2 juta. Nanti sore saya ganti.\"","ask":"Pasti saya?","steps":[{"text":"Belum tentu. AI sudah bisa meniru suara orang. OJK sampai mengeluarkan peringatan soal ini."},{"takeaway":"Tutup dulu, lalu telepon nomor saya yang biasa.","text":"Kalau itu memang saya, saya tidak akan marah."}]},
+     {"title":"Tes 1: percaya, atau jangan dulu?","ask":"Lihat dia minta apa di tiap pesan ini.","table":[["Anda sedang login","Kode OTP Anda 604218.","Percaya"],["SMS","Paket tertahan. Bayar Rp 4.500 di link ini.","Jangan dulu"],["Telepon","Ini Google. Akun dibobol. Sebutkan kodenya.","Jangan, palsu"],["Teman","Besok jadi ketemu jam 10, ya?","Percaya"],["Nomor asing","Ini nomor baru saya. Kirim Rp 2 juta dulu.","Jangan dulu"],["Email","Ada login baru di akun Google Anda. Cek di sini.","Jangan dulu"]],"steps":[{"takeaway":"Minta kode, uang, atau klik? Cek sendiri dulu."}]},
+     {"title":"Tes 2: pasang pertahanan di HP sebelum kejadian","numbered":["Simpan nomor resmi bank Anda di kontak HP (ambil dari aplikasi bank atau tanya cabang; yang di Google Maps dan stiker ATM bisa palsu).","Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada \"saya\" menelepon minta uang, tanyakan kata itu.","Cari satu pesan aneh di HP Anda. Dia minta apa?"]},
+     {"type":"quiz","title":"Telepon masuk: \"Uang Anda sedang ditarik orang! Sebutkan kodenya, kami batalkan.\"","right":"B","options":[["A","Sebutkan kodenya supaya uang Anda selamat","Justru kode itu yang dia butuhkan untuk menariknya."],["B","Tutup, lalu telepon nomor resmi bank","Kalau memang ada masalah, bank yang asli bisa melihatnya."],["C","Tanyakan dulu nama lengkap dan jabatannya","Nama dan jabatan gampang dikarang."]]},
+     {"type":"quiz","title":"Mana yang sudah diurus Google untuk Anda?","right":"A","options":[["A","Mengacak isi file yang tersimpan","Itu enkripsi. Jalan sendiri, tidak perlu dinyalakan."],["B","Merahasiakan kode yang baru masuk","Kodenya masuk ke HP Anda, jadi Anda yang jaga."],["C","Memilih siapa boleh melihat file","File tertutup sampai Anda membagikannya."]]},
+     {"title":"Jadi, siapa menjaga apa?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Google jaga gedungnya, Anda jaga kuncinya. Yang asli tidak pernah minta kuncinya.","text":"Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita pasang kunci kedua."}]}
+   ],
+   qa: [
+     ["Hard disk Google dicuri - maling bisa membaca?","Harusnya tidak, karena isi diacak (enkripsi). Namun daftar PIN/sandi tetap jangan ditaruh di sana."],
+     ["Mana saja kunci akun Anda?","Kata sandi, kode OTP, dan PIN. Email & nomor HP cuma nomor loker."],
+     ["SMS dari nama Bank Anda minta klik link tarif Rp 150.000/bulan - percaya?","Tidak. Nama pengirim bisa dipalsukan. Lihat dia minta apa."],
+     ["Teman lama (Budi) minta kode WhatsApp yang \"salah kirim\" - kirim?","Jangan. Itu kunci WhatsApp Anda sendiri; akun Budi kemungkinan sedang dibajak."],
+     ["Telepon bersuara persis saya minta transfer mendadak - pasti saya?","Belum tentu, AI bisa meniru suara. Tutup lalu telepon nomor biasa."]
+   ],
+   glossary: [["Enkripsi","Isi data diacak supaya tidak terbaca kalau dicuri."],["Phishing","Pesan atau telepon palsu yang memancing kunci Anda."],["IASC","Pusat laporan penipuan keuangan milik OJK (iasc.ojk.go.id)."]] },
+ { no: 4, title: "Kunci kedua",
+   short: "Supaya akun susah dicuri",
+   about: "Kata sandi itu kunci akun Google Anda, dan kunci bisa dicuri. Hari ini kita pasang kunci kedua: kalau ada yang login, Google bertanya dulu ke HP Anda.",
+   rule: "Satu kunci dicuri, lokernya tetap tertutup.",
+   slides: [
+     {"type":"cover","title":"Satu kunci dicuri, lokernya tetap tertutup.","art":"lokerDua"},
+     {"title":"Pertemuan lalu: Google jaga gedungnya, Anda jaga ...","ask":"Lanjutannya?","steps":[{"takeaway":"kuncinya.","text":"Kata sandi, kode OTP, PIN. Diketik boleh, disebutkan jangan."}]},
+     {"title":"Maling tahu kata sandi Google Anda. Dia bisa masuk?","art":"duaKunci","ask":"Menurut Anda?","steps":[{"cards":[["Kuncinya cuma satu","Bisa. Dia ketik kata sandinya, lalu masuk."],["Kuncinya dua","Belum. Google bertanya dulu ke HP Anda."]]},{"text":"Kata sandi bisa dicuri dari jauh. HP Anda ada di tangan Anda. Namanya Verifikasi 2 Langkah (2-Step Verification)."}]},
+     {"title":"Tiba-tiba HP Anda bertanya begini","prompt":"Mencoba login? · Windows, dekat Medan · Baru saja  [ Ya ]  [ Tidak ]","ask":"Padahal Anda tidak sedang login. Tekan apa?","steps":[{"text":"Tidak (No, don't allow). Ada orang yang sudah tahu kata sandi Anda dan sedang mencoba masuk. Habis itu, ganti kata sandinya."},{"takeaway":"Tidak merasa login? Tekan Tidak.","text":"Ya (Yes, it's me) cuma untuk login yang Anda mulai sendiri, bukan lewat link kiriman orang."}]},
+     {"title":"Pertanyaannya muncul 20 kali, lalu ada telepon","prompt":"\"Ini dari Google. Tekan Ya saja, nanti berhenti sendiri.\"","ask":"Anda tekan Ya?","steps":[{"danger":"Jangan!","text":"Malingnya menunggu Anda capek. Sekali Anda tekan Ya, dia masuk."},{"text":"Google tidak pernah menelepon untuk minta Anda menekan Ya. Tutup teleponnya, tekan Tidak, lalu ganti kata sandinya."}]},
+     {"title":"HP hilang. Masih bisa masuk ke akun?","ask":"Menurut Anda?","steps":[{"takeaway":"Masih, kalau Anda punya kode cadangan.","text":"Sepuluh kode dari Google, masing-masing sekali pakai. Satu kode bisa menggantikan HP Anda."},{"text":"Cetak sebelum HP hilang, lalu simpan bersama paspor atau surat penting. Jangan difoto dan jangan dikirim ke siapa pun."}]},
+     {"title":"Seberapa ampuh kunci kedua ini?","prompt":"Google memasangnya di lebih dari 150 juta akun. Akun yang dibajak turun berapa banyak?","ask":"Sedikit, separuh, atau habis?","steps":[{"takeaway":"Separuh.","text":"Tidak habis. Jadi aturan yang kemarin tetap berlaku: diketik boleh, disebutkan jangan."}]},
+     {"title":"Tes 1: pasang kunci kedua di akun Google Anda","numbered":["Buka myaccount.google.com, lalu Keamanan & login (Security & sign-in).","Cek Nomor telepon pemulihan (Recovery phone). Masih nomor Anda?","Buka Verifikasi 2 Langkah (2-Step Verification). Kalau belum aktif, aktifkan dan ikuti petunjuk di layar.","Di halaman yang sama, buka Kode cadangan (Backup codes), lalu Cetak (Print)."]},
+     {"title":"Tes 2: uji kunci kedua di jendela samaran","numbered":["Di PC, tekan Ctrl + Shift + N (jendela samaran yang belum kenal Anda).","Login ke akun Google Anda di situ. Ketik sendiri kata sandinya.","HP Anda bertanya. Baca dulu, lalu tekan Ya (Yes, it's me). Kali ini memang Anda yang mulai.","Kunci layar HP sudah aktif? HP Anda sekarang jadi kunci juga.","Kode cadangannya sudah di kertas? Baru selesai."]},
+     {"type":"quiz","title":"Jam dua pagi HP bertanya: ada yang login. Lalu?","right":"A","options":[["A","Tidak, lalu ganti kata sandinya","Dia tertahan, dan kata sandi yang bocor tidak berguna lagi."],["B","Ya, supaya pertanyaannya cepat hilang","Itu yang ditunggu malingnya."],["C","Diamkan saja, besok baru dilihat","Dia memang belum masuk, tapi kata sandi Anda sudah bocor."]]},
+     {"type":"quiz","title":"Kode cadangan enaknya disimpan di mana?","right":"C","options":[["A","Di galeri foto HP Anda","Kalau HP-nya hilang, kodenya ikut hilang."],["B","Di chat WhatsApp dengan saya","Akun WhatsApp saya juga bisa dibajak orang."],["C","Di kertas, bersama surat penting","Maling dari jauh tidak bisa mengambil kertas."]]},
+     {"title":"Jadi, kenapa pakai dua kunci?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Satu kunci dicuri, lokernya tetap tertutup. Tidak merasa login? Tekan Tidak.","text":"Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita taruh file pertama di loker itu."}]}
+   ],
+   qa: [
+     ["Maling tahu kata sandi, kuncinya cuma satu - bisa masuk?","Bisa. Karena itu dipasang kunci kedua (Verifikasi 2 Langkah) lewat HP."],
+     ["Tidak sedang login, HP bertanya \"Mencoba login?\" - tekan apa?","Tidak (No, don't allow), lalu ganti kata sandinya."],
+     ["Muncul 20 kali lalu telepon \"Google\" suruh tekan Ya - tekan?","Tetap Tidak. Malingnya menunggu Anda capek."],
+     ["HP hilang - masih bisa masuk?","Masih, pakai satu dari sepuluh kode cadangan yang sudah dicetak di kertas."]
+   ],
+   glossary: [["Verifikasi 2 Langkah","Login butuh kata sandi dulu, lalu HP Anda ditanya."],["Kode cadangan","Sepuluh kode sekali pakai di kertas sebagai pengganti HP bila hilang."],["Jendela samaran (Incognito)","Jendela browser yang belum menyimpan login Anda."]] },
+ { no: 5, title: "Taruh file di Drive",
+   short: "Simpan foto dan file",
+   about: "Di akun Google Anda ada tempat untuk menyimpan file, namanya Google Drive. Menaikkan file ke sana disebut upload. Hari ini kita coba dari HP dan dari PC, dan kita lihat apa yang terjadi dengan file aslinya.",
+   rule: "Yang naik cuma salinannya.",
+   slides: [
+     {"type":"cover","title":"File pertama masuk loker.","art":"lokerTerbuka"},
+     {"title":"Pertemuan lalu: satu kunci dicuri, lokernya tetap ...","ask":"Lanjutannya?","steps":[{"takeaway":"tertutup.","text":"Masih ada kunci kedua, yaitu HP Anda. Tidak merasa login? Tekan Tidak."}]},
+     {"title":"Anda upload daftar harga ke Drive. Yang di PC ke mana?","art":"naik","ask":"Upload itu menaikkan file ke internet. Menurut Anda, file di PC ke mana?","steps":[{"takeaway":"Tetap di PC. Yang naik cuma salinannya.","text":"Seperti foto yang Anda kirim lewat WhatsApp. Di galeri, fotonya masih ada."}]},
+     {"title":"Bulan depan PC itu rusak. Daftar harganya hilang?","ask":"Menurut Anda?","steps":[{"takeaway":"Tidak. Buka saja dari HP.","text":"Salinannya ada di komputer Google. Orang menyebutnya cloud. Bukan awan, cuma komputer di gedung yang dijaga Google."}]},
+     {"title":"Harga naik, Anda ubah file di PC. Yang di Drive ikut?","art":"duaSalinan","ask":"Kemarin dua-duanya Rp 85.000. Di PC sekarang Rp 90.000. Di Drive ikut naik atau tetap?","steps":[{"cards":[["Di PC (baru)","Kursi, Rp 90.000"],["Di Drive (lama)","Masih Rp 85.000"]],"text":"Tidak ikut. Sekarang filenya dua, dan isinya beda."},{"takeaway":"Mau sama lagi? Upload ulang dari PC."}]},
+     {"title":"Salah pilih, yang naik malah foto keluarga. Hapus yang mana?","ask":"Yang di Drive, atau yang di PC?","steps":[{"takeaway":"Yang di Drive.","text":"Yang di PC tidak ikut hilang, karena itu file lain."},{"text":"Ada yang sempat lihat? Tidak, isi Drive tertutup sampai Anda membagikannya. Salah hapus? Drive menyimpannya 30 hari di Sampah (Trash)."}]},
+     {"title":"Kalau Anda hapus foto di Google Foto?","ask":"Google Foto (Google Photos) itu aplikasi album foto, beda dengan Drive. Yang di HP masih ada?","steps":[{"danger":"Ikut hilang!","text":"Google Foto tersambung ke galeri HP Anda, Drive tidak. Jadi foto yang masih mau disimpan jangan dihapus di Google Foto."}]},
+     {"title":"Mana yang jangan ditaruh di Drive?","chips":["Daftar harga.xlsx","Catatan PIN.jpg","Nota bensin.jpg"],"ask":"Pilih satu.","steps":[{"danger":"Catatan PIN.jpg","takeaway":"Loker buat file, bukan buat kunci.","text":"Kalau ada maling yang masuk, semua kunci Anda yang lain ikut diambil."},{"text":"Difoto saja juga jangan. Foto di HP bisa naik sendiri ke Google Foto."}]},
+     {"title":"Tes 1: kirim satu foto dari HP ke Drive","numbered":["Foto gelas di meja pakai HP Anda (benda lain boleh, asal bukan rahasia).","Buka aplikasi Google Drive. Ketuk tanda + di kanan bawah, lalu Upload (atau Upload file di iPhone).","Pilih foto tadi, ketuk Upload sekali lagi, lalu tunggu sampai selesai.","Buka galeri. Foto yang di HP masih ada?"]},
+     {"title":"Tes 2: ubah file di PC, lihat isi Drive","numbered":["Buka drive.google.com, login, lalu klik Drive Saya (My Drive). Foto dari HP sudah ada di sana?","Klik Baru (New), lalu Upload file (File upload). Pilih \"Daftar harga\" di folder Latihan upload, lalu Buka (Open).","Buka Daftar harga yang di PC. Ubah satu harga, tekan Ctrl + S, lalu tutup filenya.","Klik dua kali Daftar harga yang di Drive. Harganya ikut berubah?","Kembali ke Drive. Upload ulang Daftar harga, lalu buka lagi. Sekarang sama?"]},
+     {"type":"quiz","title":"Anda hapus daftar harga di Drive. Yang di PC?","right":"A","options":[["A","Tetap ada, itu file lain","Yang di Drive cuma salinannya."],["B","Ikut terhapus saat itu juga","Itu terjadi di Google Foto. Drive tidak menyentuh file di PC Anda."],["C","Hilang sesudah tiga puluh hari","Tiga puluh hari itu untuk yang di Sampah Drive. Yang di PC tidak disentuh."]]},
+     {"type":"quiz","title":"Di PC sudah Rp 90.000. Kenapa di Drive masih Rp 85.000?","right":"C","options":[["A","Drive memperbarui filenya seminggu sekali","Drive tidak pernah mengecek PC Anda. Dia menunggu Anda upload."],["B","Internetnya lambat, tunggu sampai besok","Ditunggu sebulan pun tetap Rp 85.000."],["C","Filenya dua, yang berubah satu","Mau sama lagi? Upload ulang dari PC."]]},
+     {"title":"Jadi, sesudah upload, file Anda ada di mana saja?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Yang naik cuma salinannya. Loker buat file, bukan buat kunci.","text":"Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya: siapa saja yang boleh melihat isi loker Anda."}]}
+   ],
+   qa: [
+     ["Upload daftar harga ke Drive - file di PC ke mana?","Tetap di PC. Yang naik ke Drive cuma salinannya."],
+     ["PC rusak bulan depan - daftar harga hilang?","Tidak. Salinannya masih ada di Google Drive dan bisa dibuka dari HP."],
+     ["Ubah harga di PC - yang di Drive ikut berubah?","Tidak. Sekarang ada dua file terpisah. Upload ulang dari PC supaya sama lagi."],
+     ["Salah upload foto keluarga - hapus yang mana?","Yang di Drive. Yang di PC tidak ikut hilang, dan orang lain tidak melihat isinya."],
+     ["Hapus foto di Google Foto - yang di HP masih ada?","Ikut hilang, karena Google Foto tersambung ke galeri HP (beda dengan Drive)."]
+   ],
+   glossary: [["Upload","Menaikkan salinan file ke internet."],["Google Drive","Tempat menyimpan file di akun Google Anda."],["Cloud","Komputer milik perusahaan seperti Google yang dipakai lewat internet."]] }
 ];
 
-/* ===== 3. Interactive State & Rendering ===== */
+{
+const $ = (id) => document.getElementById(id), main = $('main'), next = $('next'), back = $('back');
+const live = location.hostname.endsWith('github.io');
+const PDF = live ? 'pdf/' : 'https://aldi-ang.github.io/belajar-ai-dasar/pdf/';
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
-const shortTitles = ['Apa itu AI', 'File & folder', 'Jaga kunci', 'Kunci kedua', 'Google Drive'];
-const state = { lessonIdx: 0, mode: 'slides', slideIdx: 0, step: 0, showCue: false, quizPicked: {}, qaOpen: {} };
-const $ = (id) => document.getElementById(id);
-const L = () => LESSONS[state.lessonIdx];
-const S = () => L().slides[state.slideIdx];
-const maxStep = (s) => (s.steps && s.steps.length) ? s.steps.length : 0;
+// What this browser remembers: the page where he stopped and the lessons he finished
+const KEY = 'belajar-ai-dasar';
+let mem = { last: '', done: [] };
+try { mem = { ...mem, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* no memory: the page still works */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* same */ } };
+const opened = {}, picked = {}; // per page: how many answers are open, and which option he pressed
 
-function syncHash() { try { history.replaceState(null, '', '#p' + L().no); } catch {} }
-function loadHash() { const m = location.hash.match(/^#p([1-5])$/i); if (m) state.lessonIdx = Number(m[1]) - 1; }
-
-// Build header tabs ONCE (zero flicker on step/slide change!)
-function initChrome() {
-  $('lesson-tabs').innerHTML = LESSONS.map((l, i) =>
-    '<button type="button" class="tab" role="tab" data-l="' + i + '">P' + l.no + ' · ' + shortTitles[i] + '</button>'
-  ).join('');
-  $('lesson-tabs').querySelectorAll('button').forEach((b) => {
-    b.onclick = () => {
-      if (state.lessonIdx === +b.dataset.l) return;
-      state.lessonIdx = +b.dataset.l; state.slideIdx = 0; state.step = 0;
-      syncHash(); syncChrome(); renderView();
-    };
-  });
-  const modes = [['slides', 'Slide'], ['ringkasan', 'Ringkasan & PDF'], ['guru', 'Contekan']];
-  $('mode-tabs').innerHTML = modes.map(([k, lbl]) =>
-    '<button type="button" class="mode-btn" role="tab" data-m="' + k + '">' + lbl + '</button>'
-  ).join('');
-  $('mode-tabs').querySelectorAll('button').forEach((b) => {
-    b.onclick = () => {
-      if (state.mode === b.dataset.m) return;
-      state.mode = b.dataset.m;
-      if (state.mode !== 'slides') state.showCue = false;
-      syncChrome(); renderView();
-    };
-  });
+// The address keeps the place (#p2-5 = lesson 2, page 5), so the Back button of the phone works too
+const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
+function route() {
+  const m = location.hash.match(/^#p(\d+)(?:-(\d+|selesai|soal|kata))?$/), l = m && LESSONS[m[1] - 1];
+  if (!l) return home();
+  if (m[2] === 'selesai') return ending(l);
+  if (m[2] === 'soal') return questions(l);
+  if (m[2] === 'kata') return words(l);
+  if (!m[2]) for (const k of Object.keys(opened).concat(Object.keys(picked))) if (k.startsWith(`#p${l.no}-`)) { delete opened[k]; delete picked[k]; }
+  page(l, Math.min(Math.max(+(m[2] || 1), 1), l.slides.length) - 1);
 }
 
-function syncChrome() {
-  const cur = L();
-  document.body.classList.toggle('in-slides', state.mode === 'slides');
-  $('head-sub').textContent = 'P' + cur.no + ': ' + cur.title + ' · ' + cur.rule;
-  $('lesson-tabs').querySelectorAll('button').forEach((b) => {
-    const on = +b.dataset.l === state.lessonIdx;
-    b.setAttribute('aria-selected', String(on));
-    if (on && b.scrollIntoView) b.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
-  });
-  $('mode-tabs').querySelectorAll('button').forEach((b) => {
-    b.setAttribute('aria-selected', String(b.dataset.m === state.mode));
-  });
-  $('d-cue').style.display = state.mode === 'slides' ? '' : 'none';
-  $('dock').hidden = state.mode !== 'slides';
-  syncCue();
+function show(html, { kind = '', where = '', done = 0, step = 0 } = {}) {
+  main.className = `card ${kind}`; main.dataset.step = step; main.innerHTML = html;
+  $('top').hidden = !where; $('where').innerHTML = where; $('top').style.setProperty('--done', `${done}%`);
+  $('bottom').hidden = true; document.body.className = '';
+  main.focus({ preventScroll: true }); scrollTo(0, 0);
 }
 
-function syncCue() {
-  const show = state.mode === 'slides' && state.showCue;
-  $('cue-drawer').hidden = !show;
-  $('d-cue').setAttribute('aria-pressed', String(show));
-  $('m-cue').setAttribute('aria-pressed', String(show));
-  if (show) {
-    const cur = L(), s = S();
-    $('cue-title').textContent = 'Contekan · Slide ' + (state.slideIdx + 1) + '/' + cur.slides.length + ' (' + s.menit + ' menit)';
-    $('cue-body').textContent = s.guru;
-  }
+// The green button: "Ke bawah" while something is still hidden below, then its own word. Without a word it disappears at the end.
+let word = '', then = null;
+const down = () => { const last = [...main.children].filter((e) => e.offsetHeight).pop().getBoundingClientRect(), pic = [...main.children].filter((e) => e.offsetHeight).pop().tagName === 'FIGURE'; return last.bottom - $('bottom').getBoundingClientRect().top > (pic ? 60 : 8); };
+const roll = (by) => { scrollBy({ top: by, behavior: calm.matches ? 'instant' : 'smooth' }); sign(); };
+function sign() {
+  if ($('bottom').hidden) return;
+  const more = down(); next.hidden = !more && !word;
+  next.innerHTML = more ? 'Ke bawah <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>' : word;
+}
+next.onclick = () => { if (down()) roll($('bottom').getBoundingClientRect().top - $('top').getBoundingClientRect().bottom - 70); else if (then) then(); };
+addEventListener('scroll', sign, { passive: true }); addEventListener('resize', sign);
+function buttons(goBack, goNext = null) { document.body.className = 'reading'; $('bottom').hidden = false; back.onclick = goBack; then = goNext; word = ''; }
+
+// Bring something new into view, between the two bars
+function bring(el) {
+  const r = el.getBoundingClientRect(), high = $('top').offsetHeight + 12, low = innerHeight - $('bottom').offsetHeight - 16;
+  const by = r.top < high ? r.top - high : r.bottom > low ? Math.min(r.bottom - low, r.top - high) : 0;
+  if (by) roll(by); else sign();
 }
 
-function renderStepInner(st) {
+/* ---------- pieces ---------- */
+const each = (list, f) => list.map(f).join('');
+const paragraphs = (t) => each(t.split('\n\n'), (p) => `<p>${p}</p>`);
+const written = (t) => `<p class="written">${t.replace(/^\[(.+?)\]\s*/, '<b>$1</b>')}</p>`;
+const boxes = (list) => each(list, ([t, d]) => `<div class="box"><b>${t}</b>${d}</div>`);
+const plain = (list) => `<ul class="plain">${each(list, (x) => `<li>${x}</li>`)}</ul>`;
+const sites = (t) => t.replace(/\b(gemini|drive|myaccount)\.google\.com/g, '<a href="https://$&">$&</a>');
+const link = (href, text, kind = '') => `<a class="btn ${kind}" href="${href}">${text}</a>`;
+
+function answer(s) {
   let h = '';
-  if (st.highlight) h += '<div><span class="highlight">' + st.highlight + '</span></div>';
-  if (st.danger) h += '<div class="danger">' + st.danger + '</div>';
-  if (st.takeaway) h += '<p class="takeaway">' + st.takeaway + '</p>';
-  if (st.quote) h += '<div class="sheet">' + st.quote + '</div>';
-  if (st.type === 'bars') {
-    h += '<div class="bars">' + st.items.map(([w, p], idx) =>
-      '<div class="bar-row' + (idx === 0 ? ' top' : '') + '"><span>' + w + '</span><div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div><span style="text-align:right">' + p + '%</span></div>'
-    ).join('') + '<p class="src-note">Angka contoh ilustrasi.</p></div>';
-  }
-  if (st.bullets) h += '<div class="mini-grid cols-2">' + st.bullets.map((x) => '<div class="mini-card"><b>' + x + '</b></div>').join('') + '</div>';
-  if (st.cards) h += '<div class="mini-grid cols-3">' + st.cards.map(([t, d]) => '<div class="mini-card"><b>' + t + '</b><span>' + d + '</span></div>').join('') + '</div>';
-  if (st.text) h += '<p class="body-p">' + st.text + '</p>';
+  if (s.highlight) h += `<p class="key">${s.highlight}</p>`;
+  if (s.danger) h += `<p class="danger">${s.danger}</p>`;
+  if (s.takeaway) h += `<p class="main-line">${s.takeaway}</p>`;
+  if (s.quote) h += written(s.quote);
+  if (s.items) h += `<ul class="bars">${each(s.items, ([w, p]) => `<li><span>${w}</span><i style="width:${p}%"></i><span>${p}%</span></li>`)}</ul><p class="hint">Angkanya cuma contoh.</p>`;
+  if (s.bullets) h += plain(s.bullets);
+  if (s.cards) h += boxes(s.cards);
+  if (s.text) h += paragraphs(s.text);
   return h;
 }
 
-// Renders the current slide card ONCE per slide change (NEVER called on step reveal or quiz tap!)
-function mountSlide() {
-  const cur = L(), s = S(), total = cur.slides.length, ms = maxStep(s);
-  const qKey = cur.no + '-' + state.slideIdx;
+/* ---------- one page of a lesson ---------- */
+function page(l, i) {
+  const s = l.slides[i], id = `#p${l.no}-${i + 1}`, steps = s.steps || [], total = l.slides.length;
+  const guess = steps.length > 0 && !s.bullets && !!(s.ask || s.title.endsWith('?'));
+  let at = opened[id] || 0;
+  const ask = (s.ask ? `<p class="ask">${s.ask}</p>` : '') + (guess ? `<p class="hint" id="hint">${/^Ceritakan/.test(s.ask) ? 'Kalau sudah,' : 'Tebak dulu, baru'} tekan <b>Lihat jawaban</b>.</p>` : '');
+  let h = i ? '' : `<p class="lesson">Pelajaran ${l.no}: ${l.title}</p>`;
+  h += `<h1>${s.title}</h1>`;
+  if (i === 0) h += paragraphs(l.about); else if (s.sub) h += `<p>${s.sub}</p>`;
+  if (s.table) h += ask;
+  if (s.prompt) h += written(s.prompt);
+  if (s.promptHtml) h += written(s.promptHtml);
+  if (s.quotes) h += each(s.quotes, written);
+  if (s.chips) h += `<ul class="names">${each(s.chips, (c) => `<li>${c}</li>`)}</ul>`;
+  if (s.bullets) h += plain(s.bullets);
+  if (s.cards) h += boxes(s.cards);
+  if (s.text) h += paragraphs(s.text);
+  if (s.numbered) h += `<ol class="steps">${each(s.numbered, (x) => `<li>${sites(x)}</li>`)}</ol>`;
+  if (s.table) h += `<ul class="messages">${each(s.table, ([from, m, a]) => `<li><b>${from}</b><p>${m}</p><em class="${a === 'Percaya' ? 'ok' : ''}">${a}</em></li>`)}</ul>`;
+  if (s.takeaway) h += `<p class="main-line">${s.takeaway}</p>`;
+  if (s.art) h += `<figure${s.pcOnly ? ' class="pc-only"' : ''}>${ART[s.art]()}</figure>`;
+  if (!s.table) h += ask;
+  if (s.type === 'quiz') h += `<p class="hint">Tekan satu jawaban.</p><div class="options">${each(s.options, ([k, t]) => `<button class="btn" type="button" data-k="${k}"><b>${k}</b>${t}</button>`)}</div><p class="note" id="note" aria-live="polite" hidden></p>`;
+  h += each(steps, (x) => `<div class="answer" aria-live="polite" hidden>${answer(x)}</div>`);
+  show(h, { kind: s.art ? 'with-art' : '', where: `<span>Halaman </span>${i + 1} dari ${total}`, done: (i + 1) / total * 100, step: at });
+  mem.last = id; save();
 
-  let body = '';
-  if (s.sub) body += '<p class="slide-sub">' + s.sub + '</p>';
-  if (s.prompt) body += '<div class="sheet">' + s.prompt + '</div>';
-  if (s.promptHtml) body += '<div class="sheet">' + s.promptHtml + '</div>';
-  if (s.quotes) body += s.quotes.map((q) => '<div class="sheet">' + q + '</div>').join('');
-  if (s.chips) body += '<div class="chips">' + s.chips.map((c) => '<span class="chip">' + c + '</span>').join('') + '</div>';
-  if (s.bullets) body += '<div class="mini-grid cols-2">' + s.bullets.map((x) => '<div class="mini-card"><b>' + x + '</b></div>').join('') + '</div>';
-  if (s.cards) body += '<div class="mini-grid cols-3">' + s.cards.map(([t, d]) => '<div class="mini-card"><b>' + t + '</b><span>' + d + '</span></div>').join('') + '</div>';
-  if (s.text) body += s.text.split('\n\n').map((p) => '<p class="body-p">' + p + '</p>').join('');
-  if (s.numbered) body += '<ol class="steps-ol">' + s.numbered.map((x, i) => '<li><b>' + (i + 1) + '</b><div>' + x + '</div></li>').join('') + '</ol>';
-  if (s.table) {
-    body += '<div style="overflow-x:auto"><table class="enam-tbl"><thead><tr><th>Dari</th><th>Isi pesan</th><th>Sikap</th></tr></thead><tbody>'
-      + s.table.map(([f, m, a]) => '<tr><td>' + f + '</td><td class="msg">' + m + '</td><td class="ans-cell" data-ok="' + (a === 'Percaya' ? '1' : '0') + '"><span class="ans-wait">Tebak dulu...</span><span class="ans-val">' + a + '</span></td></tr>').join('')
-      + '</tbody></table></div>';
-  }
-
-  // Stack Question (step 0) and Revealed Steps (step >= 1) in exact same grid area -> ZERO height jump!
-  if (s.ask || (s.steps && s.steps.length)) {
-    const askHtml = s.ask ? '<div class="ask-wrap"><p class="ask-line">' + s.ask + '<span class="ask-hint">Tebak dulu, lalu tekan Buka di bawah.</span></p></div>' : '';
-    const stepsHtml = (s.steps && s.steps.length)
-      ? '<div class="steps-wrap">' + s.steps.map((st, idx) => '<div class="step-block" data-sidx="' + idx + '"><div class="step-block-inner">' + renderStepInner(st) + '</div></div>').join('') + '</div>'
-      : '';
-    body += '<div class="swap-slot">' + askHtml + stepsHtml + '</div>';
-  }
-  if (s.takeaway) body += '<p class="takeaway">' + s.takeaway + '</p>';
+  const blocks = [...main.querySelectorAll('.answer')], label = () => (at < steps.length ? (guess && at === 0 ? 'Lihat jawaban' : 'Lanjut') : i + 1 < total ? 'Lanjut' : 'Selesai');
+  const open = () => { blocks.forEach((b, k) => { b.hidden = k >= at; }); main.dataset.step = at; if (at && $('hint')) $('hint').hidden = true; word = label(); sign(); };
+  buttons(() => go(i ? `#p${l.no}-${i}` : '#awal'), () => {
+    if (at < steps.length) { opened[id] = ++at; open(); bring(s.table ? main.querySelector('.messages') : blocks[at - 1]); return; }
+    go(i + 1 < total ? `#p${l.no}-${i + 2}` : `#p${l.no}-selesai`);
+  });
+  open();
 
   if (s.type === 'quiz') {
-    body += '<div class="quiz" id="quiz-box">' + s.options.map(([k, txt]) =>
-      '<button type="button" class="opt" data-opt="' + k + '"><b>' + k + '</b><span>' + txt + '</span><em></em></button>'
-    ).join('') + '</div><p class="quiz-note" id="quiz-note" aria-live="polite"></p>';
-  }
-
-  const art = s.art ? '<div class="art-stage">' + ART[s.art]() + '</div>' : '';
-
-  $('root').innerHTML =
-    '<div class="prog"><span id="prog-bar"></span></div>'
-    + '<article class="card" id="slide-card" data-step="0">'
-      + '<div class="slide-meta"><span>Pelajaran ' + cur.no + ' · ' + (s.spare ? 'Cadangan' : 'Slide ' + (state.slideIdx + 1) + ' dari ' + total) + '</span><span id="step-meta"></span></div>'
-      + '<div class="slide-scroll" id="slide-scroll"><div class="slide-grid' + (art ? ' has-art' : '') + '"><div><h2 class="slide-title">' + s.title + '</h2><div class="stack">' + body + '</div></div>' + art + '</div></div>'
-      + '<div class="desk-nav">'
-        + '<button type="button" id="d-prev" class="btn">Kembali</button>'
-        + '<div class="dots">' + cur.slides.map((_, i) => '<button type="button" class="dot" data-go="' + i + '"' + (i === state.slideIdx ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>').join('') + '</div>'
-        + '<button type="button" id="d-next" class="btn btn-ink">Lanjut</button>'
-      + '</div>'
-    + '</article>';
-
-  $('d-prev').onclick = prevSlide;
-  $('d-next').onclick = nextSlide;
-  $('root').querySelectorAll('[data-go]').forEach((b) => {
-    b.onclick = () => { if (state.slideIdx === +b.dataset.go) return; state.slideIdx = +b.dataset.go; state.step = 0; mountSlide(); };
-  });
-  $('root').querySelectorAll('[data-opt]').forEach((b) => {
-    b.onclick = () => { state.quizPicked[qKey] = b.dataset.opt; updateQuizInPlace(); };
-  });
-
-  updateStepInPlace();
-  if (s.type === 'quiz') updateQuizInPlace();
-  syncCue();
-}
-
-// IN-PLACE ZERO-FLICKER STEP UPDATE (touches ZERO innerHTML, ZERO layout jump!)
-function updateStepInPlace() {
-  const cur = L(), s = S(), total = cur.slides.length, ms = maxStep(s);
-  const card = $('slide-card');
-  if (!card) return;
-  card.dataset.step = String(state.step);
-  card.querySelectorAll('[data-sidx]').forEach((el) => {
-    el.classList.toggle('show', state.step > +el.dataset.sidx);
-  });
-  $('prog-bar').style.transform = 'scaleX(' + ((state.slideIdx + 1) / total) + ')';
-  $('step-meta').textContent = ms > 0 ? 'Langkah ' + state.step + '/' + ms : (s.type === 'quiz' ? 'Kuis' : 'Materi');
-
-  const atStart = state.slideIdx === 0 && state.step === 0;
-  const atEnd = state.slideIdx === total - 1 && state.step === ms;
-  const nextLabelDesk = state.step < ms ? 'Buka Jawaban' : 'Lanjut';
-  const nextLabelMob = state.step < ms ? 'Buka' : 'Lanjut';
-
-  $('d-prev').disabled = atStart;
-  $('d-next').disabled = atEnd;
-  $('d-next').textContent = nextLabelDesk;
-  $('m-prev').disabled = atStart;
-  $('m-next').disabled = atEnd;
-  $('m-next').textContent = nextLabelMob;
-  $('m-num').textContent = (state.slideIdx + 1) + ' / ' + total;
-}
-
-// IN-PLACE ZERO-FLICKER QUIZ UPDATE
-function updateQuizInPlace() {
-  const cur = L(), s = S(), qKey = cur.no + '-' + state.slideIdx;
-  const picked = state.quizPicked[qKey], solved = picked && picked === s.right;
-  const box = $('quiz-box'), note = $('quiz-note');
-  if (!box || !note) return;
-  box.querySelectorAll('[data-opt]').forEach((btn) => {
-    const k = btn.dataset.opt, me = picked === k, ok = k === s.right;
-    btn.classList.toggle('right', me && ok);
-    btn.classList.toggle('wrong', me && !ok);
-    btn.disabled = !!solved;
-    btn.querySelector('em').textContent = me ? (ok ? 'Betul' : 'Bukan ini') : '';
-  });
-  if (picked) {
-    const f = s.options.find((o) => o[0] === picked);
-    note.textContent = f[2] + (solved ? '' : ' Coba pilihan lain.');
-    note.classList.add('active');
-    note.classList.toggle('right', !!solved);
-  } else {
-    note.textContent = '';
-    note.classList.remove('active', 'right');
+    const mark = () => {
+      const k = picked[id], o = s.options.find((x) => x[0] === k), right = k === s.right; if (!o) return;
+      main.querySelectorAll('[data-k]').forEach((b) => { b.className = `btn ${b.dataset.k === k ? (right ? 'right' : 'wrong') : ''}`; b.disabled = right; });
+      $('note').className = `note ${right ? 'right' : ''}`; $('note').hidden = false;
+      $('note').innerHTML = `<b>${right ? 'Betul.' : 'Bukan ini.'}</b>${o[2]}${right ? '' : ' Coba pilih yang lain.'}`;
+    };
+    main.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { picked[id] = b.dataset.k; mark(); bring($('note')); }; });
+    mark();
   }
 }
 
-function nextSlide() {
-  const s = S();
-  if (state.step < maxStep(s)) { state.step++; updateStepInPlace(); return; }
-  if (state.slideIdx < L().slides.length - 1) { state.slideIdx++; state.step = 0; mountSlide(); }
+/* ---------- start page, end page, questions, words ---------- */
+function home() {
+  const stop = mem.last.match(/^#p(\d+)-(\d+)$/), l = stop && LESSONS[stop[1] - 1];
+  show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
+    ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : ''}
+    <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-5-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
-function prevSlide() {
-  if (state.step > 0) { state.step--; updateStepInPlace(); return; }
-  if (state.slideIdx > 0) { state.slideIdx--; state.step = maxStep(S()); mountSlide(); }
+function ending(l) {
+  const more = LESSONS[l.no]; // the lesson after this one
+  if (!mem.done.includes(l.no)) mem.done.push(l.no); mem.last = ''; save();
+  show(`<svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#0d5232"/><path d="M15 27L23 35L38 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Pelajaran ${l.no} selesai</h1><p>Yang perlu diingat:</p><p class="main-line">${l.rule}</p>
+    ${more ? link(`#p${more.no}`, `Lanjut ke pelajaran ${more.no}<span>${more.title}</span>`, 'go two') : link('#awal', 'Ke daftar pelajaran', 'go')}
+    <h2>Mau mengulang?</h2>${link(`#p${l.no}-soal`, 'Soal untuk besok')}${link(`#p${l.no}-kata`, 'Arti kata baru')}${link(`#p${l.no}`, 'Ulangi dari halaman 1')}
+    <h2>Mau disimpan atau dicetak?</h2>${link(`${PDF}p${l.no}-hp.pdf`, 'Simpan di HP (PDF)')}${link(`${PDF}p${l.no}-cetak.pdf`, 'Cetak di kertas (PDF)')}`,
+  { kind: 'ending', where: `Pelajaran ${l.no}`, done: 100 });
 }
-
-function renderRingkasan() {
-  const cur = L(), n = cur.no;
-  $('root').innerHTML =
-    '<section class="sec"><h2>Inti Pelajaran ' + n + ': ' + cur.rule + '</h2><p class="body-p">' + cur.summary + '</p><span class="offline-pill">Bisa dibuka lagi walau sinyal lemah</span></section>'
-    + '<section class="sec"><h2>Simpan atau Cetak PDF (Pelajaran ' + n + ')</h2><div class="dl-grid">'
-      + '<div class="dl-card"><div><b>Baca di HP (PDF)</b><span>Ringan, huruf besar, langsung ada jawabannya.</span></div><a class="btn btn-green" href="pdf/p' + n + '-hp.pdf" target="_blank" rel="noopener">Buka / Simpan</a></div>'
-      + '<div class="dl-card"><div><b>Kertas Latihan A4 (PDF)</b><span>2 lembar bolak-balik siap cetak di printer.</span></div><a class="btn" href="pdf/p' + n + '-cetak.pdf" target="_blank" rel="noopener">Buka / Cetak</a></div>'
-      + '<div class="dl-card"><div><b>Contekan Pengajar (PDF)</b><span>Panduan 2 halaman untuk pengajar.</span></div><a class="btn" href="pdf/p' + n + '-contekan.pdf" target="_blank" rel="noopener">Buka PDF</a></div>'
-      + '<div class="dl-card"><div><b>Slide Layar Penuh (Laptop)</b><span>Versi panggung 16:9 untuk proyektor atau laptop.</span></div><a class="btn" href="slides/p' + n + '.html" target="_blank" rel="noopener">Buka Slide</a></div>'
-    + '</div><div class="dl-card" style="margin-top:10px;border-color:var(--green);background:var(--green-soft)"><div><b>Buku Saku Lengkap 1-5 (Satu PDF untuk HP)</b><span>Semua 5 pelajaran digabung dalam 1 file ringan (485 KB), enak dikirim lewat WhatsApp.</span></div><a class="btn btn-green" href="pdf/semua-pelajaran-1-5-hp.pdf" target="_blank" rel="noopener">Buka / Simpan</a></div></section>'
-    + '<section class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Latihan Tebak (Ketuk untuk jawab)</h2><button type="button" id="qa-all" class="btn" style="min-height:38px;font-size:14px">Buka semua</button></div>'
-      + cur.qa.map(([q, a], i) => {
-        const k = n + '-' + i, open = !!state.qaOpen[k];
-        return '<div class="qa-item"><button type="button" class="qa-btn" data-qa="' + k + '"><span>' + (i + 1) + '. ' + q + '</span><span class="qa-tag">' + (open ? 'Tutup' : 'Jawab') + '</span></button>' + (open ? '<div class="qa-ans">' + a + '</div>' : '') + '</div>';
-      }).join('') + '</section>'
-    + '<section class="sec"><h2>Istilah penting</h2><dl class="glossary">' + cur.glossary.map(([t, d]) => '<div><dt>' + t + '</dt><dd>' + d + '</dd></div>').join('') + '</dl></section>';
-
-  $('root').querySelectorAll('[data-qa]').forEach((b) => { b.onclick = () => { state.qaOpen[b.dataset.qa] = !state.qaOpen[b.dataset.qa]; renderRingkasan(); }; });
-  $('qa-all').onclick = () => { const anyClosed = cur.qa.some((_, i) => !state.qaOpen[n + '-' + i]); cur.qa.forEach((_, i) => { state.qaOpen[n + '-' + i] = anyClosed; }); renderRingkasan(); };
+function questions(l) {
+  show(`<h1>Soal untuk besok</h1><p>Jawab dulu dalam hati, baru lihat jawabannya.</p><ol class="qa">${each(l.qa, ([q, a], k) => `<li><p class="ask">${k + 1}. ${q}</p><button class="btn" type="button">Lihat jawaban</button><p class="box" hidden>${a}</p></li>`)}</ol>`, { where: `Pelajaran ${l.no}`, done: 100 });
+  buttons(() => go(`#p${l.no}-selesai`)); sign();
+  main.querySelectorAll('.qa button').forEach((b) => { b.onclick = () => { b.hidden = true; b.nextElementSibling.hidden = false; bring(b.nextElementSibling); }; });
+}
+function words(l) {
+  show(`<h1>Arti kata baru</h1><dl class="words">${each(l.glossary, ([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`)}</dl>`, { where: `Pelajaran ${l.no}`, done: 100 });
+  buttons(() => go(`#p${l.no}-selesai`)); sign();
 }
 
-function renderGuru() {
-  const cur = L();
-  const report = [
-    'Hasil Pelajaran ' + cur.no + ' (' + cur.title + '):',
-    '1. Berapa menit?',
-    '2. Pakai PC, HP, atau kertas saja? Mana yang paling enak?',
-    '3. Di bagian mana sempat berhenti atau bingung?',
-    '4. Apa jawabannya waktu ditanya "' + cur.ask + '" (tulis kata-katanya sendiri).',
-    '5. Apa yang ditanyakan tetapi belum ada di contekan?',
-    ...(cur.extra ? ['6. ' + cur.extra] : [])
-  ].join('\n');
-
-  $('root').innerHTML =
-    '<section class="sec"><h2>Persiapan sebelum ketemu</h2><ol class="steps-ol">' + cur.guruPrep.map((p, i) => '<li><b>' + (i + 1) + '</b><div>' + p + '</div></li>').join('') + '</ol></section>'
-    + '<section class="sec"><h2>Panduan per slide</h2><div style="overflow-x:auto"><table class="enam-tbl"><thead><tr><th>Slide</th><th>Menit</th><th>Yang perlu dilakukan</th></tr></thead><tbody>'
-      + cur.slides.map((sl, i) => '<tr><td><b>' + (sl.spare ? 'Cadangan' : i + 1) + '</b></td><td>' + sl.menit + 'm</td><td><b>' + sl.title + '</b><br><span style="color:var(--muted)">' + sl.guru + '</span></td></tr>').join('')
-    + '</tbody></table></div></section>'
-    + '<section class="sec"><h2>Kalau ia bertanya</h2><div class="mini-grid cols-2">' + cur.guruQA.map(([q, a]) => '<div class="mini-card"><b>' + q + '</b><span style="color:var(--green);font-weight:600">"' + a + '"</span></div>').join('') + '</div></section>'
-    + '<section class="sec"><h2>Kalau macet di tengah jalan</h2><div class="mini-grid cols-2">' + cur.guruStuck.map(([q, a]) => '<div class="mini-card"><b>' + q + '</b><span>' + a + '</span></div>').join('') + '</div></section>'
-    + '<section class="sec"><h2>Catatan sesudah mengajar & sumber fakta</h2><p class="src-note">' + cur.sources + '</p><textarea id="rep" class="rep-area" rows="6" readonly>' + report + '</textarea><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="copy-rep" class="btn btn-ink">Salin catatan pertemuan</button><a class="btn" href="pdf/p' + cur.no + '-contekan.pdf" target="_blank" rel="noopener">Unduh Contekan (PDF)</a></div></section>';
-
-  $('copy-rep').onclick = async () => {
-    const btn = $('copy-rep'), box = $('rep');
-    try {
-      if (navigator.clipboard) await navigator.clipboard.writeText(box.value);
-      else { box.focus(); box.select(); document.execCommand('copy'); }
-      btn.textContent = 'Sudah disalin!';
-    } catch { box.focus(); box.select(); btn.textContent = 'Pilih & Salin'; }
-    setTimeout(() => { if ($('copy-rep')) $('copy-rep').textContent = 'Salin catatan pertemuan'; }, 1800);
-  };
-}
-
-function renderView() {
-  if (state.mode === 'slides') mountSlide();
-  else if (state.mode === 'ringkasan') renderRingkasan();
-  else renderGuru();
-}
-
-$('d-cue').onclick = () => { state.showCue = !state.showCue; syncCue(); };
-$('m-cue').onclick = () => { state.showCue = !state.showCue; syncCue(); };
-$('cue-close').onclick = () => { state.showCue = false; syncCue(); };
-$('m-prev').onclick = prevSlide;
-$('m-next').onclick = nextSlide;
-
+// on a PC the arrow keys work too
 addEventListener('keydown', (e) => {
-  if (state.mode !== 'slides' || e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
-  if (e.key === 'Escape' && state.showCue) { state.showCue = false; syncCue(); return; }
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
-  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
-  else if (e.key.toLowerCase() === 'c') { state.showCue = !state.showCue; syncCue(); }
+  if (e.ctrlKey || e.altKey || e.metaKey || $('bottom').hidden) return;
+  if (e.key === 'ArrowRight') next.click(); else if (e.key === 'ArrowLeft') back.click();
 });
-
-let sx = 0, sy = 0, swiping = false;
-addEventListener('touchstart', (e) => {
-  if (state.mode !== 'slides' || e.touches.length !== 1 || e.target.closest('button, a, textarea, table, .cue-drawer')) return;
-  sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
-}, { passive: true });
-addEventListener('touchend', (e) => {
-  if (!swiping || e.changedTouches.length !== 1) return;
-  swiping = false;
-  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (dx < 0) nextSlide(); else prevSlide(); }
-}, { passive: true });
-
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+addEventListener('hashchange', route);
+route();
+if (live && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
-
-loadHash();
-initChrome();
-syncChrome();
-renderView();
 </script>
 </body>
 </html>
