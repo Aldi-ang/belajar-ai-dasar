@@ -210,6 +210,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 .salinan{transition:transform 1100ms var(--move)}
 .slide[data-step="0"] .salinan{transform:var(--asal)}
+.geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+.slide[data-step="0"] .geser{offset-distance:0%}
+.kaca{transition:transform 760ms var(--move)}
+.slide[data-step="0"] .kaca{transform:translate(52px,-30px)}
+.tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+.slide[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+.kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+.slide[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+.layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
+.slide[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
+.palang-kunci{transition:transform 520ms var(--move)}
+.slide[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+.tutup-tanya{transition:opacity 320ms var(--out)}
+.slide:not([data-step="0"]) .tutup-tanya{opacity:0}
 
 /* ---------- TRUE PHONE RESPONSIVE MODE (<768px): fluid vertical deck + flush bottom dock ---------- */
 body.pc.hp-mode{overflow-y:auto;height:auto;min-height:100dvh;padding-bottom:84px}
@@ -476,7 +490,7 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
 </section>
 
 <section class="slide" data-latihan="1" hidden data-menit="7" data-guru="Di iPhone nama tombolnya Upload file. Tunggu sampai proses upload selesai penuh sebelum mengecek galeri.">
-  <h1>Tes 1: dari HP</h1>
+  <h1>Tes 1: kirim satu foto dari HP ke Drive</h1>
   <ol class="langkah" style="margin-top:34px">
     <li><b>1</b><div>Foto gelas di meja pakai HP Anda. Benda lain juga boleh, asal bukan yang rahasia.</div></li>
     <li><b>2</b><div>Buka aplikasi <b>Google Drive</b>. Ketuk tanda <b>+</b> di kanan bawah, lalu <b>Upload</b> (atau <b>Upload file</b> di iPhone).</div></li>
@@ -486,7 +500,7 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
 </section>
 
 <section class="slide" hidden data-menit="9" data-guru="Kalau memakai PC Anda, pakai jendela samaran (Ctrl+Shift+N). Di langkah 5, Drive otomatis mengganti file lama. Kalau ditanya, jangan pilih Keep both files.">
-  <h1>Tes 2: dari PC</h1>
+  <h1>Tes 2: ubah file di PC, lihat isi Drive</h1>
   <ol class="langkah" style="margin-top:28px;gap:14px">
     <li><b>1</b><div>Buka <b>drive.google.com</b>, login, lalu klik <b>Drive Saya</b> (My Drive). Foto dari HP tadi sudah ada di sana?</div></li>
     <li><b>2</b><div>Klik <b>Baru</b> (New), lalu <b>Upload file</b> (File upload). Pilih <b>Daftar harga</b> di folder Latihan upload, lalu <b>Buka</b> (Open).</div></li>

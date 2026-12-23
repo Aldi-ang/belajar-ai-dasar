@@ -210,6 +210,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 .salinan{transition:transform 1100ms var(--move)}
 .slide[data-step="0"] .salinan{transform:var(--asal)}
+.geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+.slide[data-step="0"] .geser{offset-distance:0%}
+.kaca{transition:transform 760ms var(--move)}
+.slide[data-step="0"] .kaca{transform:translate(52px,-30px)}
+.tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+.slide[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+.kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+.slide[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+.layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
+.slide[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
+.palang-kunci{transition:transform 520ms var(--move)}
+.slide[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+.tutup-tanya{transition:opacity 320ms var(--out)}
+.slide:not([data-step="0"]) .tutup-tanya{opacity:0}
 
 /* ---------- TRUE PHONE RESPONSIVE MODE (<768px): fluid vertical deck + flush bottom dock ---------- */
 body.pc.hp-mode{overflow-y:auto;height:auto;min-height:100dvh;padding-bottom:84px}
@@ -451,7 +465,7 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
 </section>
 
 <section class="slide" data-latihan="1" hidden data-menit="7" data-guru="Dia yang kerjakan sendiri di folder Latihan rapikan. File .pdf boleh masuk Surat. File .apk dibiarkan di luar atau dihapus.">
-  <h1>Tes 1: rapikan yang ini</h1>
+  <h1>Tes 1: pisahkan file asli dan jebakan</h1>
   <ol class="langkah" style="margin-top:38px">
     <li><b>1</b><div>Buka folder <b>Latihan rapikan</b>. Isinya lima file.</div></li>
     <li><b>2</b><div>Buat tiga folder: Angka, Surat, Foto. Tekan Ctrl + Shift + N.</div></li>
@@ -461,7 +475,7 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
 </section>
 
 <section class="slide" hidden data-menit="4" data-guru="Pakai HP dia sendiri. Anda hanya melihat kalau dia menunjukkan layarnya.">
-  <h1>Tes 2: lihat HP Anda</h1>
+  <h1>Tes 2: cek file kiriman di WhatsApp Anda</h1>
   <ol class="langkah" style="margin-top:38px">
     <li><b>1</b><div>Buka WhatsApp. Cari tiga file yang pernah dikirim orang.</div></li>
     <li><b>2</b><div>Baca buntutnya sebelum diketuk. Tulis di kertas.</div></li>

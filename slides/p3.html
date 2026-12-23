@@ -210,6 +210,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 .salinan{transition:transform 1100ms var(--move)}
 .slide[data-step="0"] .salinan{transform:var(--asal)}
+.geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+.slide[data-step="0"] .geser{offset-distance:0%}
+.kaca{transition:transform 760ms var(--move)}
+.slide[data-step="0"] .kaca{transform:translate(52px,-30px)}
+.tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+.slide[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+.kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+.slide[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+.layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
+.slide[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
+.palang-kunci{transition:transform 520ms var(--move)}
+.slide[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+.tutup-tanya{transition:opacity 320ms var(--out)}
+.slide:not([data-step="0"]) .tutup-tanya{opacity:0}
 
 /* ---------- TRUE PHONE RESPONSIVE MODE (<768px): fluid vertical deck + flush bottom dock ---------- */
 body.pc.hp-mode{overflow-y:auto;height:auto;min-height:100dvh;padding-bottom:84px}
@@ -499,7 +513,7 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
 </section>
 
 <section class="slide" hidden data-menit="5" data-guru="Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor telepon call center bank (bukan nomor kartu). Sepakati kata rahasia berdua secara lisan saja.">
-  <h1>Tes 2: siapkan sebelum butuh</h1>
+  <h1>Tes 2: pasang pertahanan di HP sebelum kejadian</h1>
   <ol class="langkah" style="margin-top:38px">
     <li><b>1</b><div>Simpan nomor resmi bank Anda di kontak HP. Ambil dari aplikasinya, atau tanya di cabang. Yang di Google Maps dan stiker mesin ATM bisa palsu.</div></li>
     <li><b>2</b><div>Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada "saya" yang menelepon minta uang, tanyakan kata itu.</div></li>

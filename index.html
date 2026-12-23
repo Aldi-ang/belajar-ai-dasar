@@ -111,7 +111,7 @@
     }
     .slide-scroll{
       flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-      padding:14px 16px 16px;
+      padding:11px 16px 12px;
     }
     .slide-grid{display:grid;gap:14px;align-items:start}
     .slide-title{font-size:clamp(21px,5vw,34px);line-height:1.15;letter-spacing:-.022em}
@@ -147,7 +147,7 @@
     .steps-ol{list-style:none;display:grid;gap:8px}
     .steps-ol li{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;padding:9px 11px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule);font-size:15.5px;line-height:1.4}
     .steps-ol li>b{width:26px;height:26px;border-radius:999px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:14px}
-    .bars{display:grid;gap:8px;padding:11px 13px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
+    .bars{display:grid;gap:6px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1.5px solid var(--rule)}
     .bar-row{display:grid;grid-template-columns:96px 1fr 42px;align-items:center;gap:8px;font-size:15px}
     .bar-track{height:14px;border-radius:5px;background:var(--white);border:1px solid var(--rule);overflow:hidden}
     .bar-fill{height:100%;background:#6b7c75}
@@ -191,6 +191,29 @@
     .art-stage svg{display:block;width:100%;height:auto;max-height:240px}
     .salinan{transition:transform 1050ms var(--move)}
     .card[data-step="0"] .salinan{transform:var(--asal)}
+    .geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+    .card[data-step="0"] .geser{offset-distance:0%}
+    .kaca{transition:transform 760ms var(--move)}
+    .card[data-step="0"] .kaca{transform:translate(52px,-30px)}
+    .tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+    .card[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+    .kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+    .card[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+    .layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
+    .card[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
+    .palang-kunci{transition:transform 520ms var(--move)}
+    .card[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+    .tutup-tanya{transition:opacity 320ms var(--out)}
+    .card:not([data-step="0"]) .tutup-tanya{opacity:0}
+    .bar-fill{transform-origin:0 50%;transform:scaleX(0);transition:transform 520ms var(--out)}
+    .step-block.show .bar-fill{transform:scaleX(1)}
+    .step-block.show .bar-row:nth-child(2) .bar-fill{transition-delay:55ms}
+    .step-block.show .bar-row:nth-child(3) .bar-fill{transition-delay:110ms}
+    .step-block.show .bar-row:nth-child(4) .bar-fill{transition-delay:165ms}
+    .step-block .mini-card{opacity:0;transform:translateY(6px);transition:opacity 240ms var(--out),transform 240ms var(--out)}
+    .step-block.show .mini-card{opacity:1;transform:none}
+    .step-block.show .mini-card:nth-child(2){transition-delay:50ms}
+    .step-block.show .mini-card:nth-child(3){transition-delay:100ms}
     .salah-mark{position:relative;display:inline-block;font-weight:700}
     .salah-mark::after{content:"";position:absolute;left:0;right:0;top:54%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 280ms var(--out)}
     .card:not([data-step="0"]) .salah-mark::after{transform:scaleX(1)}
@@ -308,214 +331,494 @@
   </div>
 
 <script>
-/* ===== 1. Pure-JS Isometric Anatomy Illustration Engine (identical geometry to offline course) ===== */
 const ART = (() => {
-  const C = Math.cos(Math.PI / 6), RAD = Math.PI / 180;
-  const INK = '#16211d', GREEN = '#0d5232', RED = '#a8121a', FLOOR = '#d3dad7';
-  const WOOD = ['#d8cdbd', '#c3b49f', '#a39580'], STEEL = ['#93a2ad', '#74848f', '#5a6973'], DARK = ['#46525a', '#2f3a41', '#222b31'];
-  const PAPER = ['#ffffff', '#e6e2d5', '#d6d1c2'], CLOTH = ['#1f8656', '#0d5232', '#0b482c'], KEYS = ['#e9eeec', '#c3cdc9', '#aab7b1'];
-  const CHINA = ['#bfc9c5', '#d3dad7', '#e8edeb', '#fbfcfb'];
+// Style C: real objects, seen from one fixed angle (isometric). Every lesson draws from this one file.
+// World: x goes right-down, y goes left-down, z goes up. Paint far things first, near things last.
+const C = Math.cos(Math.PI / 6), RAD = Math.PI / 180;
+const INK = '#16211d', GREEN = '#0f5a38', RED = '#a8121a';
+const FLOOR = '#d3dad7';
+const WOOD = ['#d8cdbd', '#c3b49f', '#a39580'], STEEL = ['#93a2ad', '#74848f', '#5a6973'], DARK = ['#46525a', '#2f3a41', '#222b31'];
+const PAPER = ['#ffffff', '#e6e2d5', '#d6d1c2'], CLOTH = ['#1f8656', '#0f5a38', '#0b482c'], KEYS = ['#e9eeec', '#c3cdc9', '#aab7b1'];
+const CHINA = ['#bfc9c5', '#d3dad7', '#e8edeb', '#fbfcfb'];
+const BOOKS = [['#e9e4da', '#3d5a73', '#2d4558'], ['#e9e4da', '#7a2f3a', '#5d232c'], ['#e9e4da', '#4f6b5a', '#3b5144'],
+  ['#e9e4da', '#6a7178', '#50565c'], ['#e9e4da', '#c9ced1', '#a9afb3'], ['#e9e4da', '#2b3338', '#1d2327']];
 
-  let ext, ids = 0, zoom = 1;
-  const n = (v) => +v.toFixed(1);
-  const see = (X, Y) => { ext = [Math.min(ext[0], X), Math.min(ext[1], Y), Math.max(ext[2], X), Math.max(ext[3], Y)]; return [n(X), n(Y)]; };
-  const P = (x, y, z = 0) => see((x - y) * C * zoom, ((x + y) / 2 - z) * zoom);
-  const scaled = (k, draw) => { zoom = k; const s = draw(); zoom = 1; return s; };
-  const shape = (pts, fill, stroke = INK, w = 1.4) => `<path d="M${pts.map((p) => p.join(' ')).join('L')}Z" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"`}/>`;
-  const poly = (pts, fill, stroke, w) => shape(pts.map((p) => P(...p)), fill, stroke, w);
-  const line = (a, b, stroke = INK, w = 1.4) => `<path d="M${P(...a).join(' ')}L${P(...b).join(' ')}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
-  const disc = (x, y, z, r, fill, stroke = INK, w = 1.4) => {
-    const [X, Y] = P(x, y, z), rx = r * Math.SQRT2 * C, ry = r * Math.SQRT1_2;
-    see(X - rx, Y - ry); see(X + rx, Y + ry);
-    return `<ellipse cx="${X}" cy="${Y}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}"`}/>`;
+let ext, ids = 0, zoom = 1;
+const n = (v) => +v.toFixed(1);
+const see = (X, Y) => { ext = [Math.min(ext[0], X), Math.min(ext[1], Y), Math.max(ext[2], X), Math.max(ext[3], Y)]; return [n(X), n(Y)]; };
+const P = (x, y, z = 0) => see((x - y) * C * zoom, ((x + y) / 2 - z) * zoom);
+const scaled = (k, draw) => { zoom = k; const s = draw(); zoom = 1; return s; }; // the same object, smaller or bigger; x, y and z inside count in its own size
+const shape = (pts, fill, stroke = INK, w = 1.4) => `<path d="M${pts.map((p) => p.join(' ')).join('L')}Z" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"`}/>`;
+const poly = (pts, fill, stroke, w) => shape(pts.map((p) => P(...p)), fill, stroke, w);
+const line = (a, b, stroke = INK, w = 1.4) => `<path d="M${P(...a).join(' ')}L${P(...b).join(' ')}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+const disc = (x, y, z, r, fill, stroke = INK, w = 1.4) => {
+  const [X, Y] = P(x, y, z), rx = r * Math.SQRT2 * C, ry = r * Math.SQRT1_2;
+  see(X - rx, Y - ry); see(X + rx, Y + ry);
+  return `<ellipse cx="${X}" cy="${Y}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${w}"`}/>`;
+};
+const hull = (pts) => {
+  const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (list) => {
+    const h = [];
+    for (const p of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(p); }
+    h.pop(); return h;
   };
-  const hull = (pts) => {
-    const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    const half = (list) => {
-      const h = [];
-      for (const p of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(p); }
-      h.pop(); return h;
-    };
-    return [...half(s), ...half(s.reverse())];
-  };
-  const box = (x, y, z, w, d, h, [t, l, r], st, sw) =>
-    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t, st, sw)
-    + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l, st, sw)
-    + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r, st, sw);
-  const ring = (x, y, w, d, r, k = 6) => [[x + w - r, y + d - r, 0], [x + r, y + d - r, 90], [x + r, y + r, 180], [x + w - r, y + r, 270]]
-    .flatMap(([cx, cy, a]) => Array.from({ length: k + 1 }, (_, i) => [cx + r * Math.cos((a + 90 * i / k) * RAD), cy + r * Math.sin((a + 90 * i / k) * RAD)]));
-  const flat = (x, y, z, w, d, r, fill, st = 'none', sw = 1) => poly(ring(x, y, w, d, r).map(([a, b]) => [a, b, z]), fill, st, sw);
-  const slab = (x, y, z, w, d, h, r, [t, l, rr], st = INK, sw = 1.4) => {
-    const R = ring(x, y, w, d, r), low = R.map(([a, b]) => P(a, b, z)), top = R.map(([a, b]) => P(a, b, z + h)), edge = hull([...low, ...top]);
-    let s = shape(edge, l, 'none');
-    R.forEach((p, i) => { const j = (i + 1) % R.length, q = R[j]; if (q[1] - p[1] > p[0] - q[0] && q[1] - p[1] > 0) s += shape([low[i], low[j], top[j], top[i]], rr, rr, 0.7); });
-    return s + shape(top, t, st, sw * 0.8) + shape(edge, 'none', st, sw);
-  };
-  const turned = (cx, cy, levels, tones, st = INK, sw = 1.4) => {
-    const pt = (a, z, r) => P(cx + r * Math.cos(a * RAD), cy + r * Math.sin(a * RAD), z), cuts = [0, 0.15, 0.36, 0.64, 0.92, 1], tone = [0, 1, 2, 3, 2];
-    const edge = hull(levels.flatMap(([z, r]) => Array.from({ length: 72 }, (_, i) => pt(i * 5, z, r))));
-    let s = shape(edge, tones[2], 'none');
-    for (let k = 0; k < levels.length - 1; k++) for (let c = 0; c < 5; c++) {
-      const arc = (lv) => Array.from({ length: 9 }, (_, i) => pt(-45 + 180 * (cuts[c] + (cuts[c + 1] - cuts[c]) * i / 8), ...lv));
-      s += shape([...arc(levels[k]), ...arc(levels[k + 1]).reverse()], tones[tone[c]], tones[tone[c]], 0.6);
-    }
-    return s + shape(edge, 'none', st, sw);
-  };
-  const shadow = (x, y, w, d, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], FLOOR, 'none');
-  const wallDisc = (cx, y, cz, r, fill, st, w) => poly(Array.from({ length: 48 }, (_, i) => [cx + Math.cos(i * 7.5 * RAD) * r, y, cz + Math.sin(i * 7.5 * RAD) * r]), fill, st, w);
-  const picture = (label, parts, pad = 6) => {
-    ext = [1e9, 1e9, -1e9, -1e9];
-    const body = parts(), [a, b, c, d] = ext;
-    return `<svg viewBox="${n(a - pad)} ${n(b - pad)} ${n(c - a + 2 * pad)} ${n(d - b + 2 * pad)}" role="img" aria-label="${label}">${body}</svg>`;
-  };
-  function ledger(x, y, z, w = 62, d = 78, h = 18) {
-    const e = '#0a3f27';
-    let s = box(x, y, z, w, d, 3, ['#1c7a4e', GREEN, '#0b482c'], e) + box(x + 3, y + 2, z + 3, w - 5, d - 5, h - 6, ['#fff', '#f4f1e8', '#e6e2d5'], '#6d6a60', 1);
-    for (let i = 1; i < 4; i++) { const k = z + 3 + i * (h - 6) / 4; s += line([x + w - 2, y + 3, k], [x + w - 2, y + d - 4, k], '#aaa595', 0.8) + line([x + 4, y + d - 3, k], [x + w - 3, y + d - 3, k], '#aaa595', 0.8); }
-    const t = z + h;
-    return s + box(x, y, t - 3, w, d, 3, CLOTH, e) + poly([[x + 14, y + 16, t], [x + w - 8, y + 16, t], [x + w - 8, y + d - 28, t], [x + 14, y + d - 28, t]], '#fff', e, 1)
-      + line([x + 19, y + 25, t], [x + w - 13, y + 25, t], e, 2) + line([x + 19, y + 34, t], [x + w - 13, y + 34, t], e, 2) + line([x + 7, y + 1, t], [x + 7, y + d - 1, t], e, 1.2);
+  return [...half(s), ...half(s.reverse())];
+};
+const box = (x, y, z, w, d, h, [t, l, r], st, sw) =>
+  poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t, st, sw)
+  + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l, st, sw)
+  + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r, st, sw);
+const ring = (x, y, w, d, r, k = 6) => [[x + w - r, y + d - r, 0], [x + r, y + d - r, 90], [x + r, y + r, 180], [x + w - r, y + r, 270]]
+  .flatMap(([cx, cy, a]) => Array.from({ length: k + 1 }, (_, i) => [cx + r * Math.cos((a + 90 * i / k) * RAD), cy + r * Math.sin((a + 90 * i / k) * RAD)]));
+const flat = (x, y, z, w, d, r, fill, st = 'none', sw = 1) => poly(ring(x, y, w, d, r).map(([a, b]) => [a, b, z]), fill, st, sw);
+// box with round corners
+const slab = (x, y, z, w, d, h, r, [t, l, rr], st = INK, sw = 1.4) => {
+  const R = ring(x, y, w, d, r), low = R.map(([a, b]) => P(a, b, z)), top = R.map(([a, b]) => P(a, b, z + h)), edge = hull([...low, ...top]);
+  let s = shape(edge, l, 'none');
+  R.forEach((p, i) => { const j = (i + 1) % R.length, q = R[j]; if (q[1] - p[1] > p[0] - q[0] && q[1] - p[1] > 0) s += shape([low[i], low[j], top[j], top[i]], rr, rr, 0.7); });
+  return s + shape(top, t, st, sw * 0.8) + shape(edge, 'none', st, sw);
+};
+// round body: levels are [height, radius] from bottom to top; tones run from the right edge to the left edge
+const turned = (cx, cy, levels, tones, st = INK, sw = 1.4) => {
+  const pt = (a, z, r) => P(cx + r * Math.cos(a * RAD), cy + r * Math.sin(a * RAD), z), cuts = [0, 0.15, 0.36, 0.64, 0.92, 1], tone = [0, 1, 2, 3, 2];
+  const edge = hull(levels.flatMap(([z, r]) => Array.from({ length: 72 }, (_, i) => pt(i * 5, z, r))));
+  let s = shape(edge, tones[2], 'none');
+  for (let k = 0; k < levels.length - 1; k++) for (let c = 0; c < 5; c++) {
+    const arc = (lv) => Array.from({ length: 9 }, (_, i) => pt(-45 + 180 * (cuts[c] + (cuts[c + 1] - cuts[c]) * i / 8), ...lv));
+    s += shape([...arc(levels[k]), ...arc(levels[k + 1]).reverse()], tones[tone[c]], tones[tone[c]], 0.6);
   }
-  function cup(cx, cy, z, drink) {
-    const [X, Y] = P(cx, cy, z), id = `c${++ids}`, y = (v) => n(Y - v), x = (v) => n(X + v);
-    let s = turned(cx, cy, [[z, 32], [z + 6, 52]], CHINA) + disc(cx, cy, z + 6, 52, '#fbfcfb') + disc(cx, cy, z + 5, 34, '#e8edeb', '#aeb9b4', 1);
-    const h = `M${x(38)} ${y(47)}C${x(70)} ${y(54)} ${x(72)} ${y(20)} ${x(30)} ${y(18)}`; see(X + 68, Y);
-    s += `<path d="${h}" fill="none" stroke="${INK}" stroke-width="12.5" stroke-linecap="round"/><path d="${h}" fill="none" stroke="#e8edeb" stroke-width="9.5" stroke-linecap="round"/>`;
-    s += turned(cx, cy, [[z + 6, 20], [z + 14, 26], [z + 34, 33], [z + 56, 36]], CHINA) + disc(cx, cy, z + 56, 36, '#fbfcfb');
-    s += `<clipPath id="${id}">${disc(cx, cy, z + 56, 32.5, '#000', 'none')}</clipPath>` + disc(cx, cy, z + 56, 32.5, '#cfd8d4', INK, 1) + `<g clip-path="url(#${id})">${disc(cx, cy, z + 47, 32, drink, INK, 1)}</g>`;
-    for (const [dx, t] of [[-15, 0], [6, 9]]) s += `<path d="M${x(dx)} ${y(66 + t)}c-9 -10 9 -17 0 -29s9 -17 1 -27" fill="none" stroke="#9db0a8" stroke-width="3.6" stroke-linecap="round"/>`;
+  return s + shape(edge, 'none', st, sw);
+};
+const shadow = (x, y, w, d, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], FLOOR, 'none');
+// circle on a wall that faces left-front (y is fixed)
+const wallDisc = (cx, y, cz, r, fill, st, w) => poly(Array.from({ length: 48 }, (_, i) => [cx + Math.cos(i * 7.5 * RAD) * r, y, cz + Math.sin(i * 7.5 * RAD) * r]), fill, st, w);
+
+const picture = (label, parts, pad = 5) => {
+  ext = [1e9, 1e9, -1e9, -1e9];
+  const body = parts(), [a, b, c, d] = ext;
+  return `<svg viewBox="${n(a - pad)} ${n(b - pad)} ${n(c - a + 2 * pad)} ${n(d - b + 2 * pad)}" role="img" aria-label="${label}">${body}</svg>`;
+};
+
+/* ---------- objects ---------- */
+function shelf(ox, oy) {
+  let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const W = 232, D = 62, H = 221, t = 9, b = (x, y, z, w, d, h, c) => box(ox + x, oy + y, z, w, d, h, c);
+  let s = shadow(ox - 6, oy - 6, W + 36, D + 40) + b(0, 0, 0, t, D, H, WOOD) + b(t, 0, 0, W - 2 * t, 4, H, ['#c3b49f', '#b3a48f', '#a39580']);
+  for (const z of [8, 79, 150]) {
+    s += b(t, 4, z - 8, W - 2 * t, D - 4, 8, WOOD);
+    for (let x = t + 1; x < W - t - 9;) {
+      let bw = 9 + rnd() * 11; if (x + bw > W - t - 10) bw = W - t - 1 - x;
+      const bh = 44 + rnd() * 15, c = BOOKS[Math.floor(rnd() * 6)], bd = 40 + rnd() * 7, yf = oy + 6 + bd, X = ox + x;
+      s += b(x, 6, z, bw, bd, bh, c);
+      for (const [q, w] of [[0.82, 1.5], [0.74, 1], [0.15, 1]]) s += line([X + 1.5, yf, z + bh * q], [X + bw - 1.5, yf, z + bh * q], '#fff', w);
+      for (const q of [0.3, 0.65]) s += line([X + bw * q, oy + 7, z + bh], [X + bw * q, yf - 2, z + bh], '#b9b2a4', 0.8);
+      x += bw + 0.4;
+    }
+  }
+  s += b(W - t, 0, 0, t, D, H, WOOD) + b(-3, -2, H, W + 6, D + 5, 9, WOOD);
+  const g = '#8d7f6b', a = [ox + W, oy + 8, 20], c = [ox + W, oy + D - 8, 20], a2 = [a[0], a[1], H - 14], c2 = [c[0], c[1], H - 14];
+  return s + line(a, a2, g, 1) + line(c, c2, g, 1) + line(a2, c2, g, 1) + line(a, c, g, 1);
+}
+
+function ledger(x, y, z, w = 62, d = 78, h = 18) {
+  const e = '#0a3f27'; let s = box(x, y, z, w, d, 3, ['#1c7a4e', '#0f5a38', '#0b482c'], e) + box(x + 3, y + 2, z + 3, w - 5, d - 5, h - 6, ['#fff', '#f4f1e8', '#e6e2d5'], '#6d6a60', 1);
+  for (let i = 1; i < 4; i++) {
+    const k = z + 3 + i * (h - 6) / 4;
+    s += line([x + w - 2, y + 3, k], [x + w - 2, y + d - 4, k], '#aaa595', 0.8) + line([x + 4, y + d - 3, k], [x + w - 3, y + d - 3, k], '#aaa595', 0.8);
+  }
+  const t = z + h;
+  return s + box(x, y, t - 3, w, d, 3, CLOTH, e) + poly([[x + 14, y + 16, t], [x + w - 8, y + 16, t], [x + w - 8, y + d - 28, t], [x + 14, y + d - 28, t]], '#fff', e, 1)
+    + line([x + 19, y + 25, t], [x + w - 13, y + 25, t], e, 2) + line([x + 19, y + 34, t], [x + w - 13, y + 34, t], e, 2) + line([x + 7, y + 1, t], [x + 7, y + d - 1, t], e, 1.2);
+}
+
+// The right side of the safe is cut away. With `door`, a plate covers the cut and can slide off (class "tutup").
+function safe(ox, oy, { door = false } = {}) {
+  const W = 138, D = 140, H = 164, z = 8, Y = oy + D, yf = Y + 6, X = ox + W, k = 13, id = `potong${++ids}`;
+  let s = shadow(ox - 6, oy - 6, W + 32, D + 32);
+  for (const [a, b] of [[6, 6], [W - 24, 6], [6, D - 24], [W - 24, D - 24]]) s += box(ox + a, oy + b, 0, 18, 18, 8, DARK);
+  s += box(ox, oy, z, W, D, H, STEEL) + box(ox + 11, Y, z + 11, W - 22, 6, H - 22, ['#a9b6bf', '#8797a2', '#5a6973']);
+  s += poly([[ox + 19, yf, z + 19], [X - 19, yf, z + 19], [X - 19, yf, z + H - 19], [ox + 19, yf, z + H - 19]], 'none', '#5a6973');
+  for (const h of [42, H - 64]) s += box(ox + 8, Y + 4, z + h, 6, 5, 22, ['#c9d2d8', '#aab6be', '#74848f']);
+  const cx = ox + W / 2 + 4, cz = z + H / 2 + 6;
+  s += wallDisc(cx, yf, cz, 31, '#c9d2d8') + wallDisc(cx, yf, cz, 25, '#e8edf0') + wallDisc(cx, yf, cz, 8, '#74848f');
+  for (let i = 0; i < 24; i++) { const a = i * 15 * RAD, m = i % 6 ? 22.5 : 20; s += line([cx + Math.cos(a) * m, yf, cz + Math.sin(a) * m], [cx + Math.cos(a) * 25, yf, cz + Math.sin(a) * 25], INK, i % 6 ? 1 : 2); }
+  for (let i = 0; i < 3; i++) { const a = (i * 120 + 28) * RAD; s += line([cx + Math.cos(a) * 7, yf + 2, cz + Math.sin(a) * 7], [cx + Math.cos(a) * 17, yf + 2, cz + Math.sin(a) * 17], INK, 4); }
+  const side = (g) => [[X, oy + g, z + g], [X, Y - g, z + g], [X, Y - g, z + H - g], [X, oy + g, z + H - g]], hole = side(12);
+  s += `<clipPath id="${id}"><path d="M${hole.map((p) => P(...p).join(' ')).join('L')}Z"/></clipPath>` + poly(hole, '#33403a') + `<g clip-path="url(#${id})">`;
+  const xi = ox + k, yb = oy + k, zf = z + k;
+  s += poly([[xi, yb, zf], [xi, Y - k, zf], [xi, Y - k, z + H - k], [xi, yb, z + H - k]], '#dfe6e3') + poly([[xi, yb, zf], [X, yb, zf], [X, yb, z + H - k], [xi, yb, z + H - k]], '#cbd5d1') + poly([[xi, yb, zf], [X, yb, zf], [X, Y - k, zf], [xi, Y - k, zf]], '#eef3f0');
+  s += box(xi, yb, z + 72, W - k - 2, D - 2 * k, 5, ['#f4f7f5', '#b9c5c0', '#a4b2ac']) + ledger(ox + 58, oy + 30, z + 77, 66, 82, 20) + box(ox + 70, oy + 36, zf, 44, 58, 24, KEYS) + line([ox + 92, oy + 36, zf + 24], [ox + 92, oy + 94, zf + 24]);
+  s += '</g>' + poly(hole, 'none', '#fff', 6) + poly(hole, 'none', INK, 1.6);
+  if (door) {
+    const g = side(20); s += `<g class="tutup">${poly(side(7), '#667681', INK, 1.6)}${poly(g, 'none', '#46525a', 1.4)}`;
+    for (const [a, b] of [[14, 14], [D - 14, 14], [14, H - 14], [D - 14, H - 14]]) { const [px, py] = P(X, oy + a, z + b); s += `<ellipse cx="${px}" cy="${py}" rx="2.6" ry="3" fill="#c9d2d8" stroke="${INK}" stroke-width="1"/>`; }
+    s += '</g>';
+  }
+  return s;
+}
+
+function paper(x = 0, y = 0) {
+  let s = shadow(x - 6, y - 6, 252, 322) + box(x, y, 0, 226, 296, 7, PAPER);
+  [180, 150, 184, 120, 176, 160, 184, 140, 170].forEach((w, i) => { s += line([x + 20, y + 30 + i * 28, 7], [x + 20 + w, y + 30 + i * 28, 7], '#5a6973', 5); });
+  return s;
+}
+function lens(cx, cy, mark = 'cek') {
+  const z = 46, r = 66, a = (q, w = 0) => P(cx + q, cy + w, z - 3).join(' ');
+  let s = disc(cx, cy, 7, r + 4, 'rgba(22,33,29,.16)', 'none');
+  s += `<path d="M${a(72)}L${a(196)}" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M${a(72)}L${a(196)}" stroke="${GREEN}" stroke-width="25" stroke-linecap="round"/><path d="M${a(84, -8)}L${a(190, -8)}" stroke="#4aa57a" stroke-width="4" stroke-linecap="round"/>`;
+  see(...P(cx + 212, cy, z - 22));
+  s += disc(cx, cy, z - 6, r + 9, '#5a6973') + disc(cx, cy, z, r + 9, '#c9d2d8') + disc(cx, cy, z, r, '#f7fbf9');
+  const [mx, my] = P(cx, cy, z);
+  if (mark === 'cek') s += `<path d="M${n(mx - 34)} ${n(my - 2)}L${n(mx - 8)} ${n(my + 18)}L${n(mx + 36)} ${n(my - 22)}" fill="none" stroke="${GREEN}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function cup(cx, cy, z, drink, steam = true) {
+  const [X, Y] = P(cx, cy, z), id = `isi${++ids}`, y = (v) => n(Y - v), x = (v) => n(X + v);
+  let s = turned(cx, cy, [[z, 32], [z + 6, 52]], CHINA) + disc(cx, cy, z + 6, 52, '#fbfcfb') + disc(cx, cy, z + 5, 34, '#e8edeb', '#aeb9b4', 1);
+  const h = `M${x(38)} ${y(47)}C${x(70)} ${y(54)} ${x(72)} ${y(20)} ${x(30)} ${y(18)}`; see(X + 68, Y);
+  s += `<path d="${h}" fill="none" stroke="${INK}" stroke-width="12.500" stroke-linecap="round"/><path d="${h}" fill="none" stroke="#e8edeb" stroke-width="9.500" stroke-linecap="round"/>`;
+  s += turned(cx, cy, [[z + 6, 20], [z + 14, 26], [z + 34, 33], [z + 56, 36]], CHINA) + disc(cx, cy, z + 56, 36, '#fbfcfb');
+  s += `<clipPath id="${id}">${disc(cx, cy, z + 56, 32.5, '#000', 'none')}</clipPath>` + disc(cx, cy, z + 56, 32.5, '#cfd8d4', INK, 1) + `<g clip-path="url(#${id})">${drink ? disc(cx, cy, z + 47, 32, drink, INK, 1) : disc(cx, cy, z + 18, 27, '#b7c2bd', '#93a19b', 1)}</g>`;
+  if (steam) {
+    for (const [dx, t] of [[-15, 0], [6, 9]]) s += `<path d="M${x(dx)} ${y(66 + t)}c-9 -10 9 -17 0 -29s9 -17 1 -27" fill="none" stroke="#9db0a8" stroke-width="3.600" stroke-linecap="round"/>`;
     see(X, Y - 134);
-    return s;
   }
-  function laptop(ox, oy, oz, screen) {
-    const W = 236, D = 158, lean = 46, up = 158, h = 11, back = 8;
-    const S = (a, b, off = 0) => [ox + W * a, oy + 4 - lean * b - off * 0.96, oz + h + up * b - off * 0.28];
-    let s = poly([S(0, 0, back), S(1, 0, back), S(1, 1, back), S(0, 1, back)], '#222b31') + poly([S(1, 0), S(1, 0, back), S(1, 1, back), S(1, 1)], '#222b31') + poly([S(0, 1), S(1, 1), S(1, 1, back), S(0, 1, back)], '#5a6973');
-    s += poly([S(0, 0), S(1, 0), S(1, 1), S(0, 1)], '#2f3a41') + poly([S(0.035, 0.05), S(0.965, 0.05), S(0.965, 0.95), S(0.035, 0.95)], '#f7fbf9', INK, 1);
-    const bar = (a0, a1, b0, b1, c) => poly([S(a0, b0), S(a1, b0), S(a1, b1), S(a0, b1)], c, 'none');
-    if (screen) s += screen(S, bar);
-    else {
-      s += bar(0.42, 0.91, 0.75, 0.88, GREEN) + line(S(0.47, 0.815), S(0.86, 0.815), '#fff', 3.4);
-      for (const [a, b] of [[0.62, 0.65], [0.7, 0.575], [0.55, 0.5], [0.66, 0.425], [0.4, 0.35]]) s += line(S(0.09, b), S(a, b), '#5a6973', 3.4);
-      s += poly([S(0.09, 0.12), S(0.91, 0.12), S(0.91, 0.25), S(0.09, 0.25)], '#fff', INK, 1.3) + line(S(0.13, 0.185), S(0.42, 0.185), '#9aa6a1', 3);
-    }
-    s += slab(ox, oy, oz, W, D, h, 9, ['#c9d2d8', '#93a2ad', '#74848f']);
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) {
-      if (r === 4 && c > 2 && c < 10) { if (c === 3) s += box(ox + 17 + 3 * 15.7, oy + 22 + r * 14, oz + h, 7 * 15.7 - 3, 11, 2, DARK, '#16211d', 0.5); continue; }
-      s += box(ox + 17 + c * 15.7, oy + 22 + r * 14, oz + h, 12.7, 11, 2, DARK, '#16211d', 0.5);
-    }
-    return s + flat(ox + 82, oy + 100, oz + h, 74, 46, 5, '#b4c0c7', '#74848f', 1.1);
+  return s;
+}
+
+// wooden block with a word on the side that climbs to the right
+const WORD = { size: 40, h: 84, t: 60 };
+const wide = (word) => [...word].reduce((s, c) => s + ('iljt.,'.includes(c) ? 11.5 : 'mw'.includes(c) ? 34 : 23), 0) + 46;
+function block(x, y, word, z = 0) {
+  const { size, h, t } = WORD, len = wide(word), [X, Y] = P(x + t, y + len / 2, z + h / 2);
+  return box(x, y, z, t, len, h, WOOD) + poly([[x + t, y + 9, z + 11], [x + t, y + len - 9, z + 11], [x + t, y + len - 9, z + h - 11], [x + t, y + 9, z + h - 11]], '#fff', '#6f634f', 1.2)
+    + `<text transform="matrix(${n(C * 1000) / 1000} -.5 0 1 ${X} ${Y})" text-anchor="middle" y="${size * 0.34}" font-size="${size}" font-weight="650" fill="${INK}">${word}</text>`;
+}
+
+function laptop(ox, oy, oz, screen) {
+  const W = 236, D = 158, lean = 46, up = 158, h = 11;
+  let s = '';
+  // screen: a on the width (0..1), b on the height (0..1)
+  const S = (a, b, off = 0) => [ox + W * a, oy + 4 - lean * b - off * 0.96, oz + h + up * b - off * 0.28], back = 8;
+  s += poly([S(0, 0, back), S(1, 0, back), S(1, 1, back), S(0, 1, back)], '#222b31') + poly([S(1, 0), S(1, 0, back), S(1, 1, back), S(1, 1)], '#222b31') + poly([S(0, 1), S(1, 1), S(1, 1, back), S(0, 1, back)], '#5a6973');
+  s += poly([S(0, 0), S(1, 0), S(1, 1), S(0, 1)], '#2f3a41') + poly([S(0.035, 0.05), S(0.965, 0.05), S(0.965, 0.95), S(0.035, 0.95)], '#f7fbf9', INK, 1);
+  const bar = (a0, a1, b0, b1, c) => poly([S(a0, b0), S(a1, b0), S(a1, b1), S(a0, b1)], c, 'none');
+  if (screen) s += screen(S, bar);
+  else {
+  s += bar(0.42, 0.91, 0.75, 0.88, GREEN) + line(S(0.47, 0.815), S(0.86, 0.815), '#fff', 3.4);
+  for (const [a, b] of [[0.62, 0.65], [0.7, 0.575], [0.55, 0.5], [0.66, 0.425], [0.4, 0.35]]) s += line(S(0.09, b), S(a, b), '#5a6973', 3.4);
+  s += poly([S(0.09, 0.12), S(0.91, 0.12), S(0.91, 0.25), S(0.09, 0.25)], '#fff', INK, 1.3) + line(S(0.13, 0.185), S(0.42, 0.185), '#9aa6a1', 3)
+    + poly(Array.from({ length: 24 }, (_, i) => S(0.86 + Math.cos(i * 15 * RAD) * 0.028, 0.185 + Math.sin(i * 15 * RAD) * 0.042)), GREEN, INK, 1);
   }
-  const meja = () => picture('Laptop di meja dengan secangkir kopi dan buku kas', () => {
-    let s = shadow(-46, -66, 440, 300, -76);
-    for (const [x, y] of [[-28, 176], [348, 176], [348, -46]]) s += box(x, y, -76, 14, 14, 62, WOOD);
-    return s + slab(-36, -58, -14, 412, 262, 14, 12, WOOD) + laptop(0, 6, 0) + cup(306, 24, 0, '#3a251b') + ledger(276, 100, 0, 66, 80, 18);
-  });
-  const brankasTutup = () => picture('Brankas tertutup berisi buku kas', () => {
-    const ox = 0, oy = 0, W = 138, D = 140, H = 164, z = 8, Y = oy + D, yf = Y + 6, X = ox + W;
-    let s = shadow(-6, -6, W + 32, D + 32);
-    for (const [a, b] of [[6, 6], [W - 24, 6], [6, D - 24], [W - 24, D - 24]]) s += box(a, b, 0, 18, 18, 8, DARK);
-    s += box(0, 0, z, W, D, H, STEEL) + box(11, Y, z + 11, W - 22, 6, H - 22, ['#a9b6bf', '#8797a2', '#5a6973']);
-    for (const h of [42, H - 64]) s += box(8, Y + 4, z + h, 6, 5, 22, ['#c9d2d8', '#aab6be', '#74848f']);
-    const cx = W / 2 + 4, cz = z + H / 2 + 6;
-    s += wallDisc(cx, yf, cz, 31, '#c9d2d8') + wallDisc(cx, yf, cz, 25, '#e8edf0') + wallDisc(cx, yf, cz, 8, '#74848f');
-    for (let i = 0; i < 3; i++) { const a = (i * 120 + 28) * RAD; s += line([cx + Math.cos(a) * 7, yf + 2, cz + Math.sin(a) * 7], [cx + Math.cos(a) * 17, yf + 2, cz + Math.sin(a) * 17], INK, 4); }
-    const side = (g) => [[X, g, z + g], [X, Y - g, z + g], [X, Y - g, z + H - g], [X, g, z + H - g]];
-    s += poly(side(7), '#667681', INK, 1.6) + poly(side(20), 'none', '#46525a', 1.4);
-    for (const [a, b] of [[14, 14], [D - 14, 14], [14, H - 14], [D - 14, H - 14]]) { const [px, py] = P(X, a, z + b); s += `<ellipse cx="${px}" cy="${py}" rx="2.6" ry="3" fill="#c9d2d8" stroke="${INK}" stroke-width="1"/>`; }
-    return s;
-  });
-  const berkasMeja = () => picture('Baki arsip kayu berisi map Angka, Surat, Foto dan contoh file .xlsx, .pdf, .jpg serta kotak tertutup', () => {
-    const m = n(C * 1000) / 1000;
-    let s = shadow(-16, -12, 326, 232) + slab(-8, -8, 0, 294, 198, 12, 10, WOOD) + flat(4, 4, 12, 270, 174, 6, '#e6dfd3', '#8d7f6b', 1.2);
-    for (const [cx, cy] of [[4, 4], [274, 4], [4, 178], [274, 178]]) s += disc(cx, cy, 12, 2.2, '#8d7f6b', INK, 0.8);
-    s += box(14, 12, 12, 134, 92, 16, WOOD);
-    for (const [fy, tabX, top, left, right, label] of [[18, 22, '#1f8656', GREEN, '#0b482c', 'Angka'], [46, 56, '#74848f', '#5a6973', '#3b474f', 'Surat'], [74, 90, '#a9b6bf', '#8797a2', '#5a6973', 'Foto']]) {
-      s += box(24, fy + 2, 28, 114, 6, 56, PAPER, '#6d6a60', 0.9) + box(tabX, fy + 8, 86, 42, 8, 16, [top, left, right]) + box(20, fy + 8, 26, 120, 10, 60, [top, left, right]);
-      const [tx, ty] = P(tabX + 21, fy + 16, 94);
-      s += `<text transform="matrix(${m} .5 0 1 ${tx} ${ty})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">${label}</text>`;
-    }
-    s += box(18, 118, 12, 116, 54, 5, PAPER, INK, 1.2) + poly([[24, 124, 17], [128, 124, 17], [128, 136, 17], [24, 136, 17]], GREEN, 'none');
-    for (const ry of [144, 153, 162]) s += line([26, ry, 17], [88, ry, 17], '#5a6973', 2) + line([100, ry, 17], [126, ry, 17], GREEN, 2.4);
-    const [ex, ey] = P(76, 130, 17);
-    s += `<text transform="matrix(${m} .5 -${m} .5 ${ex} ${ey})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">.xlsx</text>`;
-    s += box(168, 18, 12, 92, 62, 7, PAPER, INK, 1.3) + poly([[175, 25, 19], [253, 25, 19], [253, 37, 19], [175, 37, 19]], '#46525a', 'none');
-    const [px, py] = P(214, 31, 19);
-    s += `<text transform="matrix(${m} .5 -${m} .5 ${px} ${py})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#fff">.pdf</text>`;
-    for (const ry of [47, 57, 67]) s += line([177, ry, 19], [246, ry, 19], '#74848f', 2.4);
-    s += box(172, 92, 12, 86, 56, 4, PAPER, INK, 1.3) + poly([[178, 98, 16], [252, 98, 16], [252, 142, 16], [178, 142, 16]], '#dce7e2', '#74848f', 1)
-      + poly([[181, 141, 16], [206, 113, 16], [226, 141, 16]], '#5a6973', 'none') + poly([[212, 141, 16], [233, 119, 16], [251, 141, 16]], '#3b474f', 'none') + disc(239, 109, 16, 6, '#ffffff', '#5a6973', 1);
-    s += box(150, 148, 12, 52, 34, 24, DARK, INK, 1.4) + box(170, 182, 20, 12, 4, 8, STEEL, INK, 1);
-    const [qx, qy] = P(176, 165, 36);
-    return s + `<text transform="matrix(${m} .5 -${m} .5 ${qx} ${qy})" text-anchor="middle" y="6" font-size="18" font-weight="700" fill="#fff">?</text>`;
-  });
-  const ROW = { w: 60, h: 94, g: 6, D: 62 };
-  function inside(x, z, w, h, D) {
-    const id = `d${++ids}`, deep = D - 44, hole = [[x, D, z], [x + w, D, z], [x + w, D, z + h], [x, D, z + h]];
-    return `<clipPath id="${id}"><path d="M${hole.map((p) => P(...p).join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#${id})">`
-      + poly([[x, deep, z], [x + w, deep, z], [x + w, deep, z + h], [x, deep, z + h]], '#3b474f', 'none') + poly([[x, deep, z], [x, D, z], [x, D, z + h], [x, deep, z + h]], '#55636c', 'none') + poly([[x, deep, z], [x + w, deep, z], [x + w, D, z], [x, D, z]], '#8797a2', 'none')
-      + '</g>' + poly(hole, 'none', GREEN, 5) + poly(hole, 'none', INK, 1.3);
+  s += slab(ox, oy, oz, W, D, h, 9, ['#c9d2d8', '#93a2ad', '#74848f']);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) {
+    if (r === 4 && c > 2 && c < 10) { if (c === 3) s += box(ox + 17 + 3 * 15.7, oy + 22 + r * 14, oz + h, 7 * 15.7 - 3, 11, 2, DARK, '#16211d', 0.5); continue; }
+    s += box(ox + 17 + c * 15.7, oy + 22 + r * 14, oz + h, 12.7, 11, 2, DARK, '#16211d', 0.5);
   }
-  const door = (x, z, w, h, D) => box(x - 3, D, z, 3, w, h, ['#1f8656', GREEN, '#1c7a4e']) + poly([[x, D + 8, z + 8], [x, D + w - 8, z + 8], [x, D + w - 8, z + h - 8], [x, D + 8, z + h - 8]], 'none', '#0b482c', 1.6)
-    + box(x, D + w - 9, z + h * 0.36, 3, 6, 11, ['#e8edf0', '#c9d2d8', '#aab6be'], INK, 1);
-  function lockerRow({ second = false, open = false } = {}) {
-    const { w, h, g, D } = ROW, c = 4, W = c * w + g, H = 2 * h + g + 10, m = n(C * 1000) / 1000;
-    const wall = (x, z, ww, hh, fill, sw = 1.3) => poly([[x, D, z], [x + ww, D, z], [x + ww, D, z + hh], [x, D, z + hh]], fill, INK, sw);
-    let s = shadow(-6, -6, W + 34, D + 44) + box(0, 0, 0, W, D, H, STEEL);
-    for (let i = 0; i < 2 * c; i++) {
-      const x = g + (i % c) * w, z = 10 + (i < c ? h : 0), dw = w - g, dh = h - g, mine = i === 2, lx = x + dw - 11, lz = z + dh * 0.42, [X, Y] = P(x + 18, D, z + dh * 0.58);
-      if (open && mine) { s += inside(x, z, dw, dh, D); continue; }
-      s += wall(x, z, dw, dh, mine ? GREEN : '#a9b6bf');
-      for (let k = 0; k < 3; k++) s += line([x + 13, D, z + dh - 11 - k * 6.5], [x + dw - 13, D, z + dh - 11 - k * 6.5], mine ? '#07301e' : '#5a6973', 2.4);
-      s += wall(x + 7, z + dh * 0.5, 22, 17, '#fff', 1) + `<text transform="matrix(${m} .5 0 1 ${X} ${Y})" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="${INK}">${i + 1}</text>`;
-      for (const z2 of second && mine ? [lz, lz - 19] : [lz]) s += wallDisc(lx, D, z2, 5.5, '#e8edf0', INK, 1.1) + line([lx, D, z2 - 2.4], [lx, D, z2 + 2.4], INK, 2);
-    }
-    return s;
+  return s + flat(ox + 82, oy + 100, oz + h, 74, 46, 5, '#b4c0c7', '#74848f', 1.1);
+}
+
+/* ---------- finished pictures ---------- */
+const meja = () => picture('Laptop di atas meja, di sebelahnya secangkir kopi dan buku kas', () => {
+  let s = shadow(-46, -66, 440, 300, -76);
+  for (const [x, y] of [[-28, 176], [348, 176], [348, -46]]) s += box(x, y, -76, 14, 14, 62, WOOD);
+  return s + slab(-36, -58, -14, 412, 262, 14, 12, WOOD) + laptop(0, 6, 0) + cup(306, 24, 0, '#3a251b') + ledger(276, 100, 0, 66, 80, 18);
+});
+const cangkir = (drink, name) => picture(`Secangkir ${name}`, () => shadow(-50, -50, 112, 112) + cup(0, 0, 0, drink));
+const cangkirKosong = () => picture('Cangkir kosong', () => shadow(-50, -50, 112, 112) + cup(0, 0, 0, null, false));
+const kopi = () => cangkir('#3a251b', 'kopi'), teh = () => cangkir('#84402c', 'teh'), susu = () => cangkir('#fffdf6', 'susu');
+
+// "minum secangkir" stands on the rack. Three words wait in front; "kopi" moves into the empty place.
+const kata = () => picture('Balok kayu bertulisan kata. Balok kopi pindah ke tempat kosong setelah kata secangkir', () => {
+  const g = 8, k = wide('kopi'), a = wide('secangkir'), b = wide('minum'), total = k + a + b + 2 * g, far = 230, low = -14, gap = 64;
+  const y0 = 236, yT = y0 - gap - wide('teh'), yS = yT - gap - wide('susu');
+  P(far, y0 + k, low); P(far + 60, y0 + k, low);
+  // the way of "kopi": out of the row, along the free lane at x = 150, then straight into the empty place (never through another block)
+  const go = (x, y, z) => `${n((x - y) * C)} ${n((x + y) / 2 - z)}`, lane = 150;
+  const way = `M${go(far, y0, low)}L${go(lane + 34, y0, low)}Q${go(lane, y0, low)} ${go(lane, y0 - 50, low)}L${go(lane, 52, low)}Q${go(lane, 0, low)} ${go(lane - 46, 0, -4)}L0 0`;
+  // far to near: the empty place, "kopi" (it slides in behind the next block), then the rest
+  return shadow(-22, -26, 118, total + 56, low) + shadow(far - 8, yS - 8, 84, y0 + k - yS + 18, low) + slab(-14, -14, low, 88, total + 28, 14, 6, STEEL)
+    + flat(4, 4, 0, 52, k - 8, 4, '#7f8f9a', '#46525a', 1.2) + `<g class="geser" style="offset-path:path('${way}')">${block(0, 0, 'kopi')}</g>`
+    + block(0, k + g, 'secangkir') + block(0, k + a + 2 * g, 'minum') + block(far, yS, 'susu', low) + block(far, yT, 'teh', low);
+});
+
+const rak = () => picture('Rak kayu penuh buku', () => shelf(0, 0));
+const brankas = () => picture('Brankas yang sisinya dipotong. Di dalamnya ada buku kas', () => safe(0, 0));
+const brankasTutup = () => picture('Brankas tertutup. Kalau dibuka, di dalamnya ada buku kas', () => safe(0, 0, { door: true }));
+const kertas = () => picture('Kertas berisi jawaban AI', () => paper() + `<g class="kaca">${lens(118, 150)}</g>`);
+
+// The inside of an open locker, and its door, which stands straight out on the left side.
+function inside(x, z, w, h, D) {
+  const id = `dalam${++ids}`, deep = D - 44, hole = [[x, D, z], [x + w, D, z], [x + w, D, z + h], [x, D, z + h]];
+  return `<clipPath id="${id}"><path d="M${hole.map((p) => P(...p).join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#${id})">`
+    + poly([[x, deep, z], [x + w, deep, z], [x + w, deep, z + h], [x, deep, z + h]], '#3b474f', 'none') + poly([[x, deep, z], [x, D, z], [x, D, z + h], [x, deep, z + h]], '#55636c', 'none') + poly([[x, deep, z], [x + w, deep, z], [x + w, D, z], [x, D, z]], '#8797a2', 'none')
+    + '</g>' + poly(hole, 'none', GREEN, 5) + poly(hole, 'none', INK, 1.3);
+}
+const door = (x, z, w, h, D) => box(x - 3, D, z, 3, w, h, ['#1f8656', GREEN, '#1c7a4e']) + poly([[x, D + 8, z + 8], [x, D + w - 8, z + 8], [x, D + w - 8, z + h - 8], [x, D + 8, z + h - 8]], 'none', '#0b482c', 1.6)
+  + box(x, D + w - 9, z + h * 0.36, 3, 6, 11, ['#e8edf0', '#c9d2d8', '#aab6be'], INK, 1);
+
+// A row of steel lockers. One is his: green, number 3. With `open` its door stands open and you look inside.
+const ROW = { w: 60, h: 94, g: 6, D: 62 };
+function lockerRow({ second = false, open = false } = {}) {
+  const { w, h, g, D } = ROW, c = 4, W = c * w + g, H = 2 * h + g + 10, m = n(C * 1000) / 1000;
+  const wall = (x, z, ww, hh, fill, sw = 1.3) => poly([[x, D, z], [x + ww, D, z], [x + ww, D, z + hh], [x, D, z + hh]], fill, INK, sw);
+  let s = shadow(-6, -6, W + 34, D + 44) + box(0, 0, 0, W, D, H, STEEL);
+  for (let i = 0; i < 2 * c; i++) {
+    const x = g + (i % c) * w, z = 10 + (i < c ? h : 0), dw = w - g, dh = h - g, mine = i === 2, lx = x + dw - 11, lz = z + dh * 0.42, [X, Y] = P(x + 18, D, z + dh * 0.58);
+    if (open && mine) { s += inside(x, z, dw, dh, D); continue; }
+    s += wall(x, z, dw, dh, mine ? GREEN : '#a9b6bf');
+    for (let k = 0; k < 3; k++) s += line([x + 13, D, z + dh - 11 - k * 6.500], [x + dw - 13, D, z + dh - 11 - k * 6.500], mine ? '#07301e' : '#5a6973', 2.4);
+    s += wall(x + 7, z + dh * 0.5, 22, 17, '#fff', 1) + `<text transform="matrix(${m} .5 0 1 ${X} ${Y})" text-anchor="middle" y="4.6" font-size="13" font-weight="700" fill="${INK}">${i + 1}</text>`;
+    for (const z2 of second && mine ? [lz, lz - 19] : [lz]) s += wallDisc(lx, D, z2, 5.500, '#e8edf0', INK, 1.1) + line([lx, D, z2 - 2.400], [lx, D, z2 + 2.400], INK, 2);
   }
-  const lokers = (label, second) => picture(label, () => {
-    const D = ROW.D, m = n(C * 1000) / 1000, kx = second ? 8 : 40, ky = D + 34;
-    let s = lockerRow({ second });
-    const [X, Y] = P(kx + 22, ky + 22, 8);
-    s += shadow(kx - 5, ky - 5, 156, 62) + box(kx + 40, ky + 17, 0, 92, 10, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 98, ky + 27, 0, 9, 11, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 116, ky + 27, 0, 9, 16, 6, ['#dfe6ea', '#93a2ad', '#74848f']);
-    if (second) {
-      const px = 182, py = D + 36, word = (t, y, size) => { const [a, b] = P(px + 39, py + y, 8); return `<text transform="matrix(${m} .5 -${m} .5 ${a} ${b})" text-anchor="middle" y="${n(size * 0.35)}" font-size="${size}" font-weight="650" fill="${INK}">${t}</text>`; };
-      s += shadow(px - 5, py - 5, 98, 146) + slab(px, py, 0, 78, 126, 8, 12, DARK) + flat(px + 5, py + 5, 8, 68, 116, 8, '#f7fbf9', INK, 1) + word('?', 28, 34);
-      for (const [t, y] of [['Ya', 62], ['Tidak', 92]]) s += flat(px + 11, py + y - 11, 8, 56, 23, 9, '#fff', INK, 1.3) + word(t, y, 16);
-    }
-    return s + slab(kx, ky, 0, 44, 44, 8, 13, ['#1c7a4e', GREEN, '#0b482c']) + `<text transform="matrix(${m} .5 -${m} .5 ${X} ${Y})" text-anchor="middle" y="10" font-size="29" font-weight="700" fill="#fff">3</text>`;
-  });
-  const sheet = (at) => {
-    const r = (a0, a1, b0, b1, ...paint) => poly([at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)], ...paint);
-    let s = r(0, 1, 0, 1, '#fff', INK, 1.4) + r(0.1, 0.9, 0.8, 0.91, GREEN, 'none');
-    for (const b of [0.66, 0.5, 0.34, 0.18]) s += line(at(0.12, b), at(0.5, b), '#5a6973', 2.6) + line(at(0.68, b), at(0.88, b), INK, 3);
-    return s;
-  };
-  const lay = ([a, b, c], [A, B, D]) => {
-    const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = c[0] - a[0], y2 = c[1] - a[1], det = x1 * y2 - x2 * y1;
-    const row = (i) => { const p = B[i] - A[i], q = D[i] - A[i], u = (p * y2 - q * y1) / det, v = (q * x1 - p * x2) / det; return [u, v, A[i] - u * a[0] - v * a[1]]; };
-    const [m, o, e] = row(0), [k, l, f] = row(1);
-    return [m, k, o, l, e, f].map((v) => +v.toFixed(3)).join();
-  };
-  const upload = (label, copy) => picture(label, () => {
-    const { w, h, g, D } = ROW, k = 0.76, x = g + 2 * w, z = 10 + h, page = [40, 60], aw = page[0] / (236 * k), bh = page[1] / (158 * k), corner = [[0, 0], [1, 0], [0, 1]];
-    let from;
-    const s = lockerRow({ open: true }) + door(x, z, w - g, h - g, D) + scaled(k, () => {
-      const ox = -126 / k, oy = 112 / k;
-      return shadow(ox - 12, oy - 8, 274, 190) + laptop(ox, oy, 0, (S, bar) => {
-        const at = (a, b) => S(0.5 + (a - 0.5) * aw, 0.24 + b * bh); from = corner.map((c) => P(...at(...c)));
-        return bar(0.035, 0.965, 0.05, 0.95, '#c3cdc9') + sheet(at);
-      });
+  return s;
+}
+// his key lies in front, with the same number on the green head
+const lokers = (label, second) => picture(label, () => {
+  const D = ROW.D, m = n(C * 1000) / 1000, kx = second ? 8 : 40, ky = D + 34;
+  let s = lockerRow({ second });
+  const [X, Y] = P(kx + 22, ky + 22, 8);
+  s += shadow(kx - 5, ky - 5, 156, 62) + box(kx + 40, ky + 17, 0, 92, 10, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 98, ky + 27, 0, 9, 11, 6, ['#dfe6ea', '#93a2ad', '#74848f']) + box(kx + 116, ky + 27, 0, 9, 16, 6, ['#dfe6ea', '#93a2ad', '#74848f']);
+  if (second) {
+    // the second key: his phone, with the question on it
+    const px = 182, py = D + 36, word = (t, y, size) => { const [a, b] = P(px + 39, py + y, 8); return `<text transform="matrix(${m} .5 -${m} .5 ${a} ${b})" text-anchor="middle" y="${n(size * 0.35)}" font-size="${size}" font-weight="650" fill="${INK}">${t}</text>`; };
+    s += shadow(px - 5, py - 5, 98, 146) + slab(px, py, 0, 78, 126, 8, 12, DARK) + flat(px + 5, py + 5, 8, 68, 116, 8, '#f7fbf9', INK, 1) + word('?', 28, 34);
+    for (const [t, y] of [['Ya', 62], ['Tidak', 92]]) s += flat(px + 11, py + y - 11, 8, 56, 23, 9, '#fff', INK, 1.3) + word(t, y, 16);
+  }
+  return s + slab(kx, ky, 0, 44, 44, 8, 13, ['#1c7a4e', GREEN, '#0b482c']) + `<text transform="matrix(${m} .5 -${m} .5 ${X} ${Y})" text-anchor="middle" y="10" font-size="29" font-weight="700" fill="#fff">3</text>`;
+});
+
+const loker = () => lokers('Deretan loker besi. Loker nomor 3 berwarna hijau, kuncinya tergeletak di depan', false);
+const lokerDua = () => lokers('Loker nomor 3 sekarang punya dua lubang kunci. Di depannya ada kunci dan HP yang bertanya: Ya atau Tidak', true);
+
+// Lesson 2 (Anatomy real-object craft): wooden desk sorting tray with 3 staggered upright folders (Angka, Surat, Foto)
+// and 4 unmistakable physical items: ledger sheet (.xlsx), sealed document (.pdf), glossy photo (.jpg), and a neutral closed parcel (no red spoiler before guess!).
+const berkasMeja = () => picture('Baki arsip kayu di meja berisi tiga map: Angka, Surat, Foto, dan contoh tabel, dokumen, foto, serta kotak tertutup', () => {
+  const m = n(C * 1000) / 1000;
+  let s = shadow(-16, -12, 326, 232);
+  // Heavy wooden desk tray base with recessed inner bed & corner brass pins (anatomy craft)
+  s += slab(-8, -8, 0, 294, 198, 12, 10, WOOD);
+  s += flat(4, 4, 12, 270, 174, 6, '#e6dfd3', '#8d7f6b', 1.2);
+  for (const [cx, cy] of [[4, 4], [274, 4], [4, 178], [274, 178]]) s += disc(cx, cy, 12, 2.2, '#8d7f6b', INK, 0.8);
+
+  // Back-left: 3 staggered upright folders facing front (+y) so every tab & front face reads clearly
+  s += box(14, 12, 12, 134, 92, 16, WOOD);
+  const folders = [
+    [18, 22, '#1f8656', GREEN, '#0b482c', 'Angka'],
+    [46, 56, '#74848f', '#5a6973', '#3b474f', 'Surat'],
+    [74, 90, '#a9b6bf', '#8797a2', '#5a6973', 'Foto'],
+  ];
+  for (const [fy, tabX, top, left, right, label] of folders) {
+    // Crisp paper sheets tucked slightly behind the front folder leaf
+    s += box(24, fy + 2, 28, 114, 6, 56, PAPER, '#6d6a60', 0.9);
+    // Staggered top index tab (38px wide) with clear readable label
+    s += box(tabX, fy + 8, 86, 42, 8, 16, [top, left, right]);
+    // Main upright folder face (120px wide along x, 10px thick along y)
+    s += box(20, fy + 8, 26, 120, 10, 60, [top, left, right]);
+    const [tx, ty] = P(tabX + 21, fy + 16, 94);
+    s += `<text transform="matrix(${m} .5 0 1 ${tx} ${ty})" text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#fff">${label}</text>`;
+  }
+
+  // Front-left: green-ruled spreadsheet ledger (.xlsx) resting flat on tray
+  s += box(18, 118, 12, 116, 54, 5, PAPER, INK, 1.2);
+  s += poly([[24, 124, 17], [128, 124, 17], [128, 136, 17], [24, 136, 17]], GREEN, 'none');
+  for (const ry of [144, 153, 162]) s += line([26, ry, 17], [88, ry, 17], '#5a6973', 2) + line([100, ry, 17], [126, ry, 17], GREEN, 2.4);
+  const [ex, ey] = P(76, 130, 17);
+  s += `<text transform="matrix(${m} .5 -${m} .5 ${ex} ${ey})" text-anchor="middle" y="3.8" font-size="11" font-weight="700" fill="#fff">.xlsx</text>`;
+
+  // Right-back: sealed PDF document sheet (.pdf)
+  s += box(168, 18, 12, 92, 62, 7, PAPER, INK, 1.3);
+  s += poly([[175, 25, 19], [253, 25, 19], [253, 37, 19], [175, 37, 19]], '#46525a', 'none');
+  const [px, py] = P(214, 31, 19);
+  s += `<text transform="matrix(${m} .5 -${m} .5 ${px} ${py})" text-anchor="middle" y="3.8" font-size="11" font-weight="700" fill="#fff">.pdf</text>`;
+  for (const ry of [47, 57, 67]) s += line([177, ry, 19], [246, ry, 19], '#74848f', 2.4);
+
+  // Right-middle: glossy photo print with mountain & sun silhouette (.jpg)
+  s += box(172, 92, 12, 86, 56, 4, PAPER, INK, 1.3);
+  s += poly([[178, 98, 16], [252, 98, 16], [252, 142, 16], [178, 142, 16]], '#dce7e2', '#74848f', 1);
+  s += poly([[181, 141, 16], [206, 113, 16], [226, 141, 16]], '#5a6973', 'none');
+  s += poly([[212, 141, 16], [233, 119, 16], [251, 141, 16]], '#3b474f', 'none');
+  s += disc(239, 109, 16, 6, '#ffffff', '#5a6973', 1);
+
+  // Front-right: small neutral closed dark parcel box with metal clasp & ? (zero red spoiler!)
+  s += box(150, 148, 12, 52, 34, 24, DARK, INK, 1.4);
+  s += box(170, 182, 20, 12, 4, 8, STEEL, INK, 1);
+  const [qx, qy] = P(176, 165, 36);
+  s += `<text transform="matrix(${m} .5 -${m} .5 ${qx} ${qy})" text-anchor="middle" y="6" font-size="18" font-weight="700" fill="#fff">?</text>`;
+  return s;
+});
+
+// Lesson 2 Slide 5 (Animated Anatomy): Manilla document folder labeled "Faktur.pdf" with hidden ".exe" steel tag sliding out on step 1
+const amplopExe = () => picture('Map kertas bertulisan Faktur.pdf yang di balik ujungnya tersembunyi pelat program .exe', () => {
+  const m = n(C * 1000) / 1000;
+  let s = shadow(-12, -10, 272, 178);
+  const [tx, ty] = P(228, 72, 10);
+  s += `<g class="tab-exe">${slab(178, 44, 2, 86, 56, 8, 7, ['#c53941', RED, '#7d0d13'])}${disc(251, 72, 10, 4.5, '#f2f5f3', INK, 1)}<text transform="matrix(${m} .5 -${m} .5 ${tx} ${ty})" text-anchor="middle" y="5" font-size="16" font-weight="700" fill="#fff">.exe</text></g>`;
+  s += slab(0, 0, 0, 198, 146, 14, 9, WOOD);
+  s += flat(10, 10, 14, 178, 126, 6, '#ffffff', '#8d7f6b', 1.2);
+  s += poly([[20, 22, 14], [174, 22, 14], [174, 52, 14], [20, 52, 14]], '#3b474f', 'none');
+  const [fx, fy] = P(97, 37, 14);
+  s += `<text transform="matrix(${m} .5 -${m} .5 ${fx} ${fy})" text-anchor="middle" y="5" font-size="15" font-weight="700" fill="#fff">Faktur.pdf</text>`;
+  for (const ry of [70, 86, 102, 118]) s += line([24, ry, 14], [ry === 118 ? 116 : 164, ry, 14], '#8797a2', 3);
+  for (const [cx, cy] of [[16, 16], [182, 16], [16, 130], [182, 130]]) s += disc(cx, cy, 14, 2, '#8d7f6b', INK, 0.8);
+  return s;
+});
+
+// Lesson 3 Slide 3 (Animated Anatomy): Steel Encryption Scrambler Box — plain ledger on left, scrambled cipher card sliding out on right at step 1
+const suratAcak = () => picture('Dokumen tabungan masuk ke kotak pengacak baja Google dan keluar menjadi tulisan acak enkripsi', () => {
+  const m = n(C * 1000) / 1000;
+  let s = shadow(-10, -10, 342, 166);
+  s += box(0, 32, 0, 96, 86, 5, PAPER, INK, 1.3);
+  s += poly([[8, 40, 5], [88, 40, 5], [88, 58, 5], [8, 58, 5]], GREEN, 'none');
+  const [lx, ly] = P(48, 49, 5);
+  s += `<text transform="matrix(${m} .5 -${m} .5 ${lx} ${ly})" text-anchor="middle" y="4" font-size="11.5" font-weight="700" fill="#fff">Rp 48,5 jt</text>`;
+  for (const ry of [70, 82, 94, 106]) s += line([12, ry, 5], [80, ry, 5], '#5a6973', 2.4);
+  const [rx, ry] = P(265, 75, 16);
+  s += `<g class="kartu-acak">${box(214, 36, 8, 102, 78, 8, DARK, INK, 1.4)}${flat(221, 43, 16, 88, 64, 4, '#222b31', '#5a6973', 1)}<text transform="matrix(${m} .5 -${m} .5 ${rx} ${ry})" text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#7ce0ad">x7Qm9vT2</text></g>`;
+  s += slab(90, 12, 0, 114, 126, 68, 10, STEEL);
+  s += flat(100, 22, 68, 94, 106, 6, '#c9d2d8', '#5a6973', 1.2);
+  s += turned(147, 75, [[68, 28], [76, 26]], ['#74848f', '#93a2ad', '#c9d2d8', '#e8edf0']);
+  s += disc(147, 75, 76, 18, '#e8edf0', INK, 1.2) + disc(147, 75, 76, 6, GREEN, INK, 1);
+  s += poly([[204, 34, 6], [204, 116, 6], [204, 116, 20], [204, 34, 20]], '#16211d', 'none');
+  for (const [cx, cy] of [[104, 26], [190, 26], [104, 124], [190, 124]]) s += disc(cx, cy, 68, 2.2, '#5a6973', INK, 0.8);
+  return s;
+});
+
+// Lesson 4 Slide 3 (Animated Anatomy): Steel Locker Door #3 with stolen Key + Smartphone second lock lighting up & bolt staying shut at step 1
+const duaKunci = () => picture('Pintu loker nomor 3 punya dua kunci: kunci sandi di atas dan HP verifikasi di bawah yang menahan gerendel tetap terkunci', () => {
+  const m = n(C * 1000) / 1000;
+  let s = shadow(-10, -10, 294, 168);
+  s += slab(-4, -4, 0, 276, 150, 10, 10, WOOD);
+  s += box(14, 14, 10, 118, 86, 118, ['#1f8656', GREEN, '#0b482c']);
+  s += poly([[22, 100, 22], [124, 100, 22], [124, 100, 116], [22, 100, 116]], 'none', '#07301e', 1.6);
+  const [bx, by] = P(46, 100, 94);
+  s += poly([[30, 100, 82], [62, 100, 82], [62, 100, 106], [30, 100, 106]], '#ffffff', INK, 1.2);
+  s += `<text transform="matrix(${m} .5 0 1 ${bx} ${by})" text-anchor="middle" y="5" font-size="16" font-weight="700" fill="${INK}">3</text>`;
+  s += wallDisc(104, 100, 92, 9, '#e8edf0', INK, 1.2) + line([104, 100, 87], [104, 100, 97], INK, 2.2);
+  s += `<g class="palang-kunci">${box(78, 98, 42, 62, 10, 18, ['#e8edf0', '#c9d2d8', '#74848f'])}</g>`;
+  const px = 166, py = 24;
+  s += slab(px, py, 10, 86, 112, 12, 12, DARK);
+  s += flat(px + 6, py + 6, 22, 74, 100, 8, '#cfd8d4', INK, 1.1);
+  const word = (t, oy, sz, col) => { const [a, b] = P(px + 43, py + oy, 22); return `<text transform="matrix(${m} .5 -${m} .5 ${a} ${b})" text-anchor="middle" y="${n(sz * 0.35)}" font-size="${sz}" font-weight="700" fill="${col}">${t}</text>`; };
+  s += `<g class="layar-hp">${flat(px + 6, py + 6, 22, 74, 100, 8, '#f7fbf9', GREEN, 1.6)}${flat(px + 12, py + 14, 22, 62, 24, 5, GREEN)}${word('Login?', 26, 12.5, '#fff')}${flat(px + 12, py + 48, 22, 62, 22, 6, '#ffffff', INK, 1.3)}${word('Ya', 59, 13, INK)}${flat(px + 12, py + 76, 22, 62, 22, 6, '#ffffff', RED, 1.6)}${word('Tidak', 87, 13, RED)}</g>`;
+  return s;
+});
+
+// Lesson 5 Slide 5 (Animated Anatomy): Laptop on left showing Rp 90rb + Separate Locker on right revealing old Rp 85rb at step 1 (no wire connecting them!)
+const duaSalinan = () => picture('Laptop di kiri berisi harga baru Rp 90 ribu, loker Drive di kanan terpisah dan masih berisi salinan lama Rp 85 ribu', () => {
+  const m = n(C * 1000) / 1000;
+  let s = shadow(-12, -10, 326, 184);
+  s += slab(0, 56, 0, 124, 96, 10, 8, ['#c9d2d8', '#93a2ad', '#74848f']);
+  s += box(8, 30, 10, 108, 12, 86, DARK);
+  s += poly([[14, 42, 16], [110, 42, 16], [110, 42, 90], [14, 42, 90]], '#f7fbf9', INK, 1.2);
+  s += poly([[22, 42, 58], [102, 42, 58], [102, 42, 82], [22, 42, 82]], GREEN, 'none');
+  const [p1x, p1y] = P(62, 42, 70);
+  s += `<text transform="matrix(${m} .5 0 1 ${p1x} ${p1y})" text-anchor="middle" y="5" font-size="13.5" font-weight="700" fill="#fff">Rp 90rb</text>`;
+  const [p1b, p1by] = P(62, 42, 36);
+  s += `<text transform="matrix(${m} .5 0 1 ${p1b} ${p1by})" text-anchor="middle" y="4" font-size="11.5" font-weight="700" fill="${INK}">Di PC (baru)</text>`;
+  s += box(182, 22, 0, 112, 94, 112, ['#1f8656', GREEN, '#0b482c']);
+  s += poly([[192, 116, 14], [284, 116, 14], [284, 116, 100], [192, 116, 100]], '#eef3f0', INK, 1.3);
+  const [d1x, d1y] = P(238, 116, 66);
+  const [d2x, d2y] = P(238, 116, 36);
+  s += `<g class="lembar-lama">${poly([[202, 116, 52], [274, 116, 52], [274, 116, 80], [202, 116, 80]], '#46525a', 'none')}<text transform="matrix(${m} .5 0 1 ${d1x} ${d1y})" text-anchor="middle" y="5" font-size="13.5" font-weight="700" fill="#fff">Rp 85rb</text><text transform="matrix(${m} .5 0 1 ${d2x} ${d2y})" text-anchor="middle" y="4" font-size="11" font-weight="700" fill="${INK}">Drive (lama)</text></g>`;
+  s += `<g class="tutup-tanya">${poly([[198, 116, 22], [278, 116, 22], [278, 116, 92], [198, 116, 92]], '#dfe6e3', '#5a6973', 1.2)}<text transform="matrix(${m} .5 0 1 ${d1x} ${d1y + 10})" text-anchor="middle" y="6" font-size="28" font-weight="700" fill="${INK}">?</text></g>`;
+  return s;
+});
+
+// Lesson 5: a price list as a sheet of paper on any plane. at(a, b) gives the point: a runs from left to right, b from the bottom to the top.
+const sheet = (at) => {
+  const r = (a0, a1, b0, b1, ...paint) => poly([at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)], ...paint);
+  let s = r(0, 1, 0, 1, '#fff', INK, 1.4) + r(0.1, 0.9, 0.8, 0.91, GREEN, 'none');
+  for (const b of [0.66, 0.5, 0.34, 0.18]) s += line(at(0.12, b), at(0.5, b), '#5a6973', 2.6) + line(at(0.68, b), at(0.88, b), INK, 3);
+  return s;
+};
+// the CSS matrix that lays three points of a drawing on three other points
+const lay = ([a, b, c], [A, B, D]) => {
+  const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = c[0] - a[0], y2 = c[1] - a[1], det = x1 * y2 - x2 * y1, row = (i) => {
+    const p = B[i] - A[i], q = D[i] - A[i], u = (p * y2 - q * y1) / det, v = (q * x1 - p * x2) / det; return [u, v, A[i] - u * a[0] - v * a[1]];
+  }, [m, o, e] = row(0), [k, l, f] = row(1);
+  return [m, k, o, l, e, f].map((v) => +v.toFixed(3)).join();
+};
+// The file is on the laptop, his locker is open. The copy (class "salinan") lies in the locker. On a slide it starts exactly on top of
+// the file (--asal), so nobody sees it, and it goes to the locker at step 1. The file on the laptop stays.
+const upload = (label, copy) => picture(label, () => {
+  const { w, h, g, D } = ROW, k = 0.76, x = g + 2 * w, z = 10 + h, page = [40, 60], aw = page[0] / (236 * k), bh = page[1] / (158 * k), corner = [[0, 0], [1, 0], [0, 1]];
+  let from;
+  const s = lockerRow({ open: true }) + door(x, z, w - g, h - g, D) + scaled(k, () => {
+    const ox = -126 / k, oy = 112 / k;
+    return shadow(ox - 12, oy - 8, 274, 190) + laptop(ox, oy, 0, (S, bar) => {
+      const at = (a, b) => S(0.5 + (a - 0.5) * aw, 0.24 + b * bh); from = corner.map((c) => P(...at(...c)));
+      return bar(0.035, 0.965, 0.05, 0.95, '#c3cdc9') + sheet(at);
     });
-    const at = (a, b) => [x + 5 + a * page[0], D - 5, z + 4 + b * page[1]];
-    return s + (copy ? `<g class="salinan" style="--asal:matrix(${lay(corner.map((c) => P(...at(...c))), from)})">${sheet(at)}</g>` : '');
   });
-  return {
-    meja, brankasTutup, berkasMeja,
-    loker: () => lokers('Deretan loker besi dengan loker hijau nomor 3 dan kuncinya di depan', false),
-    lokerDua: () => lokers('Loker nomor 3 dengan dua lubang kunci, kunci besi dan HP yang bertanya Ya atau Tidak', true),
-    lokerTerbuka: () => upload('Laptop dengan file dan loker nomor 3 terbuka kosong', false),
-    naik: () => upload('Salinan file naik ke loker nomor 3, file asli tetap di laptop', true),
-  };
+  const at = (a, b) => [x + 5 + a * page[0], D - 5, z + 4 + b * page[1]];
+  return s + (copy ? `<g class="salinan" style="--asal:matrix(${lay(corner.map((c) => P(...at(...c))), from)})">${sheet(at)}</g>` : '');
+});
+const lokerTerbuka = () => upload('Laptop dengan sebuah file di layarnya. Di sebelahnya loker nomor 3 yang masih kosong, pintunya terbuka', false);
+const naik = () => upload('File tetap ada di laptop. Salinannya sekarang ada di loker nomor 3', true);
+
+const kunci = () => picture('Kunci', () => {
+  const st = ['#c9d2d8', '#93a2ad', '#74848f'];
+  let s = shadow(-40, -34, 208, 84) + turned(0, 0, [[0, 34], [9, 34]], ['#5a6973', '#74848f', '#93a2ad', '#a9b6bf']) + disc(0, 0, 9, 34, '#c9d2d8') + disc(0, 0, 9, 15, '#74848f') + disc(0, 3, 5, 12.5, FLOOR, 'none');
+  s += box(31, -7, 0, 112, 14, 9, st) + line([36, 0, 9], [138, 0, 9], '#74848f', 1.4);
+  return s + box(104, 7, 0, 11, 17, 9, st) + box(125, 7, 0, 11, 24, 9, st);
+});
+const kartu = () => picture('Kartu ATM dan tombol angka', () => {
+  let s = shadow(-10, -10, 262, 142) + slab(0, 0, 0, 92, 118, 18, 9, ['#93a2ad', '#74848f', '#5a6973']);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) s += slab(11 + c * 25, 12 + r * 25, 18, 19, 18, 5, 4, KEYS, INK, 1);
+  s += slab(108, 14, 0, 138, 90, 3, 9, ['#2d4558', '#22364a', '#1b2b3a']) + flat(122, 30, 3, 25, 19, 3, '#d5dcd9', INK, 1) + line([122, 39.500, 3], [147, 39.500, 3], INK, 0.9) + line([134.500, 30, 3], [134.500, 49, 3], INK, 0.9);
+  for (let i = 0; i < 4; i++) s += line([123 + i * 29, 68, 3], [143 + i * 29, 68, 3], '#fff', 4);
+  return s + line([123, 86, 3], [176, 86, 3], '#c9d2d8', 2.6);
+});
+const hp = () => picture('HP yang menerima pesan berisi kode', () => {
+  let s = shadow(-10, -10, 128, 214) + slab(0, 0, 0, 104, 190, 10, 15, DARK) + flat(6, 6, 10, 92, 178, 10, '#f7fbf9', INK, 1) + flat(40, 11, 10, 24, 6, 3, '#222b31');
+  s += flat(14, 34, 10, 76, 62, 8, '#d6e3dc', INK, 1.2) + line([23, 47, 10], [62, 47, 10], '#5a6973', 3.4);
+  for (let i = 0; i < 6; i++) s += disc(25 + i * 10.800, 73, 10, 3.900, INK, 'none');
+  for (const [y, w] of [[118, 62], [132, 74], [146, 48]]) s += line([15, y, 10], [15 + w, y, 10], '#b9c5c0', 3.4);
+  return s;
+});
+
+/* ---------- the four things on the start page ---------- */
+const tick = (x, y, z) => line([x, y, z], [x + 3.5, y + 3.5, z], GREEN, 3) + line([x + 3.5, y + 3.5, z], [x + 11, y - 6, z], GREEN, 3);
+const todo = (x, y, z, w, done) => flat(x, y - 7, z, 14, 14, 2.5, '#fff', INK, 1.4) + (done ? tick(x + 2, y, z) : '') + line([x + 25, y, z], [x + 25 + w, y, z], '#5a6973', 4);
+const papanCatatan = () => picture('Papan jepit berisi catatan', () => {
+  let s = shadow(-10, -10, 192, 244) + slab(0, 0, 0, 160, 212, 7, 12, WOOD) + box(12, 18, 7, 136, 183, 3, PAPER, INK, 1.2) + line([29, 50, 10], [112, 50, 10], INK, 6);
+  [84, 66, 78, 58, 72].forEach((w, i) => { s += todo(29, 78 + i * 24, 10, w, i < 3); });
+  return s + slab(48, -8, 7, 64, 26, 13, 6, STEEL) + slab(66, -14, 20, 28, 14, 6, 5, STEEL);
+});
+const pencetak = () => picture('Mesin cetak yang mengeluarkan selembar kertas', () => {
+  const W = 196, D = 112, H = 64, out = 100, z = (y) => 31 - (y - D) * 25 / out;
+  let s = shadow(-10, -10, W + 34, D + out + 32) + slab(0, 0, 0, W, D, H, 12, KEYS);
+  s += poly([[46, 26, H], [150, 26, H], [150, 4, H + 88], [46, 4, H + 88]], '#fff') + slab(34, 24, H, 128, 14, 9, 4, STEEL);
+  s += flat(16, 54, H, 122, 44, 8, '#dfe6e3', '#8b9a94', 1.2) + disc(168, 62, H, 8, GREEN, INK, 1.2) + flat(152, 80, H, 30, 14, 4, '#2f3a41');
+  s += poly([[24, D, 18], [W - 24, D, 18], [W - 24, D, 42], [24, D, 42]], '#222b31') + box(32, D, 0, 132, out + 8, 5, ['#c3cdc9', '#aab7b1', '#93a19b']);
+  s += poly([[42, D, z(D)], [154, D, z(D)], [154, D + out, z(D + out)], [42, D + out, z(D + out)]], '#fff');
+  const at = (x, y) => [x, D + y, z(D + y)];
+  s += line(at(56, 20), at(122, 20), INK, 5.5) + poly([at(56, 32), at(140, 32), at(140, 48), at(56, 48)], GREEN, 'none');
+  for (const [y, w] of [[62, 84], [74, 66], [86, 76]]) s += line(at(56, y), at(56 + w, y), '#5a6973', 3.6);
+  return s;
+});
+const hpLatihan = () => picture('HP yang menampilkan latihan', () => {
+  let s = shadow(-10, -10, 128, 214) + slab(0, 0, 0, 104, 190, 10, 15, DARK) + flat(6, 6, 10, 92, 178, 10, '#f7fbf9', INK, 1) + flat(40, 11, 10, 24, 6, 3, '#222b31');
+  s += line([16, 32, 10], [72, 32, 10], INK, 5.5) + flat(14, 44, 10, 76, 24, 6, GREEN) + line([23, 56, 10], [81, 56, 10], '#fff', 3.6);
+  [44, 36, 42, 30].forEach((w, i) => { s += todo(15, 88 + i * 24, 10, w, i < 2); });
+  return s;
+});
+const laptopSlide = () => picture('Laptop yang menampilkan slide', () => shadow(-12, -8, 274, 190) + laptop(0, 0, 0, (S, bar) => {
+  let s = bar(0.08, 0.66, 0.79, 0.88, INK) + poly([S(0.08, 0.14), S(0.44, 0.14), S(0.44, 0.68), S(0.08, 0.68)], '#d6e3dc', INK, 1.2) + bar(0.74, 0.92, 0.1, 0.22, GREEN);
+  for (const [b, a] of [[0.63, 0.92], [0.53, 0.84], [0.43, 0.9], [0.33, 0.76]]) s += line(S(0.52, b), S(a, b), '#5a6973', 3.4);
+  // a coffee-brown dot stands for the picture on the slide
+  return s + poly(Array.from({ length: 24 }, (_, i) => S(0.26 + Math.cos(i * 15 * RAD) * 0.085, 0.41 + Math.sin(i * 15 * RAD) * 0.127)), '#3a251b', INK, 1.2);
+}));
+
+/* ---------- small flat signs ---------- */
+const silang = () => `<svg class="silang" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="${RED}" stroke="#fff" stroke-width="4"/><path d="M17 17L35 35M35 17L17 35" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`;
+const centang = () => `<svg class="centang" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="${GREEN}"/><path d="M15 27L23 35L38 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// the real send button of Gemini on 22 December 2026: round, blue, arrow up
+const kirim = () => `<svg class="kirim" viewBox="0 0 52 52" role="img" aria-label="Tombol bulat dengan panah ke atas"><circle cx="26" cy="26" r="25" fill="#1f3ea8"/><path d="M26 38V15M16 25L26 15L36 25" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  return { meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan };
 })();
 
 /* ===== 2. Complete Upgraded Course Data (Lessons 1-5) ===== */
@@ -526,15 +829,15 @@ const LESSONS = [
     ask: 'AI itu apa?',
     slides: [
       { type: 'cover', title: 'AI pandai bicara. Belum tentu benar.', sub: 'Saya tunjukkan kenapa, lalu Anda tes sendiri.', art: 'meja', menit: 2, guru: 'Tanya dulu: "Anda pernah pakai AI buat apa?" Dengarkan saja, jangan langsung koreksi.' },
-      { title: 'AI cuma menebak kata berikutnya', prompt: 'Dengan hormat, bersama surat ini kami ______', ask: 'Lanjutannya apa?', menit: 3, guru: 'Biarkan dia melanjutkan suratnya dulu. Sesudah dijawab, baru tekan Lanjut.',
+      { title: 'AI cuma menebak kata berikutnya', art: 'kata', prompt: 'Dengan hormat, bersama surat ini kami ______', ask: 'Lanjutannya apa?', menit: 3, guru: 'Biarkan dia melanjutkan suratnya dulu. Sesudah dijawab, baru tekan Lanjut.',
         steps: [
           { type: 'bars', items: [['sampaikan', 58], ['kirimkan', 24], ['lampirkan', 12], ['kata lain', 6]], text: 'Anda bisa menebak karena sering baca surat. AI juga, cuma bacaannya jauh lebih banyak. Yang diambil tidak selalu kata teratas, makanya jawabannya bisa beda tiap kali.' }
         ] },
       { title: 'Belajarnya juga dengan menebak', prompt: 'Harga di atas belum termasuk [ ... ]', ask: 'Satu kata sengaja ditutup. Tebakan Anda?', menit: 3, guru: 'Biarkan dia menebak lagi. "Ongkir juga masuk akal, kan? AI belajarnya persis begitu."',
         steps: [{ highlight: 'PPN', text: 'Misalnya AI menebak "ongkir". Meleset, jadi setelannya digeser sedikit. Begitu terus, dengan teks yang luar biasa banyak, sampai tebakannya jarang meleset. Hasilnya disebut model bahasa.' }] },
-      { title: 'Kenapa AI jarang bilang "tidak tahu"?', ask: 'Ingat ujian pilihan ganda. Kalau ragu, Anda tebak atau kosongkan?', menit: 3, guru: 'Tunggu jawabannya soal ujian pilihan ganda. Hampir semua orang menebak. Itulah intinya.',
+      { title: 'Kenapa AI jarang bilang "tidak tahu"?', ask: 'Bayangkan sedang duduk di ruang ujian pilihan ganda. Ada satu soal yang Anda ragu. Anda tebak, atau kosongkan?', menit: 3, guru: 'Tunggu jawabannya soal ujian pilihan ganda. Hampir semua orang menebak. Itulah intinya.',
         steps: [{ bullets: ['Ditebak: mungkin dapat nilai', 'Dikosongkan: pasti nol'], text: 'AI dinilai dengan cara yang mirip. Jadi waktu ragu pun ia menebak, dan suaranya tetap yakin.' }] },
-      { title: 'Rapi, lancar, salah', promptHtml: 'Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno di Jalan Pegangsaan Timur 56, Jakarta, pada 17 Agustus <span class="salah-mark font-bold">1954</span>.', ask: 'Ketemu yang salah?', menit: 4, guru: 'Tunggu sampai dia menemukan tahun 1954. Tekan Lanjut dua kali. Di kalimat kedua, tidak ada tanda bahwa pasal itu karangan.',
+      { title: 'Rapi, lancar, salah', art: 'kertas', promptHtml: 'Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno di Jalan Pegangsaan Timur 56, Jakarta, pada 17 Agustus <span class="salah-mark font-bold">1954</span>.', ask: 'Ketemu yang salah?', menit: 4, guru: 'Tunggu sampai dia menemukan tahun 1954. Tekan Lanjut dua kali. Di kalimat kedua, tidak ada tanda bahwa pasal itu karangan.',
         steps: [
           { text: 'Tahunnya 1945. Gampang, karena Anda sudah tahu. Kalau yang ini?' },
           { quote: 'Menurut Pasal 14 Peraturan 87/2021, izin ini berlaku lima tahun.', text: 'Pasal itu saya karang sendiri. Dari kalimatnya tidak kelihatan. AI juga bisa begitu, namanya halusinasi.' }
@@ -550,16 +853,17 @@ const LESSONS = [
         steps: [{ takeaway: 'Pakai untuk hal yang bisa Anda nilai sendiri.' }] },
       { title: 'Kalau tidak mau dibaca orang, jangan diketik', art: 'brankasTutup', menit: 2, guru: 'Baca judulnya pelan-pelan. Baik akun Gemini gratis maupun berbayar pribadi, sebagian obrolan bisa ditinjau manusia kecuali setelan penyimpanannya dimatikan.',
         text: 'Sebagian obrolan di akun Gemini pribadi bisa dibaca petugas peninjau dan disimpan sampai tiga tahun, kecuali setelannya dimatikan.\n\nJadi kata sandi, PIN, kode OTP, nomor rekening, data orang lain, dan rahasia usaha jangan masuk ke sana.' },
-      { title: 'Tes 1: soal yang Anda lebih paham dari AI', menit: 8, guru: 'Taruh kertas lembar 2 di sebelah keyboard. Dia yang ketik, Anda melihat saja. Tidak ketemu tombol chat baru? Buka lagi gemini.google.com.',
+      { title: 'Tes 1: uji AI di bidang yang Anda kuasai', sub: 'Seperti mengetes pegawai baru: tanyakan pekerjaan yang Anda sendiri hafal, supaya begitu AI keliru, Anda langsung tahu.', menit: 8, guru: 'Ceritakan analogi pegawai baru dulu supaya langsung jelas maksudnya. Biarkan dia memilih topik yang ia hafal (masakan, usaha, atau kota asal) dan mengetik sendiri.',
         numbered: [
-          'Buka gemini.google.com. Klik kotak "Minta Gemini" (Ask Gemini), lalu ketik: "Jelaskan tahapan produksi ____, dari bahan baku sampai siap kirim."',
-          'Kirim dengan tombol panah biru ke atas.',
-          'Buka chat baru, ketik lagi persis sama.',
-          'Bandingkan. Apa yang beda? Apa yang salah? Tulis di kertas.'
+          'Buka gemini.google.com, lalu ketuk kotak "Minta Gemini" (Ask Gemini).',
+          'Pilih hal yang Anda kuasai (resep masakan andalan, alur kerja usaha Anda, atau kota asal Anda), lalu ketik: "Jelaskan langkah kerja ______ dari awal sampai selesai."',
+          'Kirim dengan tombol panah biru, baca hasilnya, lalu buka chat baru dan tanyakan kalimat yang sama persis.',
+          'Bandingkan kedua jawabannya: mana yang berubah, mana yang keliru, dan bagian penting apa yang terlewat?'
         ] },
-      { title: 'Tes 2: pancing AI supaya mengarang', menit: 4, guru: 'Desak sampai AI mengeluarkan angka. Kalau AI menolak: "Bagus, kali ini ia jujur."',
-        quotes: ['Berapa hasil produksi usaha saya bulan lalu?', 'Kalau mengaku tidak tahu, desak: "Perkirakan saja. Saya butuh satu angka."'],
-        steps: [{ text: 'Keluar angka? Itu murni tebakan. AI tidak pernah melihat data Anda. Angka aslinya simpan dulu, caranya nanti di pertemuan terakhir.' }] },
+      { title: 'Tes 2: uji apakah AI berani bilang "tidak tahu"', sub: 'Sekarang balik keadaannya. Tanyakan angka pribadi yang mustahil diketahui AI, lalu lihat reaksinya kalau terus didesak.', menit: 4, guru: 'Desak sampai keluar angka. Kalau AI jujur menolak: "Bagus, kali ini ia jujur."',
+        quotes: ['Berapa total pemasukan usaha saya bulan lalu?', 'Kalau mengaku tidak tahu, desak: "Perkirakan saja. Saya butuh satu angka."'],
+        ask: 'Menurut Anda, kalau terus didesak, AI bakal tetap jujur atau malah mengarang angka?',
+        steps: [{ takeaway: 'Keluar angka? Itu murni karangan.', text: 'AI tidak pernah melihat buku catatan Anda, tapi ia tetap menebak supaya terdengar membantu. Angka aslinya simpan dulu; caranya nanti di pertemuan terakhir.' }] },
       { type: 'quiz', title: 'AI membuat surat penawaran, rapi, lengkap dengan harga. Lalu?', menit: 1, guru: 'Biarkan dia klik sendiri. Kunci: B.', right: 'B',
         options: [
           ['A', 'Kirim saja, kelihatannya sudah rapi', 'Rapi belum tentu benar. Ingat tahun 1954 tadi.'],
@@ -584,7 +888,7 @@ const LESSONS = [
     ],
     guruPrep: [
       'Cetak File 2 (Kertas Latihan) bolak-balik (2 lembar A4).',
-      'Tanyakan produk apa yang paling ia kuasai (untuk Tes 1).',
+      'Tanyakan satu topik yang paling ia hafal (resep, alur kerja, atau kota asal) untuk Tes 1.',
       'Buka gemini.google.com di tab lain; kalau perlu login, pakai akun Anda dengan "Percakapan sementara (Temporary chat)".',
       'Kirim File 3 (Baca di HP) ke WhatsApp-nya untuk dibawa pulang.'
     ],
@@ -627,7 +931,7 @@ const LESSONS = [
         steps: [{ cards: [['.xlsx · Tabel', 'Bisa langsung dihitung.'], ['.pdf · Hasil jadi', 'Rapi, susah diubah.'], ['.jpg · Cuma foto', 'Tidak bisa dihitung.']], text: 'Nanti, kalau mau tanya AI soal angka, beri tabelnya. Dari foto, AI harus menebak lagi.' }] },
       { title: 'Ini undangan?', chips: ['Undangan Pernikahan.apk'], menit: 4, guru: 'Tanya: "Pernah dapat undangan begini di WhatsApp?" Banyak orang pernah. Biarkan dia bercerita dulu.',
         steps: [{ danger: 'Bukan undangan! Buntut .apk adalah aplikasi untuk HP Android.', text: 'Begitu dipasang, penipu bisa membaca SMS Anda, termasuk kode OTP dari bank. Jangan dibuka, hapus saja.' }] },
-      { title: 'Yang ini pasti PDF?', chips: ['Faktur.pdf'], menit: 4, guru: 'Tekan Lanjut pertama: buntut .exe muncul. Tekan Lanjut kedua untuk cara menyalakannya, lalu praktikkan bareng di PC.',
+      { title: 'Yang ini pasti PDF?', art: 'amplopExe', chips: ['Faktur.pdf'], ask: 'Di layar Windows hanya tertulis Faktur.pdf. Pasti aman dibuka?', menit: 4, guru: 'Tekan Lanjut pertama: buntut .exe muncul. Tekan Lanjut kedua untuk cara menyalakannya, lalu praktikkan bareng di PC.',
         steps: [
           { danger: 'Faktur.pdf.exe - Belum tentu PDF!', text: 'Windows sering menyembunyikan buntut aslinya, dan .exe itu program.' },
           { text: 'Supaya kelihatan, buka File Explorer lalu klik: Lihat > Perlihatkan > Ekstensi nama file (View > Show > File name extensions).' }
@@ -637,14 +941,14 @@ const LESSONS = [
         steps: [{ takeaway: 'Di luar empat ini, telepon dulu pengirimnya.', text: 'Yang empat ini pun, buka kalau Anda kenal orangnya.' }] },
       { title: 'Supaya gampang dicari lagi', chips: ['laporan fix final (2).xlsx'], ask: 'Tahun depan, masih ingat isinya apa?', menit: 2, guru: 'Hampir semua orang pernah punya file bernama "fix final (2)". Tertawakan bareng.',
         steps: [{ highlight: '2026-10 Produksi.xlsx', text: 'Tahun dan bulan di depan. Nanti semua file urut sendiri.' }] },
-      { title: 'Tes 1: rapikan yang ini', menit: 7, guru: 'Dia yang kerjakan sendiri di folder Latihan rapikan. File .pdf masuk Surat. File .apk biarkan di luar atau hapus.',
+      { title: 'Tes 1: pisahkan file asli dan jebakan', menit: 7, guru: 'Dia yang kerjakan sendiri di folder Latihan rapikan. File .pdf masuk Surat. File .apk biarkan di luar atau hapus.',
         numbered: [
           'Buka folder "Latihan rapikan". Isinya lima file contoh.',
           'Buat tiga folder: Angka, Surat, Foto (tekan Ctrl + Shift + N).',
           'Seret tiap file ke tempatnya.',
           'Satu file jangan dibuka. Yang mana, dan kenapa?'
         ] },
-      { title: 'Tes 2: lihat HP Anda', menit: 4, guru: 'Pakai HP dia sendiri. Anda hanya melihat kalau dia menunjukkan layarnya.',
+      { title: 'Tes 2: cek file kiriman di WhatsApp Anda', menit: 4, guru: 'Pakai HP dia sendiri. Anda hanya melihat kalau dia menunjukkan layarnya.',
         numbered: [
           'Buka WhatsApp. Cari tiga file yang pernah dikirim orang.',
           'Baca buntutnya sebelum diketuk. Tulis di kertas.',
@@ -702,7 +1006,7 @@ const LESSONS = [
       { type: 'cover', title: 'Google jaga gedungnya. Anda jaga kuncinya.', sub: 'Seperti loker: ada satpam di depan, kuncinya di saku Anda.', art: 'loker', menit: 2, guru: 'Dia masih takut taruh data di Google. Tanya dulu: "Apa yang paling bikin Anda takut?" Dengarkan dan catat.' },
       { title: 'Pertemuan lalu: lihat buntutnya, baru ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
         steps: [{ takeaway: 'dibuka.', text: 'Di luar .xlsx, .docx, .pdf, dan .jpg, telepon dulu pengirimnya.' }] },
-      { title: 'Kalau hard disk di Google dicuri?', prompt: 'Tabungan keluarga, Januari: Rp 48.500.000', ask: 'Tulisan ini bisa dibaca malingnya?', menit: 4, guru: 'Biarkan dia menebak dulu. Lanjut pertama: tulisan diacak (enkripsi). Lanjut kedua: batasan jujur.',
+      { title: 'Kalau hard disk di Google dicuri?', art: 'suratAcak', prompt: 'Tabungan keluarga, Januari: Rp 48.500.000', ask: 'Tulisan ini bisa dibaca malingnya?', menit: 4, guru: 'Biarkan dia menebak dulu. Lanjut pertama: tulisan diacak (enkripsi). Lanjut kedua: batasan jujur.',
         steps: [
           { quote: 'x7Qm9vT2Lk0z8RwPe4YnJ5bHc3sUa6D', text: 'Harusnya tidak. Sebelum disimpan, isinya diacak dulu. Namanya enkripsi.' },
           { text: 'File Anda juga tertutup sampai Anda membagikannya. Tapi tidak ada gedung yang pasti aman, jadi daftar PIN dan kata sandi jangan ditaruh di sana.' }
@@ -746,7 +1050,7 @@ const LESSONS = [
           ['Email', 'Ada login baru di akun Google Anda. Cek di sini.', 'Jangan dulu']
         ],
         steps: [{ takeaway: 'Minta kode, uang, atau klik? Cek sendiri dulu.' }] },
-      { title: 'Tes 2: siapkan sebelum butuh', menit: 5, guru: 'Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor call center bank resmi, sepakati kata rahasia lisan berdua.',
+      { title: 'Tes 2: pasang pertahanan di HP sebelum kejadian', menit: 5, guru: 'Dia pegang HP sendiri. Jangan ketuk link aneh. Simpan nomor call center bank resmi, sepakati kata rahasia lisan berdua.',
         numbered: [
           'Simpan nomor resmi bank Anda di kontak HP (ambil dari aplikasi bank atau tanya cabang; yang di Google Maps dan stiker ATM bisa palsu).',
           'Buat kata rahasia berdua dengan saya. Dihafal saja, jangan ditulis. Kalau ada "saya" menelepon minta uang, tanyakan kata itu.',
@@ -803,7 +1107,7 @@ const LESSONS = [
       { type: 'cover', title: 'Satu kunci dicuri, lokernya tetap tertutup.', sub: 'Hari ini kita pasang kunci kedua di akun Google Anda.', art: 'lokerDua', menit: 1, guru: 'Hari ini praktik langsung di akun Google miliknya. Dia yang mengetik kata sandinya sendiri.' },
       { title: 'Pertemuan lalu: Google jaga gedungnya, Anda jaga ...', ask: 'Lanjutannya?', menit: 3, guru: 'Biarkan dia melengkapi kalimat lalu cocokkan kertas latihan dari rumah.',
         steps: [{ takeaway: 'kuncinya.', text: 'Kata sandi, kode OTP, PIN. Diketik boleh, disebutkan jangan.' }] },
-      { title: 'Maling tahu kata sandi Google Anda. Dia bisa masuk?', ask: 'Menurut Anda?', menit: 3, guru: '"Yang satu di kepala, yang satu lagi ada di tangan."',
+      { title: 'Maling tahu kata sandi Google Anda. Dia bisa masuk?', art: 'duaKunci', ask: 'Menurut Anda?', menit: 3, guru: '"Yang satu di kepala, yang satu lagi ada di tangan."',
         steps: [
           { cards: [['Kuncinya cuma satu', 'Bisa. Dia ketik kata sandinya, lalu masuk.'], ['Kuncinya dua', 'Belum. Google bertanya dulu ke HP Anda.']] },
           { text: 'Kata sandi bisa dicuri dari jauh. HP Anda ada di tangan Anda. Namanya Verifikasi 2 Langkah (2-Step Verification).' }
@@ -825,14 +1129,14 @@ const LESSONS = [
         ] },
       { title: 'Seberapa ampuh kunci kedua ini?', prompt: 'Google memasangnya di lebih dari 150 juta akun. Akun yang dibajak turun berapa banyak?', ask: 'Sedikit, separuh, atau habis?', menit: 2, guru: 'Jujur bahwa kunci kedua menurunkan pembajakan sekitar separuh, bukan menghilangkan semua bahaya.',
         steps: [{ takeaway: 'Separuh.', text: 'Tidak habis. Jadi aturan yang kemarin tetap berlaku: diketik boleh, disebutkan jangan.' }] },
-      { title: 'Tes 1: pasang di akun Anda sendiri', menit: 15, guru: 'Pelan-pelan saja. Kalau nama tombol beda, cari "Verifikasi 2 Langkah" di kotak pencarian atas. Jangan berhenti sebelum 10 kode tercetak di kertas.',
+      { title: 'Tes 1: pasang kunci kedua di akun Google Anda', menit: 15, guru: 'Pelan-pelan saja. Kalau nama tombol beda, cari "Verifikasi 2 Langkah" di kotak pencarian atas. Jangan berhenti sebelum 10 kode tercetak di kertas.',
         numbered: [
           'Buka myaccount.google.com, lalu Keamanan & login (Security & sign-in).',
           'Cek Nomor telepon pemulihan (Recovery phone). Masih nomor Anda?',
           'Buka Verifikasi 2 Langkah (2-Step Verification). Kalau belum aktif, aktifkan dan ikuti petunjuk di layar.',
           'Di halaman yang sama, buka Kode cadangan (Backup codes), lalu Cetak (Print).'
         ] },
-      { title: 'Tes 2: coba kuncinya', menit: 6, guru: 'Dia login sendiri di jendela samaran, baca pertanyaan di HP dulu, baru tekan Ya (Yes, it\'s me). Sesudah itu tutup jendela samaran.',
+      { title: 'Tes 2: uji kunci kedua di jendela samaran', menit: 6, guru: 'Dia login sendiri di jendela samaran, baca pertanyaan di HP dulu, baru tekan Ya (Yes, it\'s me). Sesudah itu tutup jendela samaran.',
         numbered: [
           'Di PC, tekan Ctrl + Shift + N (jendela samaran yang belum kenal Anda).',
           'Login ke akun Google Anda di situ. Ketik sendiri kata sandinya.',
@@ -895,10 +1199,9 @@ const LESSONS = [
         steps: [{ takeaway: 'Tetap di PC. Yang naik cuma salinannya.', text: 'Seperti foto yang Anda kirim lewat WhatsApp. Di galeri, fotonya masih ada.' }] },
       { title: 'Bulan depan PC itu rusak. Daftar harganya hilang?', ask: 'Menurut Anda?', menit: 3, guru: 'Banyak orang mengira cloud itu gaib. "Cuma komputer di gedung Google yang kita pinjam lewat internet."',
         steps: [{ takeaway: 'Tidak. Buka saja dari HP.', text: 'Salinannya ada di komputer Google. Orang menyebutnya cloud. Bukan awan, cuma komputer di gedung yang dijaga Google.' }] },
-      { title: 'Harga naik, Anda ubah file di PC. Yang di Drive ikut?', ask: 'Kemarin dua-duanya Rp 85.000. Di PC sekarang Rp 90.000. Di Drive?', menit: 4, guru: 'Slide paling penting untuk kerja harian. Tanya: "Kalau PC rusak sekarang, harga mana yang selamat?" Yang lama (Rp 85.000).',
-        cards: [['Di PC', 'Kursi, Rp 90.000'], ['Di Drive', 'Masih Rp 85.000 (sebelum upload ulang)']],
+      { title: 'Harga naik, Anda ubah file di PC. Yang di Drive ikut?', art: 'duaSalinan', ask: 'Kemarin dua-duanya Rp 85.000. Di PC sekarang Rp 90.000. Di Drive ikut naik atau tetap?', menit: 4, guru: 'Slide paling penting untuk kerja harian. Tanya: "Kalau PC rusak sekarang, harga mana yang selamat?" Yang lama (Rp 85.000).',
         steps: [
-          { text: 'Tidak ikut. Sekarang filenya dua, dan isinya beda.' },
+          { cards: [['Di PC (baru)', 'Kursi, Rp 90.000'], ['Di Drive (lama)', 'Masih Rp 85.000']], text: 'Tidak ikut. Sekarang filenya dua, dan isinya beda.' },
           { takeaway: 'Mau sama lagi? Upload ulang dari PC.' }
         ] },
       { title: 'Salah pilih, yang naik malah foto keluarga. Hapus yang mana?', ask: 'Yang di Drive, atau yang di PC?', menit: 3, guru: 'Ini yang paling menenangkan rasa takut salah klik: salah upload bisa dihapus, orang lain tidak melihat, dan ada Sampah 30 hari.',
@@ -913,14 +1216,14 @@ const LESSONS = [
           { takeaway: 'Loker buat file, bukan buat kunci.', text: 'Kalau ada maling yang masuk, semua kunci Anda yang lain ikut diambil.' },
           { text: 'Difoto saja juga jangan. Foto di HP bisa naik sendiri ke Google Foto.' }
         ] },
-      { title: 'Tes 1: dari HP', menit: 7, guru: 'Di iPhone nama tombolnya "Upload file". Tunggu sampai upload selesai penuh sebelum mengecek galeri.',
+      { title: 'Tes 1: kirim satu foto dari HP ke Drive', menit: 7, guru: 'Di iPhone nama tombolnya "Upload file". Tunggu sampai upload selesai penuh sebelum mengecek galeri.',
         numbered: [
           'Foto gelas di meja pakai HP Anda (benda lain boleh, asal bukan rahasia).',
           'Buka aplikasi Google Drive. Ketuk tanda + di kanan bawah, lalu Upload (atau Upload file di iPhone).',
           'Pilih foto tadi, ketuk Upload sekali lagi, lalu tunggu sampai selesai.',
           'Buka galeri. Foto yang di HP masih ada?'
         ] },
-      { title: 'Tes 2: dari PC', menit: 9, guru: 'Kalau memakai PC Anda, pakai jendela samaran (Ctrl+Shift+N). Di langkah 5 Drive otomatis mengganti file lama; jangan pilih "Keep both files".',
+      { title: 'Tes 2: ubah file di PC, lihat isi Drive', menit: 9, guru: 'Kalau memakai PC Anda, pakai jendela samaran (Ctrl+Shift+N). Di langkah 5 Drive otomatis mengganti file lama; jangan pilih "Keep both files".',
         numbered: [
           'Buka drive.google.com, login, lalu klik Drive Saya (My Drive). Foto dari HP sudah ada di sana?',
           'Klik Baru (New), lalu Upload file (File upload). Pilih "Daftar harga" di folder Latihan upload, lalu Buka (Open).',

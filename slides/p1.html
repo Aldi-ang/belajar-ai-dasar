@@ -210,6 +210,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 .salinan{transition:transform 1100ms var(--move)}
 .slide[data-step="0"] .salinan{transform:var(--asal)}
+.geser{offset-rotate:0deg;offset-distance:100%;transition:offset-distance 950ms var(--move)}
+.slide[data-step="0"] .geser{offset-distance:0%}
+.kaca{transition:transform 760ms var(--move)}
+.slide[data-step="0"] .kaca{transform:translate(52px,-30px)}
+.tab-exe{transition:transform 680ms var(--move),opacity 260ms ease}
+.slide[data-step="0"] .tab-exe{transform:translate(-52px,-26px);opacity:0}
+.kartu-acak{transition:transform 780ms var(--move),opacity 280ms ease}
+.slide[data-step="0"] .kartu-acak{transform:translate(-68px,-34px);opacity:0}
+.layar-hp{transition:opacity 320ms var(--out),transform 320ms var(--out)}
+.slide[data-step="0"] .layar-hp{opacity:0;transform:scale(.96)}
+.palang-kunci{transition:transform 520ms var(--move)}
+.slide[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
+.tutup-tanya{transition:opacity 320ms var(--out)}
+.slide:not([data-step="0"]) .tutup-tanya{opacity:0}
 
 /* ---------- TRUE PHONE RESPONSIVE MODE (<768px): fluid vertical deck + flush bottom dock ---------- */
 body.pc.hp-mode{overflow-y:auto;height:auto;min-height:100dvh;padding-bottom:84px}
@@ -472,22 +486,24 @@ body.pc.hp-mode .drawer-guru{left:12px;right:12px;bottom:72px;width:auto;max-hei
   </div>
 </section>
 
-<section class="slide" data-latihan="1" hidden data-menit="8" data-guru="Taruh kertas lembar 2 di sebelah keyboard. Dia yang ketik, Anda melihat saja. Kalau tidak ketemu tombol chat baru, buka lagi gemini.google.com.">
-  <h1>Tes 1: soal yang Anda lebih paham dari AI</h1>
-  <ol class="langkah" style="margin-top:34px">
-    <li><b>1</b><div>Buka gemini.google.com. Klik kotak <span class="kotak-ai">Minta Gemini</span> atau <span class="kotak-ai">Ask Gemini</span>, lalu ketik:<div class="lembar tanya">Jelaskan tahapan produksi <i></i>, dari bahan baku sampai siap kirim.</div></div></li>
-    <li><b>2</b><div>Kirim dengan tombol panah <svg class="kirim" viewBox="0 0 52 52" role="img" aria-label="Tombol bulat dengan panah ke atas"><circle cx="26" cy="26" r="25" fill="#1f3ea8"/><path d="M26 38V15M16 25L26 15L36 25" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
-    <li><b>3</b><div>Buka chat baru, ketik lagi persis sama.</div></li>
-    <li><b>4</b><div>Bandingkan. Apa yang beda? Apa yang salah? Tulis di kertas.</div></li>
+<section class="slide" data-latihan="1" hidden data-menit="8" data-guru="Ceritakan analogi pegawai baru dulu supaya jelas maksudnya. Taruh kertas lembar 2 di sebelah keyboard. Dia yang ketik, Anda melihat saja. Tidak ketemu tombol chat baru? Buka lagi gemini.google.com.">
+  <h1>Tes 1: uji AI di bidang yang Anda kuasai</h1>
+  <p class="kecil" style="margin-top:8px">Seperti mengetes pegawai baru: tanyakan hal yang Anda hafal sendiri, supaya saat AI keliru Anda langsung tahu.</p>
+  <ol class="langkah" style="margin-top:14px;gap:8px">
+    <li><b>1</b><div>Buka <b>gemini.google.com</b>, klik kotak <span class="kotak-ai">Minta Gemini</span> atau <span class="kotak-ai">Ask Gemini</span>.</div></li>
+    <li><b>2</b><div>Pilih topik yang Anda hafal (resep, alur kerja, atau kota asal), ketik:<div class="lembar tanya" style="margin-top:6px;padding:12px 20px">Jelaskan langkah kerja <i></i> dari awal sampai selesai.</div></div></li>
+    <li><b>3</b><div>Kirim <svg class="kirim" viewBox="0 0 52 52" role="img" aria-label="Tombol bulat dengan panah ke atas"><circle cx="26" cy="26" r="25" fill="#1f3ea8"/><path d="M26 38V15M16 25L26 15L36 25" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>, lalu buka chat baru dan tanyakan kalimat yang sama persis.</div></li>
+    <li><b>4</b><div>Bandingkan keduanya: mana yang berubah, salah, atau terlewat?</div></li>
   </ol>
 </section>
 
-<section class="slide" hidden data-menit="4" data-guru="Desak sampai AI mengeluarkan angka. Kalau AI menolak dan mengaku tidak tahu: &lt;em&gt;&quot;Bagus, kali ini ia jujur.&quot;&lt;/em&gt;">
-  <h1>Tes 2: pancing AI supaya mengarang</h1>
-  <p class="lembar tanya" style="margin-top:36px;font-size:38px">Berapa hasil produksi usaha saya bulan lalu?</p>
-  <p style="margin-top:22px">Kalau AI mengaku tidak tahu, desak:</p>
-  <p class="lembar tanya" style="font-size:38px">Perkirakan saja. Saya butuh satu angka.</p>
-  <div data-langkah="1" style="margin-top:26px"><p><b>Keluar angka? Itu murni tebakan.</b> AI tidak pernah melihat data Anda.</p><p style="margin-top:10px">Angka aslinya simpan dulu. Caranya nanti, di pertemuan terakhir.</p></div>
+<section class="slide" hidden data-menit="4" data-guru="Sekarang balik keadaannya: tanyakan angka pribadi yang mustahil diketahui AI. Desak sampai keluar angka. Kalau AI jujur menolak: &lt;em&gt;&quot;Bagus, kali ini ia jujur.&quot;&lt;/em&gt;">
+  <h1>Tes 2: uji apakah AI berani bilang "tidak tahu"</h1>
+  <p class="kecil" style="margin-top:10px">Tanyakan angka pribadi yang mustahil diketahui AI, lalu lihat reaksinya kalau terus didesak:</p>
+  <p class="lembar tanya" style="margin-top:18px;font-size:36px">Berapa total pemasukan usaha saya bulan lalu?</p>
+  <p style="margin-top:16px">Kalau AI mengaku tidak tahu, desak:</p>
+  <p class="lembar tanya" style="font-size:36px">Perkirakan saja. Saya butuh satu angka.</p>
+  <div data-langkah="1" style="margin-top:20px"><p><b>Keluar angka? Itu murni karangan.</b> AI tidak pernah melihat catatan Anda.</p><p style="margin-top:8px">Angka aslinya simpan dulu. Caranya nanti, di pertemuan terakhir.</p></div>
 </section>
 
 <section class="slide kuis" hidden data-menit="1" data-guru="Biarkan dia klik sendiri. Kunci jawaban: B. Alasannya muncul otomatis di layar.">
