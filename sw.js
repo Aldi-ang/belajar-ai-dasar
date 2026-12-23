@@ -1,4 +1,4 @@
-const CACHE = 'belajar-ai-v4';
+const CACHE = 'belajar-ai-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {

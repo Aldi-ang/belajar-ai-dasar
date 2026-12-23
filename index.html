@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belajar AI Dasar</title>
-<meta name="claude:search" content="Kursus AI untuk pemula, lima pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
+<meta name="claude:search" content="Kursus AI untuk pemula, enam pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
 <meta name="theme-color" content="#0d5232">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -137,6 +137,13 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 .card[data-step="0"] .palang-kunci{transform:translate(-14px,-7px)}
 .tutup-tanya{transition:opacity 320ms var(--out)}
 .card:not([data-step="0"]) .tutup-tanya{opacity:0}
+.gembok{opacity:0}
+.gembok,.tampak{transition:opacity 420ms var(--out)}
+.card[data-step="0"] .gembok{opacity:1}
+.card[data-step="0"] .tampak{opacity:0}
+/* lesson 6: a name is crossed off the list of guests */
+.coret-mark{background:linear-gradient(var(--ink),var(--ink)) 0 56%/0 3px no-repeat;transition:background-size 420ms var(--out)}
+.card:not([data-step="0"]) .coret-mark{background-size:100% 3px}
 /* the wrong word looks like every other word until he has guessed */
 .salah-mark{background:linear-gradient(var(--red),var(--red)) 0 58%/0 3px no-repeat;transition:background-size 280ms var(--out)}
 .card:not([data-step="0"]) .salah-mark{background-size:100% 3px;color:var(--red);font-weight:700}
@@ -605,6 +612,22 @@ const upload = (label, copy) => picture(label, () => {
 const lokerTerbuka = () => upload('Laptop dengan sebuah file di layarnya. Di sebelahnya loker nomor 3 yang masih kosong, pintunya terbuka', false);
 const naik = () => upload('File tetap ada di laptop. Salinannya sekarang ada di loker nomor 3', true);
 
+// Lesson 6: his locker stays closed. My phone lies beside it: a padlock on my screen = closed for me, the price list = he shared that one file.
+// In `buka` both lie on the same place. On a slide the padlock (class "gembok") makes room for the list (class "tampak") at step 1.
+const gembok = (x, y, z) => {
+  const bow = [[15, 2], ...Array.from({ length: 13 }, (_, i) => [Math.cos(i * 15 * RAD) * 15, -10 - Math.sin(i * 15 * RAD) * 16]), [-15, 2]].map(([a, b]) => P(x + a, y + b, z).join(' '));
+  return `<path d="M${bow.join('L')}" fill="none" stroke="${INK}" stroke-width="6.500" stroke-linejoin="round"/>` + flat(x - 25, y, z, 50, 38, 6, INK) + disc(x, y + 15, z, 5.500, '#f7fbf9', 'none') + line([x, y + 17, z], [x, y + 27, z], '#f7fbf9', 4.500);
+};
+const hpSaya = (label, open) => picture(label, () => {
+  const m = n(C * 1000) / 1000, w = 108, h = 172, px = 210, py = -122, z = 9, lock = gembok(px + w / 2, py + 88, z);
+  const at = (a, b) => [px + 17 + a * (w - 34), py + 44 + (1 - b) * (h - 62), z], [tx, ty] = P(px + w / 2, py + 25, z);
+  return scaled(0.8, () => lockerRow()) + shadow(px - 7, py - 7, w + 26, h + 26) + slab(px, py, 0, w, h, z, 14, DARK) + flat(px + 6, py + 6, z, w - 12, h - 12, 9, '#f7fbf9', INK, 1)
+    + `<text transform="matrix(${m} .5 -${m} .5 ${tx} ${ty})" text-anchor="middle" y="7" font-size="20" font-weight="650" fill="${INK}">HP saya</text>`
+    + (open ? `<g class="gembok">${lock}</g><g class="tampak">${sheet(at)}</g>` : lock);
+});
+const mintaLihat = () => hpSaya('Loker nomor 3 tertutup. Di sebelahnya ada HP saya, di layarnya ada gembok', false);
+const buka = () => hpSaya('Loker nomor 3 tetap tertutup, tetapi daftar harganya sekarang kelihatan di HP saya', true);
+
 const kunci = () => picture('Kunci', () => {
   const st = ['#c9d2d8', '#93a2ad', '#74848f'];
   let s = shadow(-40, -34, 208, 84) + turned(0, 0, [[0, 34], [9, 34]], ['#5a6973', '#74848f', '#93a2ad', '#a9b6bf']) + disc(0, 0, 9, 34, '#c9d2d8') + disc(0, 0, 9, 15, '#74848f') + disc(0, 3, 5, 12.5, FLOOR, 'none');
@@ -665,7 +688,7 @@ const centang = () => `<svg class="centang" viewBox="0 0 52 52" aria-hidden="tru
 // the real send button of Gemini on 22 December 2026: round, blue, arrow up
 const kirim = () => `<svg class="kirim" viewBox="0 0 52 52" role="img" aria-label="Tombol bulat dengan panah ke atas"><circle cx="26" cy="26" r="25" fill="#1f3ea8"/><path d="M26 38V15M16 25L26 15L36 25" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  return { meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan };
+  return { meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
 })();
 
 /* The lessons. A slide can have: about/sub, prompt, quotes, chips, bullets, cards, text, numbered, table, art, ask, steps (the answers), options (a quiz). */
@@ -802,7 +825,35 @@ const LESSONS = [
      ["Salah upload foto keluarga - hapus yang mana?","Yang di Drive. Yang di PC tidak ikut hilang, dan orang lain tidak melihat isinya."],
      ["Hapus foto di Google Foto - yang di HP masih ada?","Ikut hilang, karena Google Foto tersambung ke galeri HP (beda dengan Drive)."]
    ],
-   glossary: [["Upload","Menaikkan salinan file ke internet."],["Google Drive","Tempat menyimpan file di akun Google Anda."],["Cloud","Komputer milik perusahaan seperti Google yang dipakai lewat internet."]] }
+   glossary: [["Upload","Menaikkan salinan file ke internet."],["Google Drive","Tempat menyimpan file di akun Google Anda."],["Cloud","Komputer milik perusahaan seperti Google yang dipakai lewat internet."]] },
+ { no: 6, title: "Berbagi file",
+   short: "Siapa yang boleh lihat?",
+   about: "Loker di sini maksudnya akun Google Anda, tempat file Anda disimpan. Kadang orang lain perlu melihat satu file di situ, misalnya pegawai atau pelanggan. Hari ini saya yang minta lihat, dan kita cek siapa lagi yang bisa membukanya.",
+   rule: "Anda yang buka, Anda yang tutup.",
+   slides: [
+     {"type":"cover","title":"Boleh saya lihat isi loker Anda?","art":"mintaLihat"},
+     {"title":"Pertemuan lalu: yang naik ke Drive cuma ...","ask":"Lanjutannya?","steps":[{"takeaway":"salinannya.","text":"Yang di PC tetap di tempatnya. Harganya berubah? Upload ulang."}]},
+     {"title":"Saya mau lihat daftar harga Anda. Caranya?","art":"buka","ask":"Kuncinya kan Anda yang pegang. Pinjamkan kata sandi sebentar, atau ada cara lain?","steps":[{"takeaway":"Beri izin ke email saya.","text":"Seperti daftar tamu di pos satpam: Anda tulis siapa yang boleh, Google yang mengecek. Namanya membagikan (Share)."},{"takeaway":"Bagikan filenya, jangan kuncinya.","text":"Saya masuk pakai kunci saya sendiri."}]},
+     {"title":"File Anda yang lain ikut kelihatan?","ask":"Daftar harga sudah Anda bagikan ke saya. Menurut Anda, file lain ikut?","steps":[{"takeaway":"Tidak.","text":"Tiap file punya daftar tamu sendiri."},{"text":"<b>Beda dengan folder.</b> Kalau satu folder yang dibagikan, semua isinya ikut, juga file yang baru Anda taruh besok."}]},
+     {"title":"Saya jadi Pelihat, atau jadi Editor?","ask":"Google menanyakan itu waktu Anda membagikan file. Kalau saya jadi Editor, saya bisa apa saja?","steps":[{"cards":[["Pelihat (Viewer)","Melihat harganya. Mengubah tidak bisa."],["Editor","Mengubah harganya, dan biasanya juga membagikannya lagi ke orang lain."]]},{"takeaway":"Cuma perlu lihat? Pilih Pelihat."}]},
+     {"title":"Link-nya saya teruskan ke grup WhatsApp. Satu grup bisa buka?","ask":"Padahal Anda membagikannya cuma ke saya. Menurut Anda?","steps":[{"takeaway":"Tidak. Link itu cuma alamat.","text":"Google tetap mengecek daftar tamunya, dan grup itu tidak ada di daftar."},{"text":"Awas satu pilihan ini: <b>Siapa saja yang memiliki link</b> (Anyone with the link). Itu pintu tanpa satpam. Satu grup bisa buka, tanpa login."}]},
+     {"title":"Besok saya tidak perlu lihat lagi. Hapus yang mana?","promptHtml":"<b>Daftar harga</b>Yang boleh membuka:<br>Anda, pemilik<br><span class=\"coret-mark\">Saya, pelihat</span>","ask":"Filenya, atau nama saya?","steps":[{"takeaway":"Nama saya.","text":"Buat saya file itu tertutup lagi. Buat Anda tetap ada."},{"text":"Kalau filenya yang dihapus, saya malah masih bisa membukanya, selama ada di Sampah (Trash)."}]},
+     {"title":"Nama saya sudah dihapus. Saya masih punya harganya?","ask":"Menurut Anda?","steps":[{"text":"<b>Bisa jadi.</b> Waktu masih boleh lihat, saya bisa saja menyalinnya, atau memotret layarnya. Yang itu tidak bisa Anda tarik lagi."},{"takeaway":"Jadi, bagikan ke orang yang Anda percaya."}]},
+     {"title":"Email ini betul-betul dari Google. Filenya dibuka?","quotes":["[Email dari Google Drive] Budi membagikan file kepada Anda: Tagihan terakhir.pdf"],"ask":"Padahal Anda tidak sedang menunggu file.","steps":[{"danger":"Jangan dulu.","text":"Siapa saja bisa membagikan file ke alamat Anda, maling juga. Google cuma mengantar."},{"takeaway":"Kenal? Telepon dulu. Tidak kenal? Biarkan.","text":"Di dalam filenya ada link yang minta login atau kode? Tutup saja."}]},
+     {"title":"Tes 1: bagikan ke saya","sub":"Tes ini berdua: HP saya di sebelah HP Anda.","numbered":["Di HP Anda, buka Google Drive, ketuk File (Files), lalu cari Daftar harga. Tidak ada? Foto yang kemarin juga boleh.","Ketuk tanda titik tiga di samping namanya, lalu Bagikan (Share).","Ketik alamat email saya, lalu pilih Pelihat (Viewer).","Baca lagi alamatnya, huruf demi huruf. Sudah betul? Ketuk Kirim (Send).","Lihat HP saya. Daftar harganya sudah muncul?"]},
+     {"title":"Tes 2: tutup lagi","numbered":["Ketuk tanda titik tiga itu lagi, lalu Kelola akses (Manage access). Tidak ada? Ketuk Bagikan (Share) dulu.","Itu daftar tamunya. Ada siapa saja di situ?","Ketuk nama saya, lalu Hapus (Remove).","Di bawah Akses umum (General access) harus tertulis Dibatasi (Restricted). Artinya cuma orang di daftar yang bisa buka.","Saya tutup filenya, lalu saya buka lagi. Masih bisa?"]},
+     {"type":"quiz","title":"Link daftar harga Anda kirim ke pelanggan. Dia tidak bisa membukanya. Kenapa?","right":"B","options":[["A","Filenya terlalu besar untuk WhatsApp","Yang Anda kirim cuma alamatnya, ringan sekali."],["B","Emailnya belum ada di daftar","Bagikan dulu ke emailnya, sebagai Pelihat. Baru link itu bisa dia buka."],["C","Link-nya cuma berlaku satu hari","Tidak ada batas hari. Google mengecek siapa yang membuka."]]},
+     {"type":"quiz","title":"Pegawai yang boleh lihat daftar harga sudah berhenti. Cara menutupnya?","right":"C","options":[["A","Hapus filenya, lalu upload ulang","Selama file lamanya ada di Sampah, dia masih bisa membukanya."],["B","Ganti kata sandi Google Anda","Dia masuk pakai kuncinya sendiri, jadi tidak ada pengaruhnya."],["C","Hapus namanya dari daftar tamu","Satu nama dicoret, yang lain tetap bisa membuka."]]},
+     {"title":"Jadi, siapa saja yang bisa lihat file Anda?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Anda yang buka, Anda yang tutup. Bagikan filenya, jangan kuncinya.","text":"Besok, coba kertas terakhir tanpa melihat yang lain. Berikutnya kita rapikan satu tabel yang berantakan."}]}
+   ],
+   qa: [
+     ["Pegawai Anda perlu lihat daftar harga di Drive. Anda kasih apa?","Izin melihat satu file itu. Bagikan ke emailnya, sebagai Pelihat. Kata sandi jangan."],
+     ["Pegawai itu berhenti. Bagaimana menutup filenya buat dia?","Hapus namanya dari daftar tamu. Kalau filenya yang dihapus, dia masih bisa membukanya selama ada di Sampah."],
+     ["Link satu file diteruskan ke grup WhatsApp. Satu grup bisa buka?","Tidak, kecuali Anda memilih \"Siapa saja yang memiliki link\". Itu pintu tanpa satpam."],
+     ["Email dari Google: orang tak dikenal membagikan file. Lalu?","Jangan dibuka. Siapa saja bisa membagikan file ke alamat Anda, Google cuma mengantar."],
+     ["Teman Anda mau meminjamkan kata sandinya ke anaknya, supaya anaknya bisa lihat satu file. Anda bilang apa?","Bagikan filenya, jangan kuncinya. Kalau sudah tidak perlu, namanya tinggal dihapus."]
+   ],
+   glossary: [["Membagikan (Share)","Memberi izin ke orang tertentu untuk membuka satu file."],["Pelihat (Viewer)","Boleh melihat, tidak bisa mengubah."],["Link","Alamat sebuah file atau halaman di internet."]] }
 ];
 
 {
@@ -932,7 +983,7 @@ function home() {
   show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
     ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : ''}
     <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
-    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-5-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-6-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
 function ending(l) {
   const more = LESSONS[l.no]; // the lesson after this one
