@@ -165,6 +165,11 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 .card[data-step="0"] .new{opacity:0}
 .out td{background:linear-gradient(var(--ink),var(--ink)) 0 52%/0 3px no-repeat #fff;transition:background-size 420ms var(--out)}
 .card:not([data-step="0"]) .out td{background-size:100% 3px}
+/* lesson 8: the letters above a table, the column that the formula counts, what I typed and how it is read, his electricity */
+.excel .abc th{font-weight:700}
+.card:not([data-step="0"]) .lit td:last-child{background-color:#cfe3d8}
+.card:not([data-step="0"]) .lit .abc th:last-child{background-color:var(--ink);color:#fff}
+.duo{--k1:5em;--k2:10.6em}.pay{--k1:7.9em;--k2:5.4em;--k3:5.4em}.pay .swap i{white-space:nowrap}.power{--k1:5.1em;--k2:2.9em;--k3:4.5em;--k4:1.9em;--k5:1.9em}
 .cut table{outline:3px dashed var(--ink);outline-offset:3px}.cut{padding:6px;margin-inline:-6px}
 .cut b,.cut .swap i+i{font-weight:700;color:var(--green)}
 /* the wrong word looks like every other word until he has guessed */
@@ -185,7 +190,8 @@ figure svg{display:block;width:100%;max-height:7.5rem}
   figure svg,.lesson~figure svg{max-height:17rem}
   #back{flex:0 0 11rem}
   #next{flex:0 0 16rem}
-  .home{max-width:42rem}
+  .home{max-width:52rem}
+  .home .list{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.home .list li+li{margin-top:0} /* eight lessons on one screen */
   .ending .btn{max-width:26rem}
   .options .btn{max-width:36rem}
   .qa .btn{max-width:16rem}
@@ -721,7 +727,14 @@ const tabel = () => picture('Laptop dengan tabel yang rapi di layarnya', () => s
   return s;
 }));
 
-  return { tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
+// lesson 8, for the list on the first page: the same laptop, the total stands beside the table
+const hitung = () => picture('Laptop dengan tabel di layarnya, totalnya di kotak hijau di sampingnya', () => shadow(-12, -8, 274, 190) + laptop(0, 0, 0, (S, bar) => {
+  let s = bar(0.07, 0.93, 0.1, 0.9, '#fff');
+  for (const b of [0.8, 0.65, 0.5, 0.35, 0.2]) s += line(S(0.12, b), S(b === 0.5 ? 0.36 : 0.32, b), '#5a6973', 4) + line(S(0.44, b), S(0.54, b), GREEN, 4);
+  return s + bar(0.64, 0.88, 0.5, 0.82, GREEN) + line(S(0.7, 0.71), S(0.82, 0.71), '#fff', 5) + line(S(0.7, 0.61), S(0.82, 0.61), '#fff', 5);
+}));
+
+  return { hitung, tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
 })();
 
 /* Lesson 7: the delivery note, the way Excel shows it. A real table, not a drawing. ">" in front = on the right side of the cell: Excel counts with it.
@@ -729,15 +742,20 @@ const tabel = () => picture('Laptop dengan tabel yang rapi di layarnya', () => s
 const TABLE = (() => {
   const text = (v) => v.replace('>', ''), side = (v) => (v[0] === '>' ? ' class="n"' : '');
   const cell = (v) => (v.includes('|') ? `<td><span class="swap">${v.split('|').map((t) => `<i${side(t)}>${text(t)}</i>`).join('')}</span></td>` : v[0] === '<' ? v : `<td${side(v)}>${text(v)}</td>`);
-  const table = (rows, { kind = '', first = 0, total = '', out = [] } = {}) => { const cols = Math.max(...rows.map((r) => r.length));
-    const width = [...(first ? ['1.5em'] : []), ...['--k1', '--k2', '--k3', '--k4'].slice(0, cols).map((k) => `var(${k})`)]; // exact columns: the moving numbers count on them
-    return `<div class="excel ${kind}"><table>${width.map((w) => `<col style="width:${w}">`).join('')}${rows.map((r, i) => `<tr${out.includes(i) ? ' class="out"' : ''}>${first ? `<th>${first + i}</th>` : ''}${r.length === 1 ? `<td colspan="${cols}">${r[0]}</td>` : r.map(cell).join('')}</tr>`).join('')}</table>${total && `<p class="total">Jumlah: <b>${total}</b></p>`}</div>`; };
+  const table = (rows, { kind = '', first = 0, total = '', bar = total && `Jumlah: <b>${total}</b>`, out = [] } = {}) => { const cols = Math.max(...rows.map((r) => r.length));
+    const width = [...(first ? ['1.5em'] : []), ...['--k1', '--k2', '--k3', '--k4', '--k5'].slice(0, cols).map((k) => `var(${k})`)]; // exact columns: the moving numbers count on them
+    return `<div class="excel ${kind}"><table>${width.map((w) => `<col style="width:${w}">`).join('')}${rows.map((r, i) => `<tr${out.includes(i) ? ' class="out"' : ''}>${first ? `<th>${first + i}</th>` : ''}${r.length === 1 ? `<td colspan="${cols}">${r[0]}</td>` : r.map(cell).join('')}</tr>`).join('')}</table>${bar && `<p class="total">${bar}</p>`}</div>`; };
   const NOTE = [['KIRIMAN NOVEMBER 2026'], ['Tanggal', 'Toko', 'Barang'], ['>3 Nov 2026', 'Toko Maju', '20 kursi'], ['', '', '5 meja'], ['5/11', 'Toko Asri', '10 kursi'], ['Total minggu 1', '', '>35'], ['', '', ''], ['Selasa 10/11', 'Tk. Maju', '8 kursi'], ['12-11-26', 'Bu Rina', '2 lemari']];
   const HEAD = ['Tanggal', 'Toko', 'Barang', 'Jumlah'], TIDY = [HEAD, ['>3 Nov 2026', 'Toko Maju', 'kursi', '>20'], ['>3 Nov 2026', 'Toko Maju', 'meja', '>5'], ['>5 Nov 2026', 'Toko Asri', 'kursi', '>10'], ['>10 Nov 2026', 'Toko Maju', 'kursi', '>8'], ['>12 Nov 2026', 'Bu Rina', 'lemari', '>2']];
   // the number stands before the word, and after the answer it goes to the column Jumlah (--d: how many digits)
   const split = (r, i) => { const [, n, word] = r[2].match(/^(\d+) (.+)$/) || []; return n ? [r[0], r[1], `<td><span class="word" style="--d:${n.length}">${word}</span></td>`, `<td class="n"><span class="num" style="--d:${n.length}">${n}</span></td>`] : i ? ['<td colspan="2">' + r[0] + '</td>', '', '<td class="n"><span class="num stay">35</span></td>'] : [...r, '<td><span class="new">Jumlah</span></td>']; };
   const SPLIT = NOTE.filter((r, i) => i && i !== 6).map(split), PLAIN = [HEAD, ['>3 Nov 2026', 'Toko Maju', 'kursi', '>20'], ['', '', 'meja', '>5'], ['5/11', 'Toko Asri', 'kursi', '>10'], ['<td colspan="2">Total minggu 1</td>', '', '>35'], ['Selasa 10/11', 'Tk. Maju', 'kursi', '>8'], ['12-11-26', 'Bu Rina', 'lemari', '>2']];
   const swap = (a, b) => `<span class="swap"><i>${a}</i><i>${b}</i></span>`;
+  // Lesson 8: a total beside the table. A phone has no room for column F, so it stands in the bar below. After the phone call 8 chairs are 18: together 55.
+  const last = (r, v) => [...r.slice(0, 3), v], NOW = TIDY.map((r, i) => (i === 4 ? last(r, '>18') : r)), f2 = (a, b) => `Di samping tabel, di kotak F2: <b>${b ? swap(a, b) : a}</b>`;
+  const abc = (html, names) => html.replace(/(<col[^>]*>)<tr/, `$1<tr class="abc">${names.map((x) => `<th>${x}</th>`).join('')}</tr><tr`);
+  const power = (sep) => abc(table([['Bulan', 'kWh', 'Bayar', '', ''], ['Agu 2026', '>310', '>450.000', '', ''], ['Sep 2026', '>295', sep, '', ''], ['Okt 2026', '>330', '>480.000', '', '']], { kind: 'power', first: 1 }), ['', 'A', 'B', 'C', 'D', 'E']);
+  const pay = (a, b, c, sum) => table([['', 'Saya ketik', 'Dibaca'], ['Toko Maju', '>1.500.000', a], ['Toko Asri', '>750.000', b], ['Bu Rina', '>250.000', c], ['<td><b>Total</b></td>', '<td class="n"><b>2.500.000</b></td>', `<td class="n"><b>${sum}</b></td>`]], { kind: 'pay' });
   return {
     awal: table(NOTE, { kind: 'three', first: 1 }),
     hitung: table(NOTE.map((r, i) => (i === 5 ? [r[0], '', '<td class="n seen">35</td>'] : r)), { kind: 'three', first: 1 }),
@@ -747,6 +765,16 @@ const TABLE = (() => {
     nama: table([HEAD, TIDY[1], ['Selasa 10/11|>10 Nov 2026', 'Tk. Maju|Toko Maju', 'kursi', '>8']]),
     rapi: table(TIDY, { total: swap('?', '45') }),
     pesan: table([HEAD, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12'], ['>13 Nov 2026', 'Toko Asri', 'meja', '>3'], ['>13 Nov 2026', 'Bu Rina', 'lemari', '>1']]),
+    ketik: table(TIDY, { bar: f2('45') }),
+    telepon: table(NOW, { bar: f2('?', '45') }),
+    rumus: abc(table(NOW, { kind: 'lit', bar: f2('?', '55') }), ['A', 'B', 'C', 'D']),
+    dua: table(NOW.map((r, i) => (i === 1 ? last(r, '>20|>25') : r)), { bar: `Saya ketik: <b>55</b></p><p class="total">Pakai rumus: <b>${swap('55', '60')}</b>` }),
+    baru: table([...NOW, ['|>13 Nov 2026', '|Toko Asri', '|kursi', '|>12']], { bar: f2('55', '67') }),
+    file: table([['File', 'Kotak panjang di atas'], ['Pertama', '45'], ['Kedua', '=SUM(B:B)']], { kind: 'duo' }),
+    cara: table([['', 'Indonesia', 'Amerika'], ['Satu setengah', '>1,5', '>1.5'], ['Seribu lima ratus', '>1.500', '>1,500'], ['Satu juta', '>1.000.000', '>1,000,000']], { kind: 'pay' }),
+    baca: pay('>?|>tulisan', '>?|>750', '>?|>250', '1000'),
+    lokal: pay('>tulisan|>1.500.000', '>750|>750.000', '>250|>250.000', swap('1000', '2.500.000')),
+    listrik: power('>430.000'), tagihan: power('>430.000|>530.000'),
   };
 })();
 
@@ -942,7 +970,39 @@ const LESSONS = [
      ["Coba ingat satu catatan Anda sendiri, misalnya listrik atau bensin. Satu barisnya berisi apa? Kolomnya apa saja?","Contohnya listrik: satu baris satu bulan. Kolomnya bulan, pemakaian, dan harga."],
      ["Mau merapikan file asli Anda?","Salin dulu filenya, lalu rapikan salinannya. Salah hapus? Tekan Ctrl + Z."]
    ],
-   glossary: [["Baris (Row)","Berjajar ke samping, nomornya 1, 2, 3."],["Kolom (Column)","Berderet ke bawah, hurufnya A, B, C."],["Mengurutkan (Sort)","Menyusun baris, misalnya menurut tanggal."]] }
+   glossary: [["Baris (Row)","Berjajar ke samping, nomornya 1, 2, 3."],["Kolom (Column)","Berderet ke bawah, hurufnya A, B, C."],["Mengurutkan (Sort)","Menyusun baris, misalnya menurut tanggal."]] },
+ { no: 8, title: "Tabel yang menghitung", icon: "hitung",
+   short: "Supaya totalnya selalu ikut",
+   about: "Ini tabel kiriman dari pertemuan lalu, sudah rapi. Di sampingnya saya ketik totalnya: 45. Hari ini tabelnya kita suruh menghitung sendiri. Nanti kalau AI menyebut angka, tinggal Anda cocokkan.",
+   rule: "Angka diketik, total dihitung.",
+   slides: [
+     {"type":"cover","title":"Satu angka berubah. Totalnya?","html":TABLE.ketik},
+     {"title":"Pertemuan lalu: satu baris, satu kejadian. Satu kolom, satu macam ...","ask":"Lanjutannya?","steps":[{"takeaway":"isi.","text":"Di kolom Jumlah cuma ada angka. Makanya bisa dijumlah."}]},
+     {"type":"quiz","title":"Toko Maju menelepon: 18 kursi, bukan 8.","html":TABLE.telepon,"ask":"Angka 8-nya sudah saya ganti. Total yang saya ketik di F2 jadi berapa?","right":"A","options":[["A","Tetap 45","Padahal yang benar 55. Angka 45 itu saya ketik, Excel tidak tahu kalau itu total. Dan dia diam saja."],["B","Jadi 55","55 itu yang benar. Tapi 45 tadi saya ketik, jadi tidak ikut berubah."]]},
+     {"type":"quiz","title":"Sekarang di F2 saya ketik perintah: =SUM(D:D)","html":TABLE.rumus,"ask":"Tanda = artinya hitung, SUM artinya jumlah. Kira-kira D:D itu apa?","right":"B","options":[["A","Kotak D","Satu kotak namanya pakai nomor, misalnya D5."],["B","Seluruh kolom D","Bacanya: hitung jumlah seluruh kolom D. Perintah begini namanya rumus. Sekarang totalnya 55."]]},
+     {"type":"quiz","title":"Totalnya saya bikin dua. Mana yang ikut berubah?","html":TABLE.dua,"ask":"Di baris pertama, 20 kursi saya ganti jadi 25.","right":"A","options":[["A","Yang pakai rumus","Angka diketik, total dihitung. Yang saya ketik tetap 55."],["B","Yang saya ketik","Yang saya ketik itu angka biasa. Dia tidak tahu apa-apa soal kolom Jumlah."]]},
+     {"type":"quiz","title":"Besoknya ada kiriman baru. Rumusnya harus diganti?","html":TABLE.baru,"ask":"Kirimannya masuk di baris paling bawah.","right":"B","options":[["A","Harus","D:D itu seluruh kolom, termasuk baris yang baru."],["B","Tidak usah","Baris baru langsung ikut, totalnya 67. Makanya totalnya di samping. Di bawah itu tempat kiriman berikutnya."]]},
+     {"type":"quiz","title":"Dua file, totalnya sama-sama 45. Yang mana yang diketik?","html":TABLE.file,"ask":"Totalnya saya klik satu-satu. Ini yang muncul di kotak panjang di atas tabel.","right":"A","options":[["A","File pertama","Cuma angka, berarti diketik. Ada tanda =, berarti dihitung. Cek juga file dari pegawai Anda."],["B","File kedua","Di situ ada tanda =, berarti dihitung."]]},
+     {"title":"Sekarang soal uang. 1.500 itu berapa?","ask":"Seribu lima ratus, atau satu setengah?","steps":[{"takeaway":"Dua-duanya bisa.","html":TABLE.cara,"text":"Buat kita seribu lima ratus. Buat orang Amerika satu setengah: di sana titik sama dengan koma kita."}]},
+     {"type":"quiz","title":"Tiga pembayaran, harusnya 2.500.000. Tabelnya bilang 1000.","html":TABLE.baca,"ask":"Rumusnya betul. Saya salah ketik, atau tabelnya salah baca?","right":"B","options":[["A","Salah ketik","Tiga angkanya sudah betul saya ketik."],["B","Salah baca","Tabelnya ikut cara Amerika, jadi 750.000 dibaca 750. Yang 1.500.000 titiknya dua, jadi dianggap tulisan dan dilewati."]]},
+     {"type":"quiz","title":"Membetulkannya di mana?","html":TABLE.lokal,"right":"B","options":[["A","Di rumusnya","Rumusnya sudah betul. Dia cuma menjumlah apa yang dibaca."],["B","Di setelannya","File, Setelan (Settings), Lokalitas (Locale): pilih Indonesia. Yang telanjur salah harus diketik ulang. Jadi, cek Lokalitas dulu, baru ketik angkanya."]]},
+     {"type":"quiz","title":"AI juga bisa menjumlah. Kenapa pakai rumus?","ask":"AI bilang totalnya 2.500.000, rumus juga. Mana yang kelihatan cara menghitungnya?","right":"A","options":[["A","Rumus","Klik kotaknya, kelihatan apa yang dijumlah. AI menebak, rumus menghitung."],["B","Jawaban AI","Dari AI yang kelihatan cuma jawabannya, dan kadang meleset."]]},
+     {"title":"Tes 1: tulis rumusnya","html":TABLE.listrik,"ask":"Ini catatan listrik. Tulis di kertas: apa rumus untuk total kolom Bayar, dan di kotak mana?","steps":[{"takeaway":"=SUM(C:C)","text":"Di luar tabel, misalnya di E2."}]},
+     {"title":"Ternyata tagihan September 530.000","html":TABLE.tagihan,"ask":"Totalnya sudah pakai rumus. Berapa kotak yang harus Anda ganti?","steps":[{"takeaway":"Satu kotak: C3.","text":"Totalnya ikut sendiri."}]},
+     {"title":"Tes 2: pindahkan ke Google","sub":"Tes ini di PC, bersama saya. Filenya ada di saya.","numbered":["Upload file Kiriman rapi ke Drive, lalu klik dua kali.","Klik File, lalu Simpan sebagai Google Spreadsheet (Save as Google Sheets).","Klik File, lalu Setelan (Settings). Di Lokalitas (Locale) pilih Indonesia, lalu Simpan Setelan (Save settings)."],"takeaway":"Sekarang ada dua file yang namanya sama. Pakai tabel Google yang baru itu."},
+     {"title":"Tes 3: suruh dia menghitung","sub":"Masih di tabel Google yang tadi.","numbered":["Klik kotak F2, ketik 1.500.000, tekan Enter. Pakai tombol titik yang di sebelah koma. Menempel di kanan? Berarti dibaca angka. Di kiri? Cek lagi Lokalitasnya.","Klik F2 lagi, ketik =SUM(D:D), tekan Enter. Muncul 45?","Ganti 8 di kotak D5 jadi 18. Totalnya ikut?","Isi baris 7: 13 Nov 2026, Toko Asri, kursi, 12. Sekarang totalnya berapa?"]},
+     {"type":"quiz","title":"Satu angka Anda ganti, tapi totalnya tidak berubah. Kenapa?","right":"C","options":[["A","Filenya belum disimpan","Disimpan atau belum, rumus langsung menghitung lagi."],["B","Tabelnya belum diurutkan","Urutannya bebas, jumlahnya tetap sama."],["C","Totalnya cuma diketik","Klik kotaknya. Kalau di atas cuma ada angka, ganti dengan rumus."]]},
+     {"type":"quiz","title":"Di tabel Google Anda ketik 2.000.000. Angkanya menempel di kiri. Artinya?","right":"A","options":[["A","Dibaca sebagai tulisan","Angka menempel di kanan, tulisan di kiri. Cek Lokalitasnya, lalu ketik ulang semuanya."],["B","Kolomnya kurang lebar","Kolom yang sempit tidak memindahkan angka ke kiri."],["C","Angkanya terlalu besar","Dua juta itu kecil buat tabel."]]},
+     {"title":"Jadi, kenapa total jangan diketik?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Angka diketik, total dihitung.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Pertemuan berikutnya kita bertanya ke AI soal tabel ini, lalu kita cek jawabannya."}]}
+   ],
+   qa: [
+     ["Anda mau menjumlah seluruh kolom B. Apa yang Anda ketik?","=SUM(B:B). Tanpa tanda = di depan, itu cuma tulisan."],
+     ["Pegawai Anda mengirim file yang ada totalnya. Bagaimana Anda tahu total itu dihitung, bukan diketik?","Klik kotaknya, lalu lihat kotak panjang di atas tabel. Ada tanda =, berarti dihitung."],
+     ["Di tabel Google Anda ketik 3.000.000. Angkanya menempel di kiri. Apa yang Anda cek?","Setelan Lokalitasnya. Pilih Indonesia, lalu ketik ulang. Sudah Indonesia? Pakai tombol titik yang di sebelah koma."],
+     ["Kenapa rumusnya jangan ditaruh di kolom yang dijumlah?","Dia ikut menghitung dirinya sendiri. Taruh di samping tabel."],
+     ["Ambil satu catatan Anda sendiri, misalnya listrik atau bensin. Total apa yang ingin Anda lihat? Rumusnya bagaimana?","Contohnya bensin: kalau harganya di kolom C, rumusnya =SUM(C:C)."]
+   ],
+   glossary: [["Rumus (Formula)","Perintah menghitung, selalu diawali tanda =."],["Google Spreadsheet (Google Sheets)","Tabel buatan Google, mirip Excel."],["Lokalitas (Locale)","Setelan negara, untuk arti titik dan koma."]] }
 ];
 
 {
@@ -1070,11 +1130,11 @@ function page(l, i) {
 
 /* ---------- start page, end page, questions, words ---------- */
 function home() {
-  const stop = mem.last.match(/^#p(\d+)-(\d+)$/), l = stop && LESSONS[stop[1] - 1];
+  const stop = mem.last.match(/^#p(\d+)-(\d+)$/), l = stop && LESSONS[stop[1] - 1], more = !(l && stop[2] > 1) && mem.done.length && LESSONS[Math.max(...mem.done)]; // not halfway: the lesson after the last one he finished
   show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
-    ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : ''}
+    ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : more ? link(`#p${more.no}`, `Lanjut ke pelajaran ${more.no}<span>${more.title}</span>`, 'go two') : ''}
     <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.icon || x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
-    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-7-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-8-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
 function ending(l) {
   const more = LESSONS[l.no]; // the lesson after this one
