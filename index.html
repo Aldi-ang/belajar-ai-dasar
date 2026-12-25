@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belajar AI Dasar</title>
-<meta name="claude:search" content="Kursus AI untuk pemula, enam pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
+<meta name="claude:search" content="Kursus AI untuk pemula, tujuh pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
 <meta name="theme-color" content="#0d5232">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -144,6 +144,29 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 /* lesson 6: a name is crossed off the list of guests */
 .coret-mark{background:linear-gradient(var(--ink),var(--ink)) 0 56%/0 3px no-repeat;transition:background-size 420ms var(--out)}
 .card:not([data-step="0"]) .coret-mark{background-size:100% 3px}
+/* lesson 7: a table the way Excel shows it. On a narrow phone it may use the edge of the page too */
+.excel{--k1:6.2em;--k2:5.25em;--k3:3.85em;--k4:3.85em;--p:.3em;width:max-content;max-width:calc(100% + 1.2rem);margin-inline:-.6rem;overflow-x:auto;font-size:.9rem;line-height:1.24;font-variant-numeric:tabular-nums lining-nums}
+.excel table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:1px}
+.excel td,.excel th{height:1.5em;padding:0 var(--p);border:0 solid var(--line);border-width:0 1.5px 1.5px 0;font-weight:400;text-align:left;white-space:nowrap;background-color:#fff}
+.excel tr:first-child>*{border-top-width:1.5px}.excel tr>:first-child{border-left-width:1.5px}
+.excel th{padding:0;text-align:center;background-color:var(--tint)}
+.excel .n{text-align:right}
+.three{--k1:7.1em;--k3:4.4em}.split{--k3:4.25em}
+.excel .total{display:flex;justify-content:flex-end;gap:.35em;padding:.15em .6em .25em;border:1.5px solid var(--line);border-top:0;background:var(--tint)}
+.swap{display:grid}.total .swap{text-align:right}
+.swap i{grid-area:1/1;font-style:normal;transition:opacity 420ms var(--out)}.swap .n{justify-self:end}
+.card[data-step="0"] .swap i+i,.card:not([data-step="0"]) .swap i:first-child{opacity:0}
+.seen{transition:background-color 300ms var(--out),color 300ms var(--out)}
+.card:not([data-step="0"]) .excel .seen{background-color:var(--ink);color:#fff}
+.num,.word{display:inline-block;transition:transform 1000ms var(--move)}.new{transition:opacity 300ms var(--out)}
+.card[data-step="0"] .num{transform:translateX(calc(var(--d)*1ch + 2*var(--p) - var(--k3) - var(--k4)))}
+.card[data-step="0"] .stay{transform:translateX(calc(-1*var(--k4)))}
+.card[data-step="0"] .word{transform:translateX(calc(var(--d)*1ch + .27em))}
+.card[data-step="0"] .new{opacity:0}
+.out td{background:linear-gradient(var(--ink),var(--ink)) 0 52%/0 3px no-repeat #fff;transition:background-size 420ms var(--out)}
+.card:not([data-step="0"]) .out td{background-size:100% 3px}
+.cut table{outline:3px dashed var(--ink);outline-offset:3px}.cut{padding:6px;margin-inline:-6px}
+.cut b,.cut .swap i+i{font-weight:700;color:var(--green)}
 /* the wrong word looks like every other word until he has guessed */
 .salah-mark{background:linear-gradient(var(--red),var(--red)) 0 58%/0 3px no-repeat;transition:background-size 280ms var(--out)}
 .card:not([data-step="0"]) .salah-mark{background-size:100% 3px;color:var(--red);font-weight:700}
@@ -688,10 +711,47 @@ const centang = () => `<svg class="centang" viewBox="0 0 52 52" aria-hidden="tru
 // the real send button of Gemini on 22 December 2026: round, blue, arrow up
 const kirim = () => `<svg class="kirim" viewBox="0 0 52 52" role="img" aria-label="Tombol bulat dengan panah ke atas"><circle cx="26" cy="26" r="25" fill="#1f3ea8"/><path d="M26 38V15M16 25L26 15L36 25" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  return { meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
+// lesson 7, for the list on the first page: a laptop with a tidy table
+const tabel = () => picture('Laptop dengan tabel yang rapi di layarnya', () => shadow(-12, -8, 274, 190) + laptop(0, 0, 0, (S, bar) => {
+  const A = [0.07, 0.4, 0.72, 0.93], B = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9];
+  let s = bar(0.07, 0.93, 0.1, 0.9, '#fff') + bar(0.07, 0.93, 0.74, 0.9, '#cfe3d8');
+  for (const a of A) s += line(S(a, 0.1), S(a, 0.9), '#9fada6', 1.6);
+  for (const b of B) s += line(S(0.07, b), S(0.93, b), '#9fada6', 1.6);
+  for (const b of B.slice(0, 5)) { const top = b === 0.74; s += line(S(0.12, b + 0.08), S(top ? 0.34 : 0.3, b + 0.08), top ? INK : '#5a6973', 4) + line(S(0.45, b + 0.08), S(top ? 0.63 : 0.6, b + 0.08), top ? INK : '#5a6973', 4) + line(S(0.81, b + 0.08), S(0.89, b + 0.08), top ? INK : GREEN, 4); }
+  return s;
+}));
+
+  return { tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
 })();
 
-/* The lessons. A slide can have: about/sub, prompt, quotes, chips, bullets, cards, text, numbered, table, art, ask, steps (the answers), options (a quiz). */
+/* Lesson 7: the delivery note, the way Excel shows it. A real table, not a drawing. ">" in front = on the right side of the cell: Excel counts with it.
+   "a|b" = a, and after the answer b. The rows are the same as on paper. */
+const TABLE = (() => {
+  const text = (v) => v.replace('>', ''), side = (v) => (v[0] === '>' ? ' class="n"' : '');
+  const cell = (v) => (v.includes('|') ? `<td><span class="swap">${v.split('|').map((t) => `<i${side(t)}>${text(t)}</i>`).join('')}</span></td>` : v[0] === '<' ? v : `<td${side(v)}>${text(v)}</td>`);
+  const table = (rows, { kind = '', first = 0, total = '', out = [] } = {}) => { const cols = Math.max(...rows.map((r) => r.length));
+    const width = [...(first ? ['1.5em'] : []), ...['--k1', '--k2', '--k3', '--k4'].slice(0, cols).map((k) => `var(${k})`)]; // exact columns: the moving numbers count on them
+    return `<div class="excel ${kind}"><table>${width.map((w) => `<col style="width:${w}">`).join('')}${rows.map((r, i) => `<tr${out.includes(i) ? ' class="out"' : ''}>${first ? `<th>${first + i}</th>` : ''}${r.length === 1 ? `<td colspan="${cols}">${r[0]}</td>` : r.map(cell).join('')}</tr>`).join('')}</table>${total && `<p class="total">Jumlah: <b>${total}</b></p>`}</div>`; };
+  const NOTE = [['KIRIMAN NOVEMBER 2026'], ['Tanggal', 'Toko', 'Barang'], ['>3 Nov 2026', 'Toko Maju', '20 kursi'], ['', '', '5 meja'], ['5/11', 'Toko Asri', '10 kursi'], ['Total minggu 1', '', '>35'], ['', '', ''], ['Selasa 10/11', 'Tk. Maju', '8 kursi'], ['12-11-26', 'Bu Rina', '2 lemari']];
+  const HEAD = ['Tanggal', 'Toko', 'Barang', 'Jumlah'], TIDY = [HEAD, ['>3 Nov 2026', 'Toko Maju', 'kursi', '>20'], ['>3 Nov 2026', 'Toko Maju', 'meja', '>5'], ['>5 Nov 2026', 'Toko Asri', 'kursi', '>10'], ['>10 Nov 2026', 'Toko Maju', 'kursi', '>8'], ['>12 Nov 2026', 'Bu Rina', 'lemari', '>2']];
+  // the number stands before the word, and after the answer it goes to the column Jumlah (--d: how many digits)
+  const split = (r, i) => { const [, n, word] = r[2].match(/^(\d+) (.+)$/) || []; return n ? [r[0], r[1], `<td><span class="word" style="--d:${n.length}">${word}</span></td>`, `<td class="n"><span class="num" style="--d:${n.length}">${n}</span></td>`] : i ? ['<td colspan="2">' + r[0] + '</td>', '', '<td class="n"><span class="num stay">35</span></td>'] : [...r, '<td><span class="new">Jumlah</span></td>']; };
+  const SPLIT = NOTE.filter((r, i) => i && i !== 6).map(split), PLAIN = [HEAD, ['>3 Nov 2026', 'Toko Maju', 'kursi', '>20'], ['', '', 'meja', '>5'], ['5/11', 'Toko Asri', 'kursi', '>10'], ['<td colspan="2">Total minggu 1</td>', '', '>35'], ['Selasa 10/11', 'Tk. Maju', 'kursi', '>8'], ['12-11-26', 'Bu Rina', 'lemari', '>2']];
+  const swap = (a, b) => `<span class="swap"><i>${a}</i><i>${b}</i></span>`;
+  return {
+    awal: table(NOTE, { kind: 'three', first: 1 }),
+    hitung: table(NOTE.map((r, i) => (i === 5 ? [r[0], '', '<td class="n seen">35</td>'] : r)), { kind: 'three', first: 1 }),
+    pisah: table(SPLIT, { kind: 'split', total: swap('35', '80') }),
+    dobel: table(PLAIN, { out: [4], total: swap('80', '45') }),
+    potong: table([['|>3 Nov 2026', '|Toko Maju', 'meja', '>5']], { kind: 'cut' }),
+    nama: table([HEAD, TIDY[1], ['Selasa 10/11|>10 Nov 2026', 'Tk. Maju|Toko Maju', 'kursi', '>8']]),
+    rapi: table(TIDY, { total: swap('?', '45') }),
+    pesan: table([HEAD, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12'], ['>13 Nov 2026', 'Toko Asri', 'meja', '>3'], ['>13 Nov 2026', 'Bu Rina', 'lemari', '>1']]),
+  };
+})();
+
+/* The lessons. A slide can have: about/sub, prompt, quotes, chips, bullets, cards, text, numbered, table, html, art, ask, steps (the answers), options (a quiz).
+   "icon" is the drawing on the first page, when the first slide has no "art". */
 const LESSONS = [
  { no: 1, title: "Apa itu AI",
    short: "Kenapa bisa salah?",
@@ -853,7 +913,36 @@ const LESSONS = [
      ["Email dari Google: orang tak dikenal membagikan file. Lalu?","Jangan dibuka. Siapa saja bisa membagikan file ke alamat Anda, Google cuma mengantar."],
      ["Teman Anda mau meminjamkan kata sandinya ke anaknya, supaya anaknya bisa lihat satu file. Anda bilang apa?","Bagikan filenya, jangan kuncinya. Kalau sudah tidak perlu, namanya tinggal dihapus."]
    ],
-   glossary: [["Membagikan (Share)","Memberi izin ke orang tertentu untuk membuka satu file."],["Pelihat (Viewer)","Boleh melihat, tidak bisa mengubah."],["Link","Alamat sebuah file atau halaman di internet."]] }
+   glossary: [["Membagikan (Share)","Memberi izin ke orang tertentu untuk membuka satu file."],["Pelihat (Viewer)","Boleh melihat, tidak bisa mengubah."],["Link","Alamat sebuah file atau halaman di internet."]] },
+ { no: 7, title: "Tabel yang rapi", icon: "tabel",
+   short: "Supaya Excel tidak salah hitung",
+   about: "Ini catatan kiriman barang, seperti yang biasa kita ketik di Excel. Nanti Anda bisa bertanya ke AI soal tabel Anda sendiri. Supaya jawabannya tidak gampang salah, tabelnya harus rapi.",
+   rule: "Satu baris, satu kejadian. Satu kolom, satu macam isi.",
+   slides: [
+     {"type":"cover","title":"Catatan ini jelas?","html":TABLE.awal},
+     {"title":"Pertemuan lalu: Anda yang buka, Anda yang ...","ask":"Lanjutannya?","steps":[{"takeaway":"tutup.","text":"Hapus namanya dari daftar tamu. Filenya tetap ada buat Anda."}]},
+     {"type":"quiz","title":"Semuanya ada berapa barang?","html":TABLE.hitung,"ask":"Hitung sendiri dulu. Kalau Excel yang menjumlah kolom Barang, hasilnya sama?","right":"B","options":[["A","Sama","Kita melewati baris 6, karena itu total. Excel tidak tahu itu."],["B","Beda","Yang benar 45, Excel bilang 35. Cuma baris 6 yang dia hitung, dan dia diam saja."]]},
+     {"title":"Kenapa 20 kursi tidak dihitung?","html":TABLE.pisah,"ask":"Angka 20-nya kan jelas. Menurut Anda?","steps":[{"takeaway":"Buat Excel itu tulisan.","text":"Angka dan nama barangnya menempel jadi satu. Sekarang angkanya punya kolom sendiri, dan ikut dihitung."}]},
+     {"type":"quiz","title":"Sekarang Excel bilang 80. Kok bisa?","html":TABLE.dobel,"ask":"Padahal yang benar 45.","right":"B","options":[["A","Excel salah hitung","Hitungannya benar. Semua angka di kolom itu memang 80."],["B","Total minggu 1 ikut dihitung","45 ditambah 35 jadi 80. Total boleh ada, tapi di luar tabel. Judul dan baris kosong juga keluar."]]},
+     {"type":"quiz","title":"Satu baris saya gunting, lalu saya kasih ke orang lain.","html":TABLE.potong,"ask":"Dia tahu 5 meja ini buat siapa?","right":"B","options":[["A","Tahu","Di guntingan itu tidak ada tanggal, tidak ada nama toko."],["B","Tidak","Tanggal dan tokonya tertinggal di baris atasnya. Di Excel pun baris bisa pindah, misalnya waktu tabelnya diurutkan. Karena itu setiap baris harus lengkap."]]},
+     {"type":"quiz","title":"Toko Maju dan Tk. Maju. Buat Excel itu satu toko?","html":TABLE.nama,"right":"B","options":[["A","Satu toko","Kita tahu orangnya sama. Excel cuma mencocokkan hurufnya."],["B","Dua toko","Excel cuma mencocokkan hurufnya. Tanggal juga: 5/11 bisa dibaca 5&nbsp;November, bisa juga 11&nbsp;Mei. Pilih satu cara, lalu pakai terus."]]},
+     {"type":"quiz","title":"Sudah rapi. Excel bilang berapa?","html":TABLE.rapi,"right":"B","options":[["A","35","Itu waktu angkanya masih menempel dengan nama barang."],["B","45","Sekarang hitungan Excel benar. Satu baris, satu kejadian. Satu kolom, satu macam isi."],["C","80","Itu waktu total minggu pertama masih di dalam tabel."]]},
+     {"title":"Di rumah Anda sudah ada tabel serapi ini. Apa itu?","ask":"Anda sudah memegangnya puluhan tahun.","steps":[{"takeaway":"Buku tabungan.","text":"Satu transaksi, satu baris. Walau harinya sama, tanggalnya tetap ditulis."}]},
+     {"type":"quiz","title":"AI kan pintar. Kenapa tabelnya masih harus rapi?","ask":"AI ketemu baris yang tanggalnya kosong. Dia bertanya dulu, atau menebak?","right":"B","options":[["A","Bertanya","Kadang iya, tapi jangan diandalkan."],["B","Menebak","Yang tidak jelas dilewati Excel, dan ditebak AI. Dua-duanya sering diam saja. Makin rapi tabelnya, makin sedikit yang ditebak."]]},
+     {"title":"Tes 1: catat pesan ini","quotes":["[WhatsApp dari pegawai Anda, Jumat 13 November 2026] Toko Asri ambil 12 kursi sama 3 meja. Bu Rina ambil 1 lemari."],"ask":"Ambil kertas dan pulpen, lalu catat dalam tabel, seperti di Excel. Jadi berapa baris?","steps":[{"takeaway":"Tiga baris.","html":TABLE.pesan,"text":"Tanggalnya ditulis tiga kali, Toko Asri dua kali."}]},
+     {"title":"Tes 2: rapikan yang di PC","sub":"Tes ini di PC, bersama saya. Filenya ada di saya.","numbered":["Buka Catatan kiriman, di Excel atau di Google Drive. Klik huruf C di atas kolomnya. Di kanan bawah tertulis Jumlah: 35 (Sum).","Hapus baris 7, lalu 6, lalu 1: klik kanan nomornya, pilih Hapus (Delete). Dari bawah dulu, supaya nomor lain tidak bergeser.","Isi tanggal dan toko yang masih kosong.","Tk. Maju jadi Toko Maju. Semua tanggal jadi seperti 5 Nov 2026.","Ketik Jumlah di kotak D1, dan tiap angka di bawahnya. Di kolom C, ketik ulang nama barangnya saja.","Klik huruf D. Sekarang di kanan bawah tertulis berapa?"]},
+     {"type":"quiz","title":"Toko Maju ambil 6 meja dan 4 kursi. Di tabel jadi berapa baris?","right":"B","options":[["A","Satu baris, karena tokonya cuma satu","Kalau satu baris, dua angka berebut satu kotak. Excel tidak bisa menjumlahnya."],["B","Dua baris, karena barangnya dua macam","Meja satu baris, kursi satu baris. Tanggal dan tokonya ditulis dua kali."],["C","Sepuluh baris, karena barangnya sepuluh buah","Tidak perlu sebanyak itu. Banyaknya cukup ditulis di kolom Jumlah."]]},
+     {"type":"quiz","title":"Kolom Jumlah isinya 12 kursi, 5 meja, 8 kursi. Kalau Excel yang menjumlah?","right":"C","options":[["A","25, karena semuanya dihitung","Buat kita memang 25. Buat Excel ketiganya tulisan."],["B","20, karena cuma kursinya","Excel tidak memilih kursi atau meja. Dia cuma mencari angka."],["C","0, karena semuanya tulisan","Ketik 12 saja. Nama barangnya di kolom sebelah."]]},
+     {"title":"Jadi, tabel yang rapi itu seperti apa?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Satu baris, satu kejadian. Satu kolom, satu macam isi.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Berikutnya kita suruh tabel ini menghitung sendiri."}]}
+   ],
+   qa: [
+     ["Supaya bisa dijumlah, kolom Jumlah Anda isi apa?","12. Bukan 12 kursi, bukan dua belas. Nama barangnya punya kolom sendiri."],
+     ["Tanggal 7 November ada tiga kiriman. Tanggalnya Anda tulis berapa kali?","Tiga kali, di setiap baris. Setiap baris harus bisa dibaca sendirian."],
+     ["Kenapa total per minggu jangan ditaruh di tengah tabel?","Supaya angkanya tidak terhitung lagi. Total boleh ada, tapi di luar tabel."],
+     ["Coba ingat satu catatan Anda sendiri, misalnya listrik atau bensin. Satu barisnya berisi apa? Kolomnya apa saja?","Contohnya listrik: satu baris satu bulan. Kolomnya bulan, pemakaian, dan harga."],
+     ["Mau merapikan file asli Anda?","Salin dulu filenya, lalu rapikan salinannya. Salah hapus? Tekan Ctrl + Z."]
+   ],
+   glossary: [["Baris (Row)","Berjajar ke samping, nomornya 1, 2, 3."],["Kolom (Column)","Berderet ke bawah, hurufnya A, B, C."],["Mengurutkan (Sort)","Menyusun baris, misalnya menurut tanggal."]] }
 ];
 
 {
@@ -926,6 +1015,7 @@ function answer(s) {
   if (s.items) h += `<ul class="bars">${each(s.items, ([w, p]) => `<li><span>${w}</span><i style="width:${p}%"></i><span>${p}%</span></li>`)}</ul><p class="hint">Angkanya cuma contoh.</p>`;
   if (s.bullets) h += plain(s.bullets);
   if (s.cards) h += boxes(s.cards);
+  if (s.html) h += s.html;
   if (s.text) h += paragraphs(s.text);
   return h;
 }
@@ -942,6 +1032,7 @@ function page(l, i) {
   if (s.table) h += ask;
   if (s.prompt) h += written(s.prompt);
   if (s.promptHtml) h += written(s.promptHtml);
+  if (s.html) h += s.html;
   if (s.quotes) h += each(s.quotes, written);
   if (s.chips) h += `<ul class="names">${each(s.chips, (c) => `<li>${c}</li>`)}</ul>`;
   if (s.bullets) h += plain(s.bullets);
@@ -969,7 +1060,7 @@ function page(l, i) {
     const mark = () => {
       const k = picked[id], o = s.options.find((x) => x[0] === k), right = k === s.right; if (!o) return;
       main.querySelectorAll('[data-k]').forEach((b) => { b.className = `btn ${b.dataset.k === k ? (right ? 'right' : 'wrong') : ''}`; b.disabled = right; });
-      $('note').className = `note ${right ? 'right' : ''}`; $('note').hidden = false;
+      $('note').className = `note ${right ? 'right' : ''}`; $('note').hidden = false; if (right) main.dataset.step = 1; // now the table shows the answer too
       $('note').innerHTML = `<b>${right ? 'Betul.' : 'Bukan ini.'}</b>${o[2]}${right ? '' : ' Coba pilih yang lain.'}`;
     };
     main.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { picked[id] = b.dataset.k; mark(); bring($('note')); }; });
@@ -982,8 +1073,8 @@ function home() {
   const stop = mem.last.match(/^#p(\d+)-(\d+)$/), l = stop && LESSONS[stop[1] - 1];
   show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
     ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : ''}
-    <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
-    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-6-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
+    <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.icon || x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-7-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
 function ending(l) {
   const more = LESSONS[l.no]; // the lesson after this one
