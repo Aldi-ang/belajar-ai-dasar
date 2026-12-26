@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belajar AI Dasar</title>
-<meta name="claude:search" content="Kursus AI untuk pemula, sembilan pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
+<meta name="claude:search" content="Kursus AI untuk pemula, sepuluh pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
 <meta name="theme-color" content="#0d5232">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -172,6 +172,9 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 .duo{--k1:5em;--k2:10.6em}.pay{--k1:7.9em;--k2:5.4em;--k3:5.4em}.pay .swap i{white-space:nowrap}.power{--k1:5.1em;--k2:2.9em;--k3:4.5em;--k4:1.9em;--k5:1.9em}
 /* lesson 9: what the three answers mean, a bill, the three shops of AI. The question he types may break anywhere */
 .mean{--k1:3em;--k2:9.5em}.bill{--k1:10.4em;--k2:6.6em}.sum{--k1:7.6em;--k2:4.4em}
+/* lesson 10: the table with its letters, the five results, the ten sentences of the course */
+.abc4{--k1:4.2em;--k2:5.4em;--k3:3.9em;--k4:3.9em}.five{--k1:12.6em;--k2:3em}
+.ten{padding-left:1.9rem;font-size:1.05rem;font-weight:600}.ten li+li{margin-top:.35rem}.ten li::marker{color:var(--green);font-weight:700}
 .cut table{outline:3px dashed var(--ink);outline-offset:3px}.cut{padding:6px;margin-inline:-6px}
 .cut b,.cut .swap i+i{font-weight:700;color:var(--green)}
 /* the wrong word looks like every other word until he has guessed */
@@ -744,7 +747,14 @@ const tanya = () => picture('Laptop dengan pertanyaan dan jawaban AI di layarnya
   return s + line(S(0.72, 0.36), S(0.79, 0.2), GREEN, 8) + line(S(0.79, 0.2), S(0.92, 0.52), GREEN, 8);
 }));
 
-  return { tanya, hitung, tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
+// lesson 10, for the list on the first page: the formula goes from the answer (left) into the green cell of his own table (right)
+const rumus = () => picture('Laptop dengan rumus dari AI di kiri dan tabel dengan kotak hijau di kanan', () => shadow(-12, -8, 274, 190) + laptop(0, 0, 0, (S, bar) => {
+  let s = bar(0.07, 0.4, 0.3, 0.7, '#fff') + line(S(0.13, 0.56), S(0.33, 0.56), INK, 5) + line(S(0.13, 0.43), S(0.28, 0.43), '#5a6973', 4) + bar(0.54, 0.93, 0.1, 0.9, '#fff');
+  for (const b of [0.8, 0.65, 0.5]) s += line(S(0.59, b), S(0.7, b), '#5a6973', 4) + line(S(0.78, b), S(0.88, b), '#5a6973', 4);
+  return s + bar(0.72, 0.93, 0.1, 0.36, GREEN) + line(S(0.43, 0.5), S(0.52, 0.34), GREEN, 6) + line(S(0.52, 0.34), S(0.52, 0.45), GREEN, 5) + line(S(0.52, 0.34), S(0.44, 0.33), GREEN, 5);
+}));
+
+  return { rumus, tanya, hitung, tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
 })();
 
 /* Lesson 7: the delivery note, the way Excel shows it. A real table, not a drawing. ">" in front = on the right side of the cell: Excel counts with it.
@@ -769,7 +779,17 @@ const TABLE = (() => {
   // Lesson 9: the table as lesson 8 left it, six deliveries, F2 says 67. Every answer of AI is invented, and says so. "dark" = the row that AI forgot, after the answer.
   const SIX = [...NOW, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12']], dark = (n) => SIX.map((r, i) => (i === n ? r.map((v) => `<td class="${v[0] === '>' ? 'n ' : ''}seen">${text(v)}</td>`) : r));
   const says = (t) => `<p class="written"><b>Jawaban AI (karangan saya)</b>${t}</p>`, strong = (t, side = '') => `<td${side}><b>${t}</b></td>`;
+  // Lesson 10: the same six deliveries. The formula in F4 counts only Toko Maju. The five results were tried in a real Excel (region Indonesia).
+  const letters = (rows, more = {}) => abc(table(rows.map((r) => [r[0].replace(' 2026', ''), ...r.slice(1)]), { first: 1, kind: 'abc4', ...more }), ['', 'A', 'B', 'C', 'D']), F4 = (a, b) => `Kotak F4: <b>${b ? swap(a, b) : a}</b>`;
+  const SENTENCES = ['AI menebak, Anda yang cek.', 'Lihat buntutnya, baru dibuka.', 'Google jaga gedungnya, Anda jaga kuncinya.', 'Satu kunci dicuri, lokernya tetap tertutup.', 'Yang naik cuma salinannya.', 'Anda yang buka, Anda yang tutup.', 'Satu baris, satu kejadian.', 'Angka diketik, total dihitung.', 'Minta rinciannya, lalu cocokkan.', 'Minta rumusnya, bukan angkanya.'];
+  const FIVE = [['Total Toko Maju', 43], ['Total semua kursi', 60], ['Kursi untuk Toko Maju', 38], ['Baris Toko Asri', 2], ['Angka paling besar di D', 20]];
   return {
+    cuma: table(SIX, { bar: 'Toko Maju saja, di kotak F4: <b>?</b>' }), huruf: letters(SIX),
+    ikut: table(SIX.map((r, i) => (i === 4 ? last(r, '>18|>20') : r)), { bar: `Kata AI: <b>43</b></p><p class="total">Rumusnya: <b>${swap('43', '45')}</b>` }),
+    nol: `<p class="written">=SUMIF(B:B;"Toko Maju";C:C)</p>` + letters(SIX, { bar: F4('0', '43') }),
+    tk: letters([...SIX, ['>14 Nov 2026', 'Tk. Maju|Toko Maju', 'kursi', '>4']], { bar: F4('?', '47') }),
+    lima: letters(SIX) + table(FIVE.map(([t, n]) => [t, `>?|>${n}`]), { kind: 'five' }),
+    sepuluh: `<ol class="ten">${SENTENCES.map((x) => `<li>${x}</li>`).join('')}</ol>`,
     tanya: table(SIX, { bar: f2('67') }), enam: table(SIX),
     artinya: table([['3', 'barisnya'], ['38', 'kursinya saja'], ['43', 'semua barangnya']], { kind: 'mean' }),
     nota: table([['Nota'], ['|10 cat kayu x 150.000', '|>1.500.000'], ['|20 lem kayu x 50.000', '|>1.000.000'], [strong('Total'), strong('Rp&nbsp;2.500.000', ' class="n"')]], { kind: 'bill' }),
@@ -1055,7 +1075,41 @@ const LESSONS = [
      ["Di tabel tidak ada harga, tapi AI menyebut harga. Apa yang Anda tambahkan di pertanyaannya?","Kalau tidak ada di tabel, bilang tidak ada."],
      ["Tulis satu pertanyaan untuk AI soal catatan Anda sendiri, misalnya bensin. Yang dihitung apa, bulan apa?","Contohnya: Berapa total bensin di bulan Oktober? Tulis rinciannya: tanggal dan jumlahnya."]
    ],
-   glossary: [["Menyalin (Copy)","Ctrl + C. Yang asli tetap di tempatnya."],["Menempel (Paste)","Ctrl + V. Menaruh yang tadi disalin."],["Petugas peninjau","Orang yang ikut membaca sebagian obrolan di Gemini."]] }
+   glossary: [["Menyalin (Copy)","Ctrl + C. Yang asli tetap di tempatnya."],["Menempel (Paste)","Ctrl + V. Menaruh yang tadi disalin."],["Petugas peninjau","Orang yang ikut membaca sebagian obrolan di Gemini."]] },
+ { no: 10, title: "Minta rumus ke AI", icon: "rumus",
+   short: "Tabel Anda yang menghitung",
+   about: "Pertemuan lalu kita mengecek jawaban AI dengan klik satu-satu. Hari ini AI cuma menuliskan rumusnya. Tabel Anda sendiri yang menghitung, jadi angkanya tidak ke mana-mana.",
+   rule: "Minta rumusnya, bukan angkanya.",
+   slides: [
+     {"type":"cover","title":"Cuma Toko Maju. Rumusnya apa?","html":TABLE.cuma},
+     {"title":"Pertemuan lalu: minta rinciannya, lalu ...","ask":"Lanjutannya?","steps":[{"takeaway":"cocokkan.","text":"Toko Maju 43, sudah kita cek sendiri. Angka itu kita pakai untuk tes hari ini."}]},
+     {"type":"quiz","title":"AI bilang 43, rumusnya juga 43. Mana yang ikut kalau tabelnya berubah?","html":TABLE.ikut,"ask":"Kiriman 10 November saya ganti: 18 jadi 20.","right":"B","options":[["A","Kata AI","Angka dari AI diam saja. Dia tidak tahu tabelnya berubah."],["B","Rumusnya","Tabel Anda sendiri yang menghitung, jadi totalnya selalu ikut. Makanya minta rumusnya."]]},
+     {"type":"quiz","title":"Supaya bisa menulis rumusnya, AI perlu tahu apa?","html":TABLE.huruf,"right":"A","options":[["A","Nama kolomnya","Cukup tulis: Kolom B nama toko, kolom D jumlah. Angkanya tetap di tabel Anda, AI tidak pernah melihatnya."],["B","Isi tabelnya","Isinya tidak perlu. Itu tetap di tabel Anda."]]},
+     {"title":"Jadi, pertanyaannya begini","quotes":["Saya pakai Google Spreadsheet. Kolom B nama toko, kolom D jumlah. Buatkan rumus total Toko Maju untuk seluruh kolom. Pakai titik koma."],"text":"Tidak ada satu angka pun yang Anda berikan."},
+     {"type":"quiz","title":"AI menulis rumusnya. D:D itu apa?","prompt":"=SUMIF(B:B;\"Toko Maju\";D:D)","ask":"B:B itu tempat mencari tokonya.","right":"B","options":[["A","Yang dicari","Yang dicari itu Toko Maju, di tengah."],["B","Yang dijumlah","SUMIF artinya: jumlahkan, kalau cocok. Dia mencari Toko Maju di kolom B, lalu menjumlahkan kolom D. Hasilnya 43."]]},
+     {"type":"quiz","title":"Hasilnya 43. Dari mana kita tahu itu betul?","right":"B","options":[["A","Kata AI","AI bisa salah menulis rumus juga."],["B","Sudah kita cek","Kemarin kita jumlahkan sendiri. Rumus baru selalu dicoba dulu di tabel kecil yang jawabannya Anda tahu. Sesudah itu baru di tabel yang panjang."]]},
+     {"type":"quiz","title":"Yang ini hasilnya 0. Bagian mana yang salah?","html":TABLE.nol,"ask":"Rumusnya karangan saya.","right":"C","options":[["A","B:B","Yang ini betul. Nama tokonya memang di kolom B."],["B","\"Toko Maju\"","Yang ini juga betul."],["C","C:C","Kolom C isinya nama barang, tidak ada angkanya. Harusnya D:D. Bilang ke AI: Hasilnya 0, harusnya 43."]]},
+     {"type":"quiz","title":"Muncul #ERROR!. Apanya yang salah?","prompt":"=SUMIF(B:B,\"Toko Maju\",D:D)","right":"A","options":[["A","Tanda bacanya","Di tabel Indonesia koma itu untuk desimal, misalnya 1,5. Ganti komanya jadi titik koma. Di pertanyaannya tambahkan: Pakai titik koma."],["B","Kolomnya","Kolomnya betul: cari di B, jumlahkan D."]]},
+     {"type":"quiz","title":"Baris terakhir ditulis Tk.\u00a0Maju. Ikut dihitung?","html":TABLE.tk,"ask":"Rumusnya mencari Toko Maju.","right":"B","options":[["A","Ikut","Kita tahu itu toko yang sama. Rumus cuma mencocokkan hurufnya."],["B","Tidak ikut","Totalnya tetap 43, dan tabelnya diam saja. Rumus cuma mencocokkan hurufnya. Kalau namanya dibetulkan, jadi 47. Makanya tabelnya harus rapi dulu."]]},
+     {"type":"quiz","title":"Tabel Anda yang asli, sekarang boleh?","right":"A","options":[["A","Boleh, lewat rumus","AI cuma tahu nama kolomnya. Isinya tetap jangan ditempel di Gemini. Nama pelanggan juga jangan ditulis: pakai nama contoh, lalu ganti sendiri di rumusnya."],["B","Tetap jangan","Kalau isinya ditempel, memang jangan. Tapi untuk minta rumus, isinya tidak perlu."]]},
+     {"title":"Lima pertanyaan. Berapa hasilnya?","html":TABLE.lima,"steps":[{"takeaway":"Nama rumusnya tidak usah dihafal, AI yang ingat."}]},
+     {"title":"Tes 1: baca rumusnya","prompt":"=SUMIF(B:B;\"Toko Asri\";D:D)","html":TABLE.huruf,"ask":"Hasilnya berapa?","steps":[{"takeaway":"22, Toko Asri.","text":"Dia mencari Toko Asri di kolom B, lalu menjumlahkan kolom D: 10 dan 12."}]},
+     {"title":"Kenapa yang ini hasilnya 0?","prompt":"=SUMIF(B:B;\"Bu Rina\";C:C)","html":TABLE.huruf,"steps":[{"takeaway":"C:C harusnya D:D.","text":"Di kolom C tidak ada angka. Kalau sudah dibetulkan, hasilnya 2."}]},
+     {"title":"Tes 2: minta rumus ke Gemini","sub":"Tes ini di PC, bersama saya. Tabelnya tidak usah ditempel.","numbered":["Buka tabel kiriman kita, lalu gemini.google.com. Ketik: Saya pakai Google Spreadsheet. Kolom B nama toko, kolom D jumlah. Buatkan rumus total Toko Maju untuk seluruh kolom. Pakai titik koma. Lalu klik tombol bulat dengan panah ke atas.","Tandai rumusnya pakai mouse, tekan Ctrl\u00a0+\u00a0C. Di tabel kiriman, klik kotak F4, tekan Ctrl\u00a0+\u00a0V.","Muncul 43? Lihat kotak panjang di atas tabel: harus B:B. Kalau B2:B7, baris baru tidak ikut."]},
+     {"title":"Tes 3: empat pertanyaan lagi","sub":"Ketik satu-satu di obrolan yang sama, jadi dia masih ingat kolomnya. Cek tiap hasilnya di tabel.","numbered":["Kolom C nama barang. Total semua kursi? Tempel di F5.","Total kursi untuk Toko Maju saja? Tempel di F6.","Toko Asri ada berapa baris? Tempel di F7.","Angka paling besar di kolom D? Tempel di F8."],"takeaway":"Ada yang aneh? Bilang ke AI."},
+     {"type":"quiz","title":"Rumus dari AI hasilnya 0, padahal harusnya 43. Anda apakan?","right":"C","options":[["A","Ketik saja 43 di kotaknya","Itu jadi angka ketikan. Besok tabelnya berubah, angkanya tidak ikut."],["B","Hapus baris yang tidak cocok","Tabelnya tidak salah. Kita sudah tahu jawabannya 43."],["C","Bilang ke AI, harusnya 43","Dia jadi tahu ada yang salah. Biasanya kolomnya."]]},
+     {"type":"quiz","title":"Anda mau total dari tabel tabungan sendiri. Apa yang ditulis ke AI?","right":"A","options":[["A","Nama kolom dan yang dicari","Itu sudah cukup untuk menulis rumus. Angkanya tetap di tabel Anda."],["B","Isi tabelnya, biar lebih jelas","Tidak perlu, dan sebagian obrolan dibaca petugas peninjau."],["C","Totalnya, biar AI yang mengecek","Ceknya di tabel, jangan ke AI."]]},
+     {"title":"Jadi, kenapa minta rumusnya?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Minta rumusnya, bukan angkanya.","text":"Tabel Anda sendiri yang menghitung, dan angkanya tidak ke mana-mana. Besok, isi kertas terakhir, lalu coba di satu tabel Anda sendiri."}]},
+     {"title":"Sepuluh pertemuan, sepuluh kalimat","html":TABLE.sepuluh,"text":"Mana yang paling berguna buat Anda? Tulis di kertas, lalu tempel di dekat PC."}
+   ],
+   qa: [
+     ["Anda mau total bensin satu mobil, dari tabel sendiri. Apa yang Anda tulis ke AI?","Nama kolomnya dan yang dicari. Contohnya: Kolom B nama mobil, kolom D harga bensin. Buatkan rumus total bensin mobil boks untuk seluruh kolom. Pakai titik koma."],
+     ["AI menulis =SUMIF(B:B,\"Toko\u00a0Asri\",D:D). Muncul #ERROR!. Apa yang Anda ganti?","Komanya jadi titik koma: =SUMIF(B:B;\"Toko\u00a0Asri\";D:D)"],
+     ["Rumusnya tertulis B2:B7, bukan B:B. Apa bahayanya?","Baris baru tidak ikut dihitung, dan tabelnya diam saja. Ketik ke AI: Pakai seluruh kolom."],
+     ["Di mana Anda mencoba rumus yang baru?","Di tabel kecil yang jawabannya sudah Anda tahu."],
+     ["Pilih satu tabel Anda sendiri. Kolomnya apa saja? Rumus apa yang mau Anda minta dulu?","Contohnya tabungan: kolom A tanggal, kolom B keterangan, kolom C masuk, kolom D keluar. Rumus pertama: total kolom keluar."]
+   ],
+   glossary: [["SUMIF","Rumus: jumlahkan, kalau cocok."],["Titik koma ( ; )","Pemisah bagian rumus di tabel Indonesia."],["#ERROR!","Rumusnya tidak terbaca. Lihat dulu tanda bacanya."]] }
 ];
 
 {
@@ -1187,7 +1241,7 @@ function home() {
   show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
     ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : more ? link(`#p${more.no}`, `Lanjut ke pelajaran ${more.no}<span>${more.title}</span>`, 'go two') : ''}
     <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.icon || x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
-    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-9-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-10-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
 function ending(l) {
   const more = LESSONS[l.no]; // the lesson after this one
