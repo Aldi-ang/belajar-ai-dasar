@@ -165,13 +165,13 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 .card[data-step="0"] .new{opacity:0}
 .out td{background:linear-gradient(var(--ink),var(--ink)) 0 52%/0 3px no-repeat #fff;transition:background-size 420ms var(--out)}
 .card:not([data-step="0"]) .out td{background-size:100% 3px}
-/* lesson 8: the letters above a table, the column that the formula counts, what I typed and how it is read, his electricity */
+/* lesson 8: the letters above a table, the formula in words, money without dots, his electricity */
 .excel .abc th{font-weight:700}
-.card:not([data-step="0"]) .lit td:last-child{background-color:#cfe3d8}
-.card:not([data-step="0"]) .lit .abc th:last-child{background-color:var(--ink);color:#fff}
-.duo{--k1:5em;--k2:10.6em}.pay{--k1:7.9em;--k2:5.4em;--k3:5.4em}.pay .swap i{white-space:nowrap}.power{--k1:5.1em;--k2:2.9em;--k3:4.5em;--k4:1.9em;--k5:1.9em}
-/* lesson 9: what the three answers mean, a bill, the three shops of AI. The question he types may break anywhere */
-.mean{--k1:3em;--k2:9.5em}.bill{--k1:10.4em;--k2:6.6em}.sum{--k1:7.6em;--k2:4.4em}
+.hit{transition:background-color 300ms var(--out)}.card:not([data-step="0"]) .excel .hit{background-color:#cfe3d8}
+.nyala td:last-child{background-color:#cfe3d8}.nyala .abc th:last-child{background-color:var(--ink);color:#fff}
+.mean{--k1:3.2em;--k2:11.4em}.mean+.excel{margin-top:1rem}.titik{--k1:5.6em;--k2:10em}.power{--k1:5.1em;--k2:3.1em;--k3:1.4em;--k4:5.8em}
+/* lesson 9: a bill. The question he types may break anywhere */
+.bill{--k1:10.4em;--k2:6.6em}
 /* lesson 10: the table with its letters, the five results, the ten sentences of the course */
 .abc4{--k1:4.2em;--k2:5.4em;--k3:3.9em;--k4:3.9em}.five{--k1:12.6em;--k2:3em}
 .ten{padding-left:1.9rem;font-size:1.05rem;font-weight:600}.ten li+li{margin-top:.35rem}.ten li::marker{color:var(--green);font-weight:700}
@@ -771,17 +771,17 @@ const TABLE = (() => {
   const split = (r, i) => { const [, n, word] = r[2].match(/^(\d+) (.+)$/) || []; return n ? [r[0], r[1], `<td><span class="word" style="--d:${n.length}">${word}</span></td>`, `<td class="n"><span class="num" style="--d:${n.length}">${n}</span></td>`] : i ? ['<td colspan="2">' + r[0] + '</td>', '', '<td class="n"><span class="num stay">35</span></td>'] : [...r, '<td><span class="new">Jumlah</span></td>']; };
   const SPLIT = NOTE.filter((r, i) => i && i !== 6).map(split), PLAIN = [HEAD, ['>3 Nov 2026', 'Toko Maju', 'kursi', '>20'], ['', '', 'meja', '>5'], ['5/11', 'Toko Asri', 'kursi', '>10'], ['<td colspan="2">Total minggu 1</td>', '', '>35'], ['Selasa 10/11', 'Tk. Maju', 'kursi', '>8'], ['12-11-26', 'Bu Rina', 'lemari', '>2']];
   const swap = (a, b) => `<span class="swap"><i>${a}</i><i>${b}</i></span>`;
-  // Lesson 8: a total beside the table. A phone has no room for column F, so it stands in the bar below. After the phone call 8 chairs are 18: together 55.
+  // Lesson 8: a total beside the table. A phone has no room for column F, so it stands in the bar below. By hand it is 45, after the phone call 8 chairs are 18: together 55.
   const last = (r, v) => [...r.slice(0, 3), v], NOW = TIDY.map((r, i) => (i === 4 ? last(r, '>18') : r)), f2 = (a, b) => `Di samping tabel, di kotak F2: <b>${b ? swap(a, b) : a}</b>`;
   const abc = (html, names) => html.replace(/(<col[^>]*>)<tr/, `$1<tr class="abc">${names.map((x) => `<th>${x}</th>`).join('')}</tr><tr`);
-  const power = (sep) => abc(table([['Bulan', 'kWh', 'Bayar', '', ''], ['Agu 2026', '>310', '>450.000', '', ''], ['Sep 2026', '>295', sep, '', ''], ['Okt 2026', '>330', '>480.000', '', '']], { kind: 'power', first: 1 }), ['', 'A', 'B', 'C', 'D', 'E']);
-  const pay = (a, b, c, sum) => table([['', 'Saya ketik', 'Dibaca'], ['Toko Maju', '>1.500.000', a], ['Toko Asri', '>750.000', b], ['Bu Rina', '>250.000', c], ['<td><b>Total</b></td>', '<td class="n"><b>2.500.000</b></td>', `<td class="n"><b>${sum}</b></td>`]], { kind: 'pay' });
+  const power = (sep, sum = '') => abc(table([['Bulan', 'kWh', '', 'Total'], ['Agu 2026', '>310', '', sum], ['Sep 2026', sep, '', ''], ['Okt 2026', '>330', '', '']], { kind: 'power', first: 1 }), ['', 'A', 'B', 'C', 'D']);
+  const hit = (v) => `<td class="n hit">${v}</td>`; // turns green after the answer
   // Lesson 9: the table as lesson 8 left it, six deliveries, F2 says 67. Every answer of AI is invented, and says so. "dark" = the row that AI forgot, after the answer.
-  const SIX = [...NOW, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12']], dark = (n) => SIX.map((r, i) => (i === n ? r.map((v) => `<td class="${v[0] === '>' ? 'n ' : ''}seen">${text(v)}</td>`) : r));
+  const SIX = [...NOW, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12']], MAJU = SIX.map((r, i) => ([1, 2, 4].includes(i) ? last(r, hit(text(r[3]))) : r)), dark = (n) => SIX.map((r, i) => (i === n ? r.map((v) => `<td class="${v[0] === '>' ? 'n ' : ''}seen">${text(v)}</td>`) : r));
   const says = (t) => `<p class="written"><b>Jawaban AI (karangan saya)</b>${t}</p>`, strong = (t, side = '') => `<td${side}><b>${t}</b></td>`;
   // Lesson 10: the same six deliveries. The formula in F4 counts only Toko Maju. The five results were tried in a real Excel (region Indonesia).
   const letters = (rows, more = {}) => abc(table(rows.map((r) => [r[0].replace(' 2026', ''), ...r.slice(1)]), { first: 1, kind: 'abc4', ...more }), ['', 'A', 'B', 'C', 'D']), F4 = (a, b) => `Kotak F4: <b>${b ? swap(a, b) : a}</b>`;
-  const SENTENCES = ['AI menebak, Anda yang cek.', 'Lihat buntutnya, baru dibuka.', 'Google jaga gedungnya, Anda jaga kuncinya.', 'Satu kunci dicuri, lokernya tetap tertutup.', 'Yang naik cuma salinannya.', 'Anda yang buka, Anda yang tutup.', 'Satu baris, satu kejadian.', 'Angka diketik, total dihitung.', 'Minta rinciannya, lalu cocokkan.', 'Minta rumusnya, bukan angkanya.'];
+  const SENTENCES = ['AI menebak, Anda yang cek.', 'Lihat buntutnya, baru dibuka.', 'Google jaga gedungnya, Anda jaga kuncinya.', 'Satu kunci dicuri, lokernya tetap tertutup.', 'Yang naik cuma salinannya.', 'Anda yang buka, Anda yang tutup.', 'Satu baris, satu kejadian.', 'Anda isi angkanya, tabel yang menjumlah.', 'Minta rinciannya, lalu cocokkan.', 'Minta rumusnya, bukan angkanya.'];
   const FIVE = [['Total Toko Maju', 43], ['Total semua kursi', 60], ['Kursi untuk Toko Maju', 38], ['Baris Toko Asri', 2], ['Angka paling besar di D', 20]];
   return {
     cuma: table(SIX, { bar: 'Toko Maju saja, di kotak F4: <b>?</b>' }), huruf: letters(SIX),
@@ -791,12 +791,10 @@ const TABLE = (() => {
     lima: letters(SIX) + table(FIVE.map(([t, n]) => [t, `>?|>${n}`]), { kind: 'five' }),
     sepuluh: `<ol class="ten">${SENTENCES.map((x) => `<li>${x}</li>`).join('')}</ol>`,
     tanya: table(SIX, { bar: f2('67') }), enam: table(SIX),
-    artinya: table([['3', 'barisnya'], ['38', 'kursinya saja'], ['43', 'semua barangnya']], { kind: 'mean' }),
+    maju: table(MAJU), jawab: says('Toko Maju mengambil 25 barang.'),
     nota: table([['Nota'], ['|10 cat kayu x 150.000', '|>1.500.000'], ['|20 lem kayu x 50.000', '|>1.000.000'], [strong('Total'), strong('Rp&nbsp;2.500.000', ' class="n"')]], { kind: 'bill' }),
     terlewat: says('Toko Maju mengambil 25 barang: 3&nbsp;Nov kursi&nbsp;20, 3&nbsp;Nov meja&nbsp;5.') + table(dark(4)),
-    tigaToko: table([['', 'Kata AI'], ['Toko Maju', '>43'], ['Toko Asri', '>10'], ['Bu Rina', '>2'], [strong('Total kata AI'), strong(swap('?', '55'), ' class="n"')], [strong('Total di F2'), strong('67', ' class="n"')]], { kind: 'sum' }),
-    selisih: table(dark(6)),
-    tes: says('Ada 65 kursi:<br>3 Nov, Toko Maju, 20<br>3 Nov, Toko Maju, 5<br>5 Nov, Toko Asri, 10<br>10 Nov, Toko Maju, 18<br>13 Nov, Toko Asri, 12') + table(SIX),
+    tes: says('Toko Asri mengambil 10 barang: 5&nbsp;Nov kursi&nbsp;10.') + table(dark(6)),
     awal: table(NOTE, { kind: 'three', first: 1 }),
     hitung: table(NOTE.map((r, i) => (i === 5 ? [r[0], '', '<td class="n seen">35</td>'] : r)), { kind: 'three', first: 1 }),
     pisah: table(SPLIT, { kind: 'split', total: swap('35', '80') }),
@@ -805,16 +803,13 @@ const TABLE = (() => {
     nama: table([HEAD, TIDY[1], ['Selasa 10/11|>10 Nov 2026', 'Tk. Maju|Toko Maju', 'kursi', '>8']]),
     rapi: table(TIDY, { total: swap('?', '45') }),
     pesan: table([HEAD, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12'], ['>13 Nov 2026', 'Toko Asri', 'meja', '>3'], ['>13 Nov 2026', 'Bu Rina', 'lemari', '>1']]),
-    ketik: table(TIDY, { bar: f2('45') }),
+    kiriman: table(TIDY), alamat: letters(TIDY.map((r, i) => (i === 3 ? last(r, hit(10)) : r))),
     telepon: table(NOW, { bar: f2('?', '45') }),
-    rumus: abc(table(NOW, { kind: 'lit', bar: f2('?', '55') }), ['A', 'B', 'C', 'D']),
-    dua: table(NOW.map((r, i) => (i === 1 ? last(r, '>20|>25') : r)), { bar: `Saya ketik: <b>55</b></p><p class="total">Pakai rumus: <b>${swap('55', '60')}</b>` }),
+    arti: table([[strong('='), 'tolong hitung'], [strong('SUM'), 'jumlahkan'], [strong('D:D'), 'semua angka di kolom D']], { kind: 'mean' }) + letters(NOW, { kind: 'abc4 nyala', bar: 'Di samping tabel, di kotak F2: <b>55</b>' }),
+    ganti: table(NOW.map((r, i) => (i === 4 ? last(r, '>18|>20') : r)), { bar: f2('?', '57') }),
     baru: table([...NOW, ['|>13 Nov 2026', '|Toko Asri', '|kursi', '|>12']], { bar: f2('55', '67') }),
-    file: table([['File', 'Kotak panjang di atas'], ['Pertama', '45'], ['Kedua', '=SUM(B:B)']], { kind: 'duo' }),
-    cara: table([['', 'Indonesia', 'Amerika'], ['Satu setengah', '>1,5', '>1.5'], ['Seribu lima ratus', '>1.500', '>1,500'], ['Satu juta', '>1.000.000', '>1,000,000']], { kind: 'pay' }),
-    baca: pay('>?|>tulisan', '>?|>750', '>?|>250', '1000'),
-    lokal: pay('>tulisan|>1.500.000', '>750|>750.000', '>250|>250.000', swap('1000', '2.500.000')),
-    listrik: power('>430.000'), tagihan: power('>430.000|>530.000'),
+    titik: table([['Anda ketik', 'Dibaca cara Amerika'], ['>750.000', '>750'], [strong('750000', ' class="n"'), strong('750 ribu', ' class="n"')]], { kind: 'titik' }),
+    listrik: power('>295'), tagihan: power('>295|>305', '>935|>945'),
   };
 })();
 
@@ -1013,72 +1008,69 @@ const LESSONS = [
    glossary: [["Baris (Row)","Berjajar ke samping, nomornya 1, 2, 3."],["Kolom (Column)","Berderet ke bawah, hurufnya A, B, C."],["Mengurutkan (Sort)","Menyusun baris, misalnya menurut tanggal."]] },
  { no: 8, title: "Tabel yang menghitung", icon: "hitung",
    short: "Supaya totalnya selalu ikut",
-   about: "Ini tabel kiriman dari pertemuan lalu, sudah rapi. Di sampingnya saya ketik totalnya: 45. Hari ini tabelnya kita suruh menghitung sendiri. Nanti kalau AI menyebut angka, tinggal Anda cocokkan.",
-   rule: "Angka diketik, total dihitung.",
+   about: "Tabel kiriman kita sudah rapi. Sekarang kita mau tahu totalnya: semuanya ada berapa barang? Pertama kita jumlahkan sendiri. Sesudah itu tabelnya yang kita suruh menjumlah.",
+   rule: "Anda isi angkanya, tabel yang menjumlah.",
    slides: [
-     {"type":"cover","title":"Satu angka berubah. Totalnya?","html":TABLE.ketik},
-     {"title":"Pertemuan lalu: satu baris, satu kejadian. Satu kolom, satu macam ...","ask":"Lanjutannya?","steps":[{"takeaway":"isi.","text":"Di kolom Jumlah cuma ada angka. Makanya bisa dijumlah."}]},
-     {"type":"quiz","title":"Toko Maju menelepon: 18 kursi, bukan 8.","html":TABLE.telepon,"ask":"Angka 8-nya sudah saya ganti. Total yang saya ketik di F2 jadi berapa?","right":"A","options":[["A","Tetap 45","Padahal yang benar 55. Angka 45 itu saya ketik, Excel tidak tahu kalau itu total. Dan dia diam saja."],["B","Jadi 55","55 itu yang benar. Tapi 45 tadi saya ketik, jadi tidak ikut berubah."]]},
-     {"type":"quiz","title":"Sekarang di F2 saya ketik perintah: =SUM(D:D)","html":TABLE.rumus,"ask":"Tanda = artinya hitung, SUM artinya jumlah. Kira-kira D:D itu apa?","right":"B","options":[["A","Kotak D","Satu kotak namanya pakai nomor, misalnya D5."],["B","Seluruh kolom D","Bacanya: hitung jumlah seluruh kolom D. Perintah begini namanya rumus. Sekarang totalnya 55."]]},
-     {"type":"quiz","title":"Totalnya saya bikin dua. Mana yang ikut berubah?","html":TABLE.dua,"ask":"Di baris pertama, 20 kursi saya ganti jadi 25.","right":"A","options":[["A","Yang pakai rumus","Angka diketik, total dihitung. Yang saya ketik tetap 55."],["B","Yang saya ketik","Yang saya ketik itu angka biasa. Dia tidak tahu apa-apa soal kolom Jumlah."]]},
-     {"type":"quiz","title":"Besoknya ada kiriman baru. Rumusnya harus diganti?","html":TABLE.baru,"ask":"Kirimannya masuk di baris paling bawah.","right":"B","options":[["A","Harus","D:D itu seluruh kolom, termasuk baris yang baru."],["B","Tidak usah","Baris baru langsung ikut, totalnya 67. Makanya totalnya di samping. Di bawah itu tempat kiriman berikutnya."]]},
-     {"type":"quiz","title":"Dua file, totalnya sama-sama 45. Yang mana yang diketik?","html":TABLE.file,"ask":"Totalnya saya klik satu-satu. Ini yang muncul di kotak panjang di atas tabel.","right":"A","options":[["A","File pertama","Cuma angka, berarti diketik. Ada tanda =, berarti dihitung. Cek juga file dari pegawai Anda."],["B","File kedua","Di situ ada tanda =, berarti dihitung."]]},
-     {"title":"Sekarang soal uang. 1.500 itu berapa?","ask":"Seribu lima ratus, atau satu setengah?","steps":[{"takeaway":"Dua-duanya bisa.","html":TABLE.cara,"text":"Buat kita seribu lima ratus. Buat orang Amerika satu setengah: di sana titik sama dengan koma kita."}]},
-     {"type":"quiz","title":"Tiga pembayaran, harusnya 2.500.000. Tabelnya bilang 1000.","html":TABLE.baca,"ask":"Rumusnya betul. Saya salah ketik, atau tabelnya salah baca?","right":"B","options":[["A","Salah ketik","Tiga angkanya sudah betul saya ketik."],["B","Salah baca","Tabelnya ikut cara Amerika, jadi 750.000 dibaca 750. Yang 1.500.000 titiknya dua, jadi dianggap tulisan dan dilewati."]]},
-     {"type":"quiz","title":"Membetulkannya di mana?","html":TABLE.lokal,"right":"B","options":[["A","Di rumusnya","Rumusnya sudah betul. Dia cuma menjumlah apa yang dibaca."],["B","Di setelannya","File, Setelan (Settings), Lokalitas (Locale): pilih Indonesia. Yang telanjur salah harus diketik ulang. Jadi, cek Lokalitas dulu, baru ketik angkanya."]]},
-     {"type":"quiz","title":"AI juga bisa menjumlah. Kenapa pakai rumus?","ask":"AI bilang totalnya 2.500.000, rumus juga. Mana yang kelihatan cara menghitungnya?","right":"A","options":[["A","Rumus","Klik kotaknya, kelihatan apa yang dijumlah. AI menebak, rumus menghitung."],["B","Jawaban AI","Dari AI yang kelihatan cuma jawabannya, dan kadang meleset."]]},
-     {"title":"Tes 1: tulis rumusnya","html":TABLE.listrik,"ask":"Ini catatan listrik. Tulis di kertas: apa rumus untuk total kolom Bayar, dan di kotak mana?","steps":[{"takeaway":"=SUM(C:C)","text":"Di luar tabel, misalnya di E2."}]},
-     {"title":"Ternyata tagihan September 530.000","html":TABLE.tagihan,"ask":"Totalnya sudah pakai rumus. Berapa kotak yang harus Anda ganti?","steps":[{"takeaway":"Satu kotak: C3.","text":"Totalnya ikut sendiri."}]},
-     {"title":"Tes 2: pindahkan ke Google","sub":"Tes ini di PC, bersama saya. Filenya ada di saya.","numbered":["Upload file Kiriman rapi ke Drive, lalu klik dua kali.","Klik File, lalu Simpan sebagai Google Spreadsheet (Save as Google Sheets).","Klik File, lalu Setelan (Settings). Di Lokalitas (Locale) pilih Indonesia, lalu Simpan Setelan (Save settings)."],"takeaway":"Sekarang ada dua file yang namanya sama. Pakai tabel Google yang baru itu."},
-     {"title":"Tes 3: suruh dia menghitung","sub":"Masih di tabel Google yang tadi.","numbered":["Klik kotak F2, ketik 1.500.000, tekan Enter. Pakai tombol titik yang di sebelah koma. Menempel di kanan? Berarti dibaca angka. Di kiri? Cek lagi Lokalitasnya.","Klik F2 lagi, ketik =SUM(D:D), tekan Enter. Muncul 45?","Ganti 8 di kotak D5 jadi 18. Totalnya ikut?","Isi baris 7: 13 Nov 2026, Toko Asri, kursi, 12. Sekarang totalnya berapa?"]},
-     {"type":"quiz","title":"Satu angka Anda ganti, tapi totalnya tidak berubah. Kenapa?","right":"C","options":[["A","Filenya belum disimpan","Disimpan atau belum, rumus langsung menghitung lagi."],["B","Tabelnya belum diurutkan","Urutannya bebas, jumlahnya tetap sama."],["C","Totalnya cuma diketik","Klik kotaknya. Kalau di atas cuma ada angka, ganti dengan rumus."]]},
-     {"type":"quiz","title":"Di tabel Google Anda ketik 2.000.000. Angkanya menempel di kiri. Artinya?","right":"A","options":[["A","Dibaca sebagai tulisan","Angka menempel di kanan, tulisan di kiri. Cek Lokalitasnya, lalu ketik ulang semuanya."],["B","Kolomnya kurang lebar","Kolom yang sempit tidak memindahkan angka ke kiri."],["C","Angkanya terlalu besar","Dua juta itu kecil buat tabel."]]},
-     {"title":"Jadi, kenapa total jangan diketik?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Angka diketik, total dihitung.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Pertemuan berikutnya kita bertanya ke AI soal tabel ini, lalu kita cek jawabannya."}]}
+     {"type":"cover","title":"Biar tabelnya yang menjumlah","html":TABLE.kiriman},
+     {"title":"Pertemuan lalu: satu baris, satu kejadian. Satu kolom, satu macam ...","ask":"Lanjutannya?","steps":[{"takeaway":"isi.","text":"Di kolom Jumlah isinya angka semua. Makanya hari ini bisa kita jumlahkan."}]},
+     {"title":"Pertama, kita jumlahkan sendiri","html":TABLE.kiriman,"ask":"Ambil kalkulator. Jumlahkan angka di kolom Jumlah. Dapat berapa?","steps":[{"takeaway":"45.","text":"20 + 5 + 10 + 8 + 2. Ingat angka ini."}]},
+     {"type":"quiz","title":"Setiap kotak punya alamat, seperti rumah","html":TABLE.alamat,"ask":"Huruf di atas itu jalannya, nomor di samping itu nomor rumahnya. Angka 8 ada di D5. Kalau angka 10?","right":"B","options":[["A","C4","Di C4 isinya nama barang. Angka 10 ada di bawah huruf D."],["B","D4","Huruf D di atas, nomor 4 di samping. Totalnya nanti kita taruh di samping tabel, di kotak F2."]]},
+     {"type":"quiz","title":"Saya ketik 45 di F2. Lalu ada telepon.","html":TABLE.telepon,"ask":"Toko Maju bilang: kiriman 10 November itu 18 kursi, bukan 8. Angkanya saya ganti. Totalnya ikut berubah?","right":"B","options":[["A","Ikut","Sayangnya tidak. Yang diketik tidak bisa berubah sendiri."],["B","Tidak","Totalnya masih 45, padahal harusnya 55. Setiap ada yang berubah, saya harus menjumlah lagi dan mengetik lagi. Sekali lupa, totalnya salah."]]},
+     {"title":"Sekarang tabelnya kita suruh menjumlah","sub":"Lihat dulu caranya. Nanti Anda coba di PC.","numbered":["Klik kotak <b>F2</b>.","Ketik <b>=SUM(</b>","Klik huruf <b>D</b> di atas tabel. Muncul <b>D:D</b>","Ketik <b>)</b> lalu tekan <b>Enter</b>. Muncul 55."]},
+     {"title":"=SUM(D:D) dibacanya begini","html":TABLE.arti,"text":"Perintah seperti ini namanya rumus. Kalau F2 diklik, rumusnya kelihatan di kotak panjang di atas tabel."},
+     {"type":"quiz","title":"Satu angka saya ganti lagi: 18 jadi 20","html":TABLE.ganti,"ask":"Sekarang totalnya pakai rumus. Jadi berapa?","right":"A","options":[["A","57","Totalnya ikut berubah sendiri. Anda isi angkanya, tabel yang menjumlah."],["B","Tetap 55","Itu kalau totalnya diketik sendiri. Sekarang tabelnya yang menjumlah."]]},
+     {"type":"quiz","title":"Besoknya ada kiriman baru: 12 kursi","html":TABLE.baru,"ask":"Rumusnya harus diganti?","right":"B","options":[["A","Harus","Tidak perlu. Yang dijumlah semua angka di kolom D, juga yang baru."],["B","Tidak usah","Semua angka di kolom D ikut dijumlah, juga yang baru. Makanya totalnya kita taruh di samping. Di bawah itu tempat kiriman berikutnya."]]},
+     {"title":"Kalau isinya uang, ketik tanpa titik","html":TABLE.titik,"text":"Satu setengah juta: ketik 1500000, jangan 1.500.000. Ada tabel yang ikut cara Amerika. Kalau Anda ketik 750.000, dikira cuma 750."},
+     {"title":"Tes 1: tulis rumusnya","html":TABLE.listrik,"ask":"Ini catatan listrik. Totalnya mau kita taruh di kotak D2. Rumusnya apa? Tulis di kertas.","steps":[{"takeaway":"=SUM(B:B)","text":"Yang dijumlah kolom B. Hasilnya 935."}]},
+     {"title":"Ternyata September itu 305, bukan 295","html":TABLE.tagihan,"ask":"Totalnya sudah pakai rumus. Berapa angka yang harus Anda ganti?","steps":[{"takeaway":"Satu saja.","text":"Kotak B3. Totalnya menyusul sendiri, dari 935 jadi 945."}]},
+     {"title":"Tes 2: di tabel yang sungguhan","sub":"Tes ini di PC, bersama saya.","numbered":["Buka tabel <b>Kiriman rapi</b> di Google Drive. Sudah saya siapkan.","Klik kotak <b>F2</b>. Ketik <b>=SUM(</b> Kurung buka: tahan Shift, tekan 9.","Klik huruf <b>D</b> di atas tabel. Ketik <b>)</b> lalu tekan <b>Enter</b>. Kurung tutup: tahan Shift, tekan 0. Muncul 45?","Klik angka 8 di kotak <b>D5</b>. Ketik <b>18</b>, tekan <b>Enter</b>. Totalnya jadi 55?"]},
+     {"title":"Tes 3: tambah satu kiriman","sub":"Masih di tabel yang tadi.","numbered":["Isi baris 7: 13 Nov 2026, Toko Asri, kursi, 12.","Lihat F2. Totalnya jadi berapa?","Klik F2, lalu lihat kotak panjang di atas tabel. Rumusnya masih ada?"]},
+     {"type":"quiz","title":"Satu angka Anda ganti, tapi totalnya tidak berubah. Kenapa?","right":"B","options":[["A","Filenya belum disimpan","Disimpan atau belum, rumus langsung menghitung lagi."],["B","Totalnya diketik orang","Klik totalnya, lalu lihat kotak panjang di atas tabel. Cuma ada angka? Berarti diketik. Ganti dengan rumus."],["C","Angkanya terlalu besar","Sebesar apa pun angkanya, rumus tetap ikut."]]},
+     {"type":"quiz","title":"Anda mau menjumlahkan semua angka di kolom C. Apa yang Anda ketik?","right":"A","options":[["A","=SUM(C:C)","Tolong hitung, jumlahkan, semua angka di kolom C."],["B","SUM(C:C)","Tanda = di depannya lupa. Tanpa itu, tabelnya mengira Anda cuma menulis."],["C","=SUM(D:D)","Itu menjumlahkan kolom D, bukan kolom C."]]},
+     {"title":"Jadi, kenapa totalnya jangan diketik sendiri?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Anda isi angkanya, tabel yang menjumlah.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Pertemuan berikutnya kita bertanya ke AI soal tabel ini, lalu kita cek jawabannya."}]}
    ],
    qa: [
-     ["Anda mau menjumlah seluruh kolom B. Apa yang Anda ketik?","=SUM(B:B). Tanpa tanda = di depan, itu cuma tulisan."],
-     ["Pegawai Anda mengirim file yang ada totalnya. Bagaimana Anda tahu total itu dihitung, bukan diketik?","Klik kotaknya, lalu lihat kotak panjang di atas tabel. Ada tanda =, berarti dihitung."],
-     ["Di tabel Google Anda ketik 3.000.000. Angkanya menempel di kiri. Apa yang Anda cek?","Setelan Lokalitasnya. Pilih Indonesia, lalu ketik ulang. Sudah Indonesia? Pakai tombol titik yang di sebelah koma."],
-     ["Kenapa rumusnya jangan ditaruh di kolom yang dijumlah?","Dia ikut menghitung dirinya sendiri. Taruh di samping tabel."],
-     ["Ambil satu catatan Anda sendiri, misalnya listrik atau bensin. Total apa yang ingin Anda lihat? Rumusnya bagaimana?","Contohnya bensin: kalau harganya di kolom C, rumusnya =SUM(C:C)."]
+     ["Anda mau menjumlahkan semua angka di kolom B. Apa yang Anda ketik?","=SUM(B:B). Tanpa tanda = di depan, itu cuma tulisan."],
+     ["Anda klik total di file pegawai Anda. Di kotak panjang di atas tabel cuma ada angka 45. Artinya?","Totalnya diketik orang. Kalau dihitung tabel, di situ ada tanda =."],
+     ["Anda mau mengetik satu juta rupiah di tabel. Bagaimana yang paling aman?","1000000, tanpa titik."],
+     ["Kenapa totalnya kita taruh di samping tabel?","Di bawah itu tempat kiriman berikutnya."],
+     ["Ambil satu catatan Anda sendiri, misalnya listrik atau bensin. Total apa yang ingin Anda lihat?","Contohnya bensin: kalau harganya di kolom C, rumusnya =SUM(C:C)."]
    ],
-   glossary: [["Rumus (Formula)","Perintah menghitung, selalu diawali tanda =."],["Google Spreadsheet (Google Sheets)","Tabel buatan Google, mirip Excel."],["Lokalitas (Locale)","Setelan negara, untuk arti titik dan koma."]] },
+   glossary: [["Rumus (Formula)","Perintah menghitung, selalu diawali tanda =."],["SUM","Artinya jumlahkan."],["Google Spreadsheet (Google Sheets)","Tabel buatan Google, mirip Excel."]] },
  { no: 9, title: "Tanya AI lalu cek", icon: "tanya",
    short: "Supaya jawabannya bisa dicek",
-   about: "Ini tabel kiriman dari pertemuan lalu. Saya tanya ke AI seperti Gemini: Toko Maju ambil berapa barang? Dia jawab 25. Hari ini kita belajar bertanya yang jelas, lalu mengecek jawabannya di tabel.",
+   about: "Hari ini AI yang membaca tabel kiriman kita. Dia cepat, tapi kadang ada baris yang terlewat. Jadi jawabannya kita cocokkan dengan tabel, seperti mencentang nota.",
    rule: "Minta rinciannya, lalu cocokkan.",
    slides: [
      {"type":"cover","title":"AI bilang 25. Betul?","html":TABLE.tanya},
-     {"title":"Pertemuan lalu: angka diketik, total ...","ask":"Lanjutannya?","steps":[{"takeaway":"dihitung.","text":"Rumusnya ada di kotak F2, hasilnya 67. Angka itu patokan kita hari ini."}]},
-     {"title":"Saya cuma ketik: Toko Maju berapa?","html":TABLE.enam,"ask":"AI bisa menjawab 3, 38, atau 43. Mana yang betul?","steps":[{"takeaway":"Tiga-tiganya.","html":TABLE.artinya,"text":"Pertanyaan saya yang kurang jelas. Jadi AI menebak maksudnya."}]},
-     {"type":"quiz","title":"Supaya jelas, apa yang perlu ditambah?","prompt":"Berapa ______ yang diambil Toko Maju ______?","right":"C","options":[["A","Tolong, ya","Sopan boleh saja. Tapi AI tetap belum tahu apa yang dihitung."],["B","Yang cepat","Cepat pun, dia tetap harus menebak maksudnya."],["C","Jumlah barang, di bulan November","Apa yang dihitung, toko mana, bulan apa. Sekarang jawabannya cuma satu: 43."]]},
-     {"type":"quiz","title":"Ada nota datang. Langsung Anda bayar?","html":TABLE.nota,"right":"B","options":[["A","Bayar","Isinya cuma total. Anda belum tahu itu untuk apa saja."],["B","Minta rinciannya","Jawaban AI juga begitu. Kalau cuma angka, Anda tidak tahu apa saja yang dihitung."]]},
-     {"title":"Jadi, pertanyaan lengkapnya begini","quotes":["Berapa jumlah barang yang diambil Toko Maju di bulan November? Tulis rinciannya: tanggal, barang, dan jumlahnya."],"text":"Kalimat yang terakhir itu yang membuat jawabannya bisa dicek."},
-     {"type":"quiz","title":"Kenapa dia bilang 25? Lihat rinciannya.","html":TABLE.terlewat,"ask":"Cocokkan dengan tabel. Harusnya berapa?","right":"B","options":[["A","25, sudah betul","Coba cari Toko Maju di tabel. Ada di tiga baris."],["B","43","Kiriman 10 November terlewat, 18 kursi. Ketahuan karena ada rinciannya."],["C","38","Itu kursinya saja. Mejanya 5."]]},
-     {"title":"Saya tanya lagi: tiga toko. Cocok?","html":TABLE.tigaToko,"ask":"Jumlahkan dulu yang tiga itu. Sama dengan 67?","steps":[{"takeaway":"Tidak, jumlahnya 55.","text":"Selisihnya 12. Berarti ada yang terlewat."}]},
-     {"type":"quiz","title":"Selisihnya 12. Baris mana yang terlewat?","html":TABLE.selisih,"right":"C","options":[["A","Toko Asri, 5 November","Itu 10, dan sudah dihitung."],["B","Bu Rina, 12 November","Itu tanggalnya. Barangnya cuma 2."],["C","Toko Asri, 13 November","Di situ jumlahnya 12. Selisih sering jadi petunjuk harus cari di mana."]]},
-     {"type":"quiz","title":"Dia jawab 43, sudah betul. Terus saya tanya: Yakin?","ask":"Jawabannya tetap 43?","right":"A","options":[["A","Bisa berubah","Dia bisa bilang: \"Maaf, saya keliru. Yang benar 38.\" Padahal yang pertama sudah betul. Dia bilang yakin? Itu juga bukan bukti. Ceknya di tabel, jangan ke AI."],["B","Pasti tetap","Belum tentu. Dia bisa minta maaf, lalu memberi angka lain."]]},
-     {"type":"quiz","title":"Harga satu kursi? AI bilang Rp&nbsp;250.000.","html":TABLE.enam,"ask":"Angka itu dari mana? Cari dulu di tabel.","right":"B","options":[["A","Dari tabel","Kolomnya cuma tanggal, toko, barang, dan jumlah."],["B","Dikarang","Di tabel tidak ada harga sama sekali. Supaya dia lebih berani mengaku, tambahkan: Kalau tidak ada di tabel, bilang tidak ada."]]},
-     {"type":"quiz","title":"AI terbaik diuji dengan tabel keuangan. Dari enam jawaban, berapa yang salah?","right":"B","options":[["A","Tidak ada","Masih ada. Dan dari luar tidak kelihatan yang mana."],["B","Kira-kira satu","Itu Maret 2026, tabelnya panjang dan rumit. Tabel kita kecil, jadi biasanya dia betul. Tapi yang salah kelihatannya sama saja, makanya setiap jawaban dicocokkan."],["C","Kira-kira tiga","Tidak sebanyak itu."]]},
-     {"type":"quiz","title":"Tabel Anda yang asli, boleh ditempel di Gemini?","right":"A","options":[["A","Jangan dulu","Di gemini.google.com sebagian obrolan dibaca petugas peninjau. Bisa juga dipakai untuk melatih AI. Tabel usaha atau tabungan, sama saja."],["B","Boleh","Sebagian obrolan di sana dibaca petugas peninjau."]]},
-     {"title":"Tes 1: cari yang salah","sub":"Saya tanya: berapa kursi di bulan November?","html":TABLE.tes,"ask":"Satu baris di jawabannya salah. Yang mana?","steps":[{"takeaway":"3 Nov, Toko Maju, 5.","text":"Itu meja. Kursinya 60."}]},
-     {"title":"Tes 2: sekarang Gemini yang sungguhan","sub":"Tes ini di PC, bersama saya.","numbered":["Buka tabel Google dari pertemuan lalu. Di F2 tertulis 67?","Klik A1, tahan, tarik sampai D7. Lalu tekan Ctrl + C.","Buka gemini.google.com, klik Minta Gemini (Ask Gemini), tekan Ctrl + V. Garis tabelnya hilang, memang begitu.","Tahan Shift, tekan Enter. Ketik: Berapa jumlah barang yang diambil tiap toko? Tulis rinciannya: tanggal, barang, dan jumlahnya. Lalu klik tombol bulat dengan panah ke atas."]},
-     {"title":"Tes 3: cek jawabannya","sub":"Masih di PC.","numbered":["Jumlahkan angka ketiga toko dari Gemini. Sama dengan 67?","Di tabel, klik angka pertama Toko Maju. Tahan Ctrl, klik dua yang lain. Jumlah (Sum) di kanan bawah sama dengan kata Gemini?","Ada yang beda? Cari di rinciannya, mana yang terlewat.","Terakhir, ketik: Berapa harga satu kursi? Dia mengaku tidak ada, atau mengarang?"],"takeaway":"Cocok semua? Bagus. Tabel berikutnya tetap dicek."},
-     {"type":"quiz","title":"AI bilang bensin bulan lalu Rp&nbsp;1.850.000. Cuma itu. Anda apakan?","right":"B","options":[["A","Langsung dicatat, angkanya masuk akal","25 yang tadi juga masuk akal, padahal salah."],["B","Minta rinciannya, cocokkan dengan nota","Dari rinciannya kelihatan nota mana yang terlewat."],["C","Tanya lagi apakah dia yakin","Dia bisa bilang yakin padahal salah, bisa juga berubah padahal betul."]]},
-     {"type":"quiz","title":"Pertanyaan mana yang jawabannya bisa dicek di tabel?","right":"C","options":[["A","Siapa pelanggan kita yang terbaik?","Terbaik itu yang paling banyak ambil, atau yang paling cepat bayar? AI akan menebak."],["B","Bulan ini ramai atau sepi?","Ramai menurut ukuran siapa? Itu tidak tertulis di tabel."],["C","Berapa kursi untuk Toko Asri?","Barangnya jelas, tokonya jelas. Tinggal dicocokkan: 10 ditambah 12."]]},
+     {"title":"Pertemuan lalu: Anda isi angkanya, tabel yang ...","ask":"Lanjutannya?","steps":[{"takeaway":"menjumlah.","text":"Rumusnya ada di kotak F2. Totalnya 67."}]},
+     {"title":"Pertama, kita hitung sendiri","html":TABLE.maju,"ask":"Toko Maju mengambil berapa barang? Cari namanya di tabel, lalu jumlahkan angkanya.","steps":[{"takeaway":"43 barang.","text":"20 ditambah 5 ditambah 18. Ingat angka ini."}]},
+     {"type":"quiz","title":"Sekarang saya ketik ke AI: Toko Maju berapa?","ask":"Bayangkan yang membaca itu pegawai baru. Dia bingung soal apa?","right":"A","options":[["A","Berapa apanya, dan bulan apa","Pegawai yang bingung akan bertanya lagi. AI biasanya langsung menjawab, walaupun cuma menebak."],["B","Toko yang mana","Itu sudah jelas: Toko Maju. Yang belum jelas, berapa apanya."]]},
+     {"title":"Jadi, bertanyanya begini","quotes":["Toko Maju mengambil berapa barang di bulan November?"],"text":"Tokonya jelas, yang dihitung jelas, bulannya jelas."},
+     {"type":"quiz","title":"AI menjawab: 25 barang. Betul?","html":TABLE.jawab,"ask":"Ingat hitungan Anda tadi.","right":"B","options":[["A","Betul","Tadi Anda hitung 43."],["B","Salah","Harusnya 43. Tapi angka 25 kelihatan wajar saja. Kalau Anda belum menghitung sendiri, tidak akan ketahuan."]]},
+     {"type":"quiz","title":"Ada nota, isinya cuma total. Anda bayar?","html":TABLE.nota,"right":"B","options":[["A","Bayar","Isinya cuma total. Anda belum tahu itu untuk apa saja."],["B","Tanya dulu","Ini untuk apa saja? Ke AI juga begitu. Angka 25 itu dari mana?"]]},
+     {"title":"Jadi, tambahkan satu kalimat lagi","quotes":["Toko Maju mengambil berapa barang di bulan November? Tulis rinciannya: tanggal, barang, dan jumlahnya."],"text":"Kalimat yang terakhir itu yang membuat jawabannya bisa dicek."},
+     {"type":"quiz","title":"Cocokkan satu-satu, seperti mencentang nota","html":TABLE.terlewat,"ask":"Kiriman Toko Maju yang mana yang tidak ada di jawaban AI?","right":"C","options":[["A","3 November, 20 kursi","Yang ini ada di jawaban AI."],["B","3 November, 5 meja","Yang ini juga ada di jawaban AI."],["C","10 November, 18 kursi","Ini yang terlewat. Ketahuan karena ada rinciannya. 25 ditambah 18 jadi 43."]]},
+     {"type":"quiz","title":"Ketemu yang terlewat. Anda ketik apa ke AI?","right":"A","options":[["A","Kiriman 10 November belum masuk","Tunjukkan yang terlewat. Dia menghitung lagi, dan sekarang jawabannya 43."],["B","Yakin?","Dia bisa menjawab: Ya, saya yakin. Padahal salah. Jadi ceknya di tabel, jangan ke AI."]]},
+     {"type":"quiz","title":"Tabel Anda yang asli, boleh ditempel di Gemini?","right":"B","options":[["A","Boleh","Sebagian obrolan di sana dibaca petugas peninjau."],["B","Jangan dulu","Sebagian obrolan di Gemini dibaca petugas peninjau. Bisa juga dipakai untuk melatih AI. Tabel usaha atau tabungan, sama saja. Hari ini kita pakai contoh."]]},
+     {"title":"Tes 1: cari yang terlewat","sub":"Saya tanya soal Toko Asri.","html":TABLE.tes,"ask":"Kiriman mana yang terlewat?","steps":[{"takeaway":"13 November, 12 kursi.","text":"Harusnya 22 barang: 10 ditambah 12."}]},
+     {"title":"Tes 2: sekarang Gemini yang sungguhan","sub":"Tes ini di PC, bersama saya.","numbered":["Buka tabel kiriman. Klik kotak A1, tahan, tarik sampai D7. Tekan Ctrl&nbsp;+&nbsp;C.","Buka gemini.google.com. Klik Minta Gemini (Ask Gemini), lalu ketik: Toko Maju mengambil berapa barang di bulan November? Tulis rinciannya: tanggal, barang, dan jumlahnya. Ini tabelnya:","Tekan Ctrl&nbsp;+&nbsp;V. Tabelnya masuk. Garisnya hilang, memang begitu.","Klik tombol bulat dengan panah ke atas."]},
+     {"title":"Tes 3: centang jawabannya","sub":"Masih di PC.","numbered":["Di kertas Anda ada tiga kiriman Toko Maju. Centang yang disebut Gemini.","Ada yang belum dicentang? Itu yang terlewat. Bilang ke Gemini.","Semuanya 43?","Sekarang tanya soal Toko Asri. Cek dengan cara yang sama."],"takeaway":"Cocok semua? Bagus. Tabel berikutnya tetap dicek."},
+     {"type":"quiz","title":"AI bilang bensin bulan lalu Rp&nbsp;1.850.000. Cuma itu. Anda apakan?","right":"B","options":[["A","Langsung dicatat, angkanya masuk akal","25 yang tadi juga masuk akal, padahal salah."],["B","Minta rinciannya, cocokkan dengan nota","Dari rinciannya kelihatan nota mana yang terlewat."],["C","Tanya lagi apakah dia yakin","Dia bisa bilang yakin, padahal salah."]]},
+     {"type":"quiz","title":"Mana pertanyaan yang paling jelas?","right":"C","options":[["A","Bulan ini Toko Asri ambil berapa ya?","Berapa apanya? Kursinya, atau semua barangnya?"],["B","Tolong hitung Toko Asri untuk saya sekarang.","Apanya yang dihitung? AI akan menebak sendiri."],["C","Toko Asri mengambil berapa kursi bulan November?","Tokonya jelas, barangnya jelas, bulannya jelas. Tinggal dicocokkan: 10 ditambah 12."]]},
      {"title":"Jadi, bagaimana Anda mengecek jawaban AI?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Minta rinciannya, lalu cocokkan.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Pertemuan berikutnya AI yang menulis rumusnya, tabelnya yang menghitung."}]}
    ],
    qa: [
      ["AI menjawab: Toko Asri mengambil 22 barang. Cuma itu. Anda minta apa?","Rincian dari angka itu: tanggal, barang, dan jumlahnya. Sesudah itu cocokkan dengan tabel."],
-     ["Kata AI, total semua toko 62. Di F2 tertulis 67. Angka berapa yang Anda cari di tabel?","5, selisihnya. Itu 5 meja untuk Toko Maju, tanggal 3 November."],
-     ["Anda tanya: Yakin? Jawaban AI berubah. Mana yang Anda pakai?","Yang cocok dengan tabel, entah itu yang pertama atau yang terakhir."],
-     ["Di tabel tidak ada harga, tapi AI menyebut harga. Apa yang Anda tambahkan di pertanyaannya?","Kalau tidak ada di tabel, bilang tidak ada."],
+     ["Anda ketik ke AI: Toko Asri berapa? Apa yang kurang?","Berapa apanya, dan bulan apa. Contohnya: Toko Asri mengambil berapa kursi di bulan November?"],
+     ["Anda tanya: Yakin? AI menjawab: Ya, saya yakin. Berarti jawabannya betul?","Belum tentu. Ceknya di tabel."],
+     ["Ada kiriman yang terlewat di jawaban AI. Anda ketik apa?","Sebut yang terlewat. Contohnya: Kiriman 10 November belum masuk."],
      ["Tulis satu pertanyaan untuk AI soal catatan Anda sendiri, misalnya bensin. Yang dihitung apa, bulan apa?","Contohnya: Berapa total bensin di bulan Oktober? Tulis rinciannya: tanggal dan jumlahnya."]
    ],
-   glossary: [["Menyalin (Copy)","Ctrl + C. Yang asli tetap di tempatnya."],["Menempel (Paste)","Ctrl + V. Menaruh yang tadi disalin."],["Petugas peninjau","Orang yang ikut membaca sebagian obrolan di Gemini."]] },
+   glossary: [["Menyalin (Copy)","Ctrl&nbsp;+&nbsp;C. Yang asli tetap di tempatnya."],["Menempel (Paste)","Ctrl&nbsp;+&nbsp;V. Menaruh yang tadi disalin."],["Petugas peninjau","Orang yang ikut membaca sebagian obrolan di Gemini."]] },
  { no: 10, title: "Minta rumus ke AI", icon: "rumus",
    short: "Tabel Anda yang menghitung",
-   about: "Pertemuan lalu kita mengecek jawaban AI dengan klik satu-satu. Hari ini AI cuma menuliskan rumusnya. Tabel Anda sendiri yang menghitung, jadi angkanya tidak ke mana-mana.",
+   about: "Pertemuan lalu kita mencocokkan jawaban AI dengan tabel, satu-satu. Hari ini AI cuma menuliskan rumusnya. Tabel Anda sendiri yang menghitung, jadi angkanya tidak ke mana-mana.",
    rule: "Minta rumusnya, bukan angkanya.",
    slides: [
      {"type":"cover","title":"Cuma Toko Maju. Rumusnya apa?","html":TABLE.cuma},
