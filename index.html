@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belajar AI Dasar</title>
-<meta name="claude:search" content="Kursus AI untuk pemula, tujuh pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
+<meta name="claude:search" content="Kursus AI untuk pemula, sembilan pelajaran singkat dalam bahasa Indonesia. Pilih satu pelajaran, lalu baca halaman demi halaman dengan dua tombol besar: Kembali dan Lanjut. Huruf besar, gambar kotak bergaya isometrik, soal tebak, dan arti kata baru. Juga dikenal sebagai: belajar AI dari nol, pelajaran AI untuk orang tua, contoh tampilan kursus.">
 <meta name="theme-color" content="#0d5232">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -170,6 +170,8 @@ figure svg{display:block;width:100%;max-height:7.5rem}
 .card:not([data-step="0"]) .lit td:last-child{background-color:#cfe3d8}
 .card:not([data-step="0"]) .lit .abc th:last-child{background-color:var(--ink);color:#fff}
 .duo{--k1:5em;--k2:10.6em}.pay{--k1:7.9em;--k2:5.4em;--k3:5.4em}.pay .swap i{white-space:nowrap}.power{--k1:5.1em;--k2:2.9em;--k3:4.5em;--k4:1.9em;--k5:1.9em}
+/* lesson 9: what the three answers mean, a bill, the three shops of AI. The question he types may break anywhere */
+.mean{--k1:3em;--k2:9.5em}.bill{--k1:10.4em;--k2:6.6em}.sum{--k1:7.6em;--k2:4.4em}
 .cut table{outline:3px dashed var(--ink);outline-offset:3px}.cut{padding:6px;margin-inline:-6px}
 .cut b,.cut .swap i+i{font-weight:700;color:var(--green)}
 /* the wrong word looks like every other word until he has guessed */
@@ -191,7 +193,8 @@ figure svg{display:block;width:100%;max-height:7.5rem}
   #back{flex:0 0 11rem}
   #next{flex:0 0 16rem}
   .home{max-width:52rem}
-  .home .list{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.home .list li+li{margin-top:0} /* eight lessons on one screen */
+  .home .list{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.home .list li+li{margin-top:0} /* ten lessons (five rows) on one screen of 768 high */
+  .home .list a{padding-block:.35rem}.home .list svg{height:2.7rem}.home .list div{display:grid;grid-template-columns:1fr auto;column-gap:.3rem;align-items:baseline}.home .list b{grid-column:1/-1}.home .list em{font-size:.84rem;white-space:nowrap}
   .ending .btn{max-width:26rem}
   .options .btn{max-width:36rem}
   .qa .btn{max-width:16rem}
@@ -734,7 +737,14 @@ const hitung = () => picture('Laptop dengan tabel di layarnya, totalnya di kotak
   return s + bar(0.64, 0.88, 0.5, 0.82, GREEN) + line(S(0.7, 0.71), S(0.82, 0.71), '#fff', 5) + line(S(0.7, 0.61), S(0.82, 0.61), '#fff', 5);
 }));
 
-  return { hitung, tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
+// lesson 9, for the list on the first page: a question and an answer on the laptop, and a tick after the check
+const tanya = () => picture('Laptop dengan pertanyaan dan jawaban AI di layarnya, di sebelahnya tanda centang', () => shadow(-12, -8, 274, 190) + laptop(0, 0, 0, (S, bar) => {
+  let s = bar(0.48, 0.93, 0.7, 0.9, '#cfe3d8') + line(S(0.55, 0.8), S(0.86, 0.8), INK, 5) + bar(0.07, 0.64, 0.12, 0.6, '#fff');
+  for (const [b, a] of [[0.5, 0.5], [0.36, 0.57], [0.22, 0.43]]) s += line(S(0.13, b), S(a, b), '#5a6973', 4);
+  return s + line(S(0.72, 0.36), S(0.79, 0.2), GREEN, 8) + line(S(0.79, 0.2), S(0.92, 0.52), GREEN, 8);
+}));
+
+  return { tanya, hitung, tabel, meja, kata, kertas, brankasTutup, berkasMeja, amplopExe, loker, suratAcak, lokerDua, duaKunci, lokerTerbuka, naik, duaSalinan, mintaLihat, buka };
 })();
 
 /* Lesson 7: the delivery note, the way Excel shows it. A real table, not a drawing. ">" in front = on the right side of the cell: Excel counts with it.
@@ -756,7 +766,17 @@ const TABLE = (() => {
   const abc = (html, names) => html.replace(/(<col[^>]*>)<tr/, `$1<tr class="abc">${names.map((x) => `<th>${x}</th>`).join('')}</tr><tr`);
   const power = (sep) => abc(table([['Bulan', 'kWh', 'Bayar', '', ''], ['Agu 2026', '>310', '>450.000', '', ''], ['Sep 2026', '>295', sep, '', ''], ['Okt 2026', '>330', '>480.000', '', '']], { kind: 'power', first: 1 }), ['', 'A', 'B', 'C', 'D', 'E']);
   const pay = (a, b, c, sum) => table([['', 'Saya ketik', 'Dibaca'], ['Toko Maju', '>1.500.000', a], ['Toko Asri', '>750.000', b], ['Bu Rina', '>250.000', c], ['<td><b>Total</b></td>', '<td class="n"><b>2.500.000</b></td>', `<td class="n"><b>${sum}</b></td>`]], { kind: 'pay' });
+  // Lesson 9: the table as lesson 8 left it, six deliveries, F2 says 67. Every answer of AI is invented, and says so. "dark" = the row that AI forgot, after the answer.
+  const SIX = [...NOW, ['>13 Nov 2026', 'Toko Asri', 'kursi', '>12']], dark = (n) => SIX.map((r, i) => (i === n ? r.map((v) => `<td class="${v[0] === '>' ? 'n ' : ''}seen">${text(v)}</td>`) : r));
+  const says = (t) => `<p class="written"><b>Jawaban AI (karangan saya)</b>${t}</p>`, strong = (t, side = '') => `<td${side}><b>${t}</b></td>`;
   return {
+    tanya: table(SIX, { bar: f2('67') }), enam: table(SIX),
+    artinya: table([['3', 'barisnya'], ['38', 'kursinya saja'], ['43', 'semua barangnya']], { kind: 'mean' }),
+    nota: table([['Nota'], ['|10 cat kayu x 150.000', '|>1.500.000'], ['|20 lem kayu x 50.000', '|>1.000.000'], [strong('Total'), strong('Rp&nbsp;2.500.000', ' class="n"')]], { kind: 'bill' }),
+    terlewat: says('Toko Maju mengambil 25 barang: 3&nbsp;Nov kursi&nbsp;20, 3&nbsp;Nov meja&nbsp;5.') + table(dark(4)),
+    tigaToko: table([['', 'Kata AI'], ['Toko Maju', '>43'], ['Toko Asri', '>10'], ['Bu Rina', '>2'], [strong('Total kata AI'), strong(swap('?', '55'), ' class="n"')], [strong('Total di F2'), strong('67', ' class="n"')]], { kind: 'sum' }),
+    selisih: table(dark(6)),
+    tes: says('Ada 65 kursi:<br>3 Nov, Toko Maju, 20<br>3 Nov, Toko Maju, 5<br>5 Nov, Toko Asri, 10<br>10 Nov, Toko Maju, 18<br>13 Nov, Toko Asri, 12') + table(SIX),
     awal: table(NOTE, { kind: 'three', first: 1 }),
     hitung: table(NOTE.map((r, i) => (i === 5 ? [r[0], '', '<td class="n seen">35</td>'] : r)), { kind: 'three', first: 1 }),
     pisah: table(SPLIT, { kind: 'split', total: swap('35', '80') }),
@@ -1002,7 +1022,40 @@ const LESSONS = [
      ["Kenapa rumusnya jangan ditaruh di kolom yang dijumlah?","Dia ikut menghitung dirinya sendiri. Taruh di samping tabel."],
      ["Ambil satu catatan Anda sendiri, misalnya listrik atau bensin. Total apa yang ingin Anda lihat? Rumusnya bagaimana?","Contohnya bensin: kalau harganya di kolom C, rumusnya =SUM(C:C)."]
    ],
-   glossary: [["Rumus (Formula)","Perintah menghitung, selalu diawali tanda =."],["Google Spreadsheet (Google Sheets)","Tabel buatan Google, mirip Excel."],["Lokalitas (Locale)","Setelan negara, untuk arti titik dan koma."]] }
+   glossary: [["Rumus (Formula)","Perintah menghitung, selalu diawali tanda =."],["Google Spreadsheet (Google Sheets)","Tabel buatan Google, mirip Excel."],["Lokalitas (Locale)","Setelan negara, untuk arti titik dan koma."]] },
+ { no: 9, title: "Tanya AI lalu cek", icon: "tanya",
+   short: "Supaya jawabannya bisa dicek",
+   about: "Ini tabel kiriman dari pertemuan lalu. Saya tanya ke AI seperti Gemini: Toko Maju ambil berapa barang? Dia jawab 25. Hari ini kita belajar bertanya yang jelas, lalu mengecek jawabannya di tabel.",
+   rule: "Minta rinciannya, lalu cocokkan.",
+   slides: [
+     {"type":"cover","title":"AI bilang 25. Betul?","html":TABLE.tanya},
+     {"title":"Pertemuan lalu: angka diketik, total ...","ask":"Lanjutannya?","steps":[{"takeaway":"dihitung.","text":"Rumusnya ada di kotak F2, hasilnya 67. Angka itu patokan kita hari ini."}]},
+     {"title":"Saya cuma ketik: Toko Maju berapa?","html":TABLE.enam,"ask":"AI bisa menjawab 3, 38, atau 43. Mana yang betul?","steps":[{"takeaway":"Tiga-tiganya.","html":TABLE.artinya,"text":"Pertanyaan saya yang kurang jelas. Jadi AI menebak maksudnya."}]},
+     {"type":"quiz","title":"Supaya jelas, apa yang perlu ditambah?","prompt":"Berapa ______ yang diambil Toko Maju ______?","right":"C","options":[["A","Tolong, ya","Sopan boleh saja. Tapi AI tetap belum tahu apa yang dihitung."],["B","Yang cepat","Cepat pun, dia tetap harus menebak maksudnya."],["C","Jumlah barang, di bulan November","Apa yang dihitung, toko mana, bulan apa. Sekarang jawabannya cuma satu: 43."]]},
+     {"type":"quiz","title":"Ada nota datang. Langsung Anda bayar?","html":TABLE.nota,"right":"B","options":[["A","Bayar","Isinya cuma total. Anda belum tahu itu untuk apa saja."],["B","Minta rinciannya","Jawaban AI juga begitu. Kalau cuma angka, Anda tidak tahu apa saja yang dihitung."]]},
+     {"title":"Jadi, pertanyaan lengkapnya begini","quotes":["Berapa jumlah barang yang diambil Toko Maju di bulan November? Tulis rinciannya: tanggal, barang, dan jumlahnya."],"text":"Kalimat yang terakhir itu yang membuat jawabannya bisa dicek."},
+     {"type":"quiz","title":"Kenapa dia bilang 25? Lihat rinciannya.","html":TABLE.terlewat,"ask":"Cocokkan dengan tabel. Harusnya berapa?","right":"B","options":[["A","25, sudah betul","Coba cari Toko Maju di tabel. Ada di tiga baris."],["B","43","Kiriman 10 November terlewat, 18 kursi. Ketahuan karena ada rinciannya."],["C","38","Itu kursinya saja. Mejanya 5."]]},
+     {"title":"Saya tanya lagi: tiga toko. Cocok?","html":TABLE.tigaToko,"ask":"Jumlahkan dulu yang tiga itu. Sama dengan 67?","steps":[{"takeaway":"Tidak, jumlahnya 55.","text":"Selisihnya 12. Berarti ada yang terlewat."}]},
+     {"type":"quiz","title":"Selisihnya 12. Baris mana yang terlewat?","html":TABLE.selisih,"right":"C","options":[["A","Toko Asri, 5 November","Itu 10, dan sudah dihitung."],["B","Bu Rina, 12 November","Itu tanggalnya. Barangnya cuma 2."],["C","Toko Asri, 13 November","Di situ jumlahnya 12. Selisih sering jadi petunjuk harus cari di mana."]]},
+     {"type":"quiz","title":"Dia jawab 43, sudah betul. Terus saya tanya: Yakin?","ask":"Jawabannya tetap 43?","right":"A","options":[["A","Bisa berubah","Dia bisa bilang: \"Maaf, saya keliru. Yang benar 38.\" Padahal yang pertama sudah betul. Dia bilang yakin? Itu juga bukan bukti. Ceknya di tabel, jangan ke AI."],["B","Pasti tetap","Belum tentu. Dia bisa minta maaf, lalu memberi angka lain."]]},
+     {"type":"quiz","title":"Harga satu kursi? AI bilang Rp&nbsp;250.000.","html":TABLE.enam,"ask":"Angka itu dari mana? Cari dulu di tabel.","right":"B","options":[["A","Dari tabel","Kolomnya cuma tanggal, toko, barang, dan jumlah."],["B","Dikarang","Di tabel tidak ada harga sama sekali. Supaya dia lebih berani mengaku, tambahkan: Kalau tidak ada di tabel, bilang tidak ada."]]},
+     {"type":"quiz","title":"AI terbaik diuji dengan tabel keuangan. Dari enam jawaban, berapa yang salah?","right":"B","options":[["A","Tidak ada","Masih ada. Dan dari luar tidak kelihatan yang mana."],["B","Kira-kira satu","Itu Maret 2026, tabelnya panjang dan rumit. Tabel kita kecil, jadi biasanya dia betul. Tapi yang salah kelihatannya sama saja, makanya setiap jawaban dicocokkan."],["C","Kira-kira tiga","Tidak sebanyak itu."]]},
+     {"type":"quiz","title":"Tabel Anda yang asli, boleh ditempel di Gemini?","right":"A","options":[["A","Jangan dulu","Di gemini.google.com sebagian obrolan dibaca petugas peninjau. Bisa juga dipakai untuk melatih AI. Tabel usaha atau tabungan, sama saja."],["B","Boleh","Sebagian obrolan di sana dibaca petugas peninjau."]]},
+     {"title":"Tes 1: cari yang salah","sub":"Saya tanya: berapa kursi di bulan November?","html":TABLE.tes,"ask":"Satu baris di jawabannya salah. Yang mana?","steps":[{"takeaway":"3 Nov, Toko Maju, 5.","text":"Itu meja. Kursinya 60."}]},
+     {"title":"Tes 2: sekarang Gemini yang sungguhan","sub":"Tes ini di PC, bersama saya.","numbered":["Buka tabel Google dari pertemuan lalu. Di F2 tertulis 67?","Klik A1, tahan, tarik sampai D7. Lalu tekan Ctrl + C.","Buka gemini.google.com, klik Minta Gemini (Ask Gemini), tekan Ctrl + V. Garis tabelnya hilang, memang begitu.","Tahan Shift, tekan Enter. Ketik: Berapa jumlah barang yang diambil tiap toko? Tulis rinciannya: tanggal, barang, dan jumlahnya. Lalu klik tombol bulat dengan panah ke atas."]},
+     {"title":"Tes 3: cek jawabannya","sub":"Masih di PC.","numbered":["Jumlahkan angka ketiga toko dari Gemini. Sama dengan 67?","Di tabel, klik angka pertama Toko Maju. Tahan Ctrl, klik dua yang lain. Jumlah (Sum) di kanan bawah sama dengan kata Gemini?","Ada yang beda? Cari di rinciannya, mana yang terlewat.","Terakhir, ketik: Berapa harga satu kursi? Dia mengaku tidak ada, atau mengarang?"],"takeaway":"Cocok semua? Bagus. Tabel berikutnya tetap dicek."},
+     {"type":"quiz","title":"AI bilang bensin bulan lalu Rp&nbsp;1.850.000. Cuma itu. Anda apakan?","right":"B","options":[["A","Langsung dicatat, angkanya masuk akal","25 yang tadi juga masuk akal, padahal salah."],["B","Minta rinciannya, cocokkan dengan nota","Dari rinciannya kelihatan nota mana yang terlewat."],["C","Tanya lagi apakah dia yakin","Dia bisa bilang yakin padahal salah, bisa juga berubah padahal betul."]]},
+     {"type":"quiz","title":"Pertanyaan mana yang jawabannya bisa dicek di tabel?","right":"C","options":[["A","Siapa pelanggan kita yang terbaik?","Terbaik itu yang paling banyak ambil, atau yang paling cepat bayar? AI akan menebak."],["B","Bulan ini ramai atau sepi?","Ramai menurut ukuran siapa? Itu tidak tertulis di tabel."],["C","Berapa kursi untuk Toko Asri?","Barangnya jelas, tokonya jelas. Tinggal dicocokkan: 10 ditambah 12."]]},
+     {"title":"Jadi, bagaimana Anda mengecek jawaban AI?","ask":"Ceritakan ke saya pakai kata-kata sendiri.","steps":[{"takeaway":"Minta rinciannya, lalu cocokkan.","text":"Besok, isi kertas terakhir tanpa melihat yang lain. Pertemuan berikutnya AI yang menulis rumusnya, tabelnya yang menghitung."}]}
+   ],
+   qa: [
+     ["AI menjawab: Toko Asri mengambil 22 barang. Cuma itu. Anda minta apa?","Rincian dari angka itu: tanggal, barang, dan jumlahnya. Sesudah itu cocokkan dengan tabel."],
+     ["Kata AI, total semua toko 62. Di F2 tertulis 67. Angka berapa yang Anda cari di tabel?","5, selisihnya. Itu 5 meja untuk Toko Maju, tanggal 3 November."],
+     ["Anda tanya: Yakin? Jawaban AI berubah. Mana yang Anda pakai?","Yang cocok dengan tabel, entah itu yang pertama atau yang terakhir."],
+     ["Di tabel tidak ada harga, tapi AI menyebut harga. Apa yang Anda tambahkan di pertanyaannya?","Kalau tidak ada di tabel, bilang tidak ada."],
+     ["Tulis satu pertanyaan untuk AI soal catatan Anda sendiri, misalnya bensin. Yang dihitung apa, bulan apa?","Contohnya: Berapa total bensin di bulan Oktober? Tulis rinciannya: tanggal dan jumlahnya."]
+   ],
+   glossary: [["Menyalin (Copy)","Ctrl + C. Yang asli tetap di tempatnya."],["Menempel (Paste)","Ctrl + V. Menaruh yang tadi disalin."],["Petugas peninjau","Orang yang ikut membaca sebagian obrolan di Gemini."]] }
 ];
 
 {
@@ -1134,7 +1187,7 @@ function home() {
   show(`<h1>Belajar AI Dasar</h1><p>Tekan satu pelajaran. Sesudah itu, ikuti saja tombol hijau.</p>
     ${l && stop[2] > 1 ? link(mem.last, `Lanjutkan pelajaran ${l.no}<span>dari halaman ${stop[2]}</span>`, 'go two') : more ? link(`#p${more.no}`, `Lanjut ke pelajaran ${more.no}<span>${more.title}</span>`, 'go two') : ''}
     <ul class="list">${each(LESSONS, (x) => `<li><a href="#p${x.no}"><i aria-hidden="true">${ART[x.icon || x.slides[0].art]()}</i><div><b>${x.no}. ${x.title}</b><span>${x.short}</span>${mem.done.includes(x.no) ? '<em>Sudah selesai</em>' : ''}</div></a></li>`)}</ul>
-    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-8-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
+    <h2>Mau dibaca tanpa internet?</h2>${link(`${PDF}semua-pelajaran-1-9-hp.pdf`, 'Simpan semua pelajaran (PDF)')}`, { kind: 'home' });
 }
 function ending(l) {
   const more = LESSONS[l.no]; // the lesson after this one
